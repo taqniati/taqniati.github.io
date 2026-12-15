@@ -186,6 +186,11 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+    .scroll-hint { position: absolute; z-index: 2; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--accent, #6d5df6); text-decoration: none; font-size: 11px; font-weight: 600; }
+    .scroll-hint svg { width: 26px; height: 26px; animation: scroll-bounce 1.6s ease-in-out infinite; }
+    .scroll-hint svg + svg { margin-top: -14px; opacity: .45; animation-delay: .18s; }
+    @keyframes scroll-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+    @media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } }
   </style>
 </head>
 <body>
@@ -215,9 +220,10 @@
           <span class="float-tag tag-ai"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/></svg> ذكاء اصطناعي</span>
           <span class="float-tag tag-free"><svg viewBox="0 0 24 24" fill="none"><path d="M20 12.5 12.5 20a2.1 2.1 0 0 1-3 0L3 13.5V4h9.5l7.5 7.5a.7.7 0 0 1 0 1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg> فرص مجانية</span>
         </div>
+        <a class="scroll-hint" href="#discover" aria-label="انزل لبقية الصفحة"><span>للبقية انزل</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </section>
 
-      <section aria-labelledby="discover-title">
+      <section id="discover" aria-labelledby="discover-title">
         <div class="section-heading">
           <div><h2 id="discover-title">وش تبي تكتشف؟</h2><p>اختر وجهتك وابدأ التصفح</p></div>
           <span class="section-count">01 — 01</span>
