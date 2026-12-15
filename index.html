@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f2">
+  <meta name="description" content="تقنيتي — شورتات سريعة عن أدوات الذكاء الاصطناعي والعروض المجانية.">
+  <link rel="canonical" href="https://omerqazx1980.github.io/taqniati-test/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236b55e8'/%3E%3Cpath d='M36 6 16 38h13l-3 20 22-33H34l2-19Z' fill='%23fff'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="تقنيتي">
+  <meta property="og:title" content="تقنيتي — التقنية في دقيقة">
+  <meta property="og:description" content="شورتات سريعة عن أدوات الذكاء الاصطناعي والعروض المجانية — كل جديد ومفيد، في دقيقة.">
+  <meta property="og:url" content="https://omerqazx1980.github.io/taqniati-test/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="تقنيتي — التقنية في دقيقة">
+  <meta name="twitter:description" content="شورتات سريعة عن أدوات الذكاء الاصطناعي والعروض المجانية — كل جديد ومفيد، في دقيقة.">
+  <title>تقنيتي — التقنية في دقيقة</title>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('taqniati-theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171923;
+      --muted: #70717d;
+      --paper: #f6f5f2;
+      --purple: #6b55e8;
+      --line: rgba(26, 28, 38, .1);
+      --surface: #fff;
+      --eyebrow-bg: #faf9ff;
+      --eyebrow-border: #e8e4fa;
+      font-family: "Alexandria", "Noto Sans Arabic", sans-serif;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #f2f1fa;
+      --muted: #a9aab8;
+      --paper: #12121a;
+      --purple: #a58fff;
+      --line: rgba(255, 255, 255, .13);
+      --surface: #1c1c29;
+      --eyebrow-bg: #242038;
+      --eyebrow-border: #3a3464;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: inherit;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    header { height: 92px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 800; letter-spacing: -.7px; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; color: var(--paper); background: var(--ink); }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .top-note { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .status-dot { width: 7px; height: 7px; background: #64b982; border-radius: 50%; box-shadow: 0 0 0 4px rgba(100,185,130,.13); }
+    .hero { position: relative; overflow: hidden; min-height: 390px; padding: 66px 72px 58px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); }
+    .hero::after { content: ""; position: absolute; width: 390px; height: 390px; border-radius: 50%; left: -100px; top: -150px; background: radial-gradient(circle at 42% 52%, rgba(181,166,255,.55), rgba(233,228,255,.38) 46%, rgba(255,255,255,0) 72%); pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--eyebrow-border); border-radius: 999px; background: var(--eyebrow-bg); color: var(--purple); font-size: 11px; font-weight: 600; }
+    .eyebrow svg { width: 14px; height: 14px; }
+    h1 { margin: 23px 0 14px; font-size: clamp(42px, 6vw, 70px); line-height: 1.18; letter-spacing: -3.2px; font-weight: 800; }
+    h1 span { color: var(--purple); }
+    .hero p { max-width: 555px; margin: 0; color: var(--muted); font-size: 15px; line-height: 2.1; font-weight: 400; }
+    .hero-bottom { display: flex; align-items: center; gap: 15px; margin-top: 30px; color: var(--muted); font-size: 11px; font-weight: 500; }
+    .avatar-stack { display: flex; direction: ltr; }
+    .avatar-stack i { display: block; width: 27px; height: 27px; margin-left: -7px; border: 2px solid var(--surface); border-radius: 50%; background: linear-gradient(135deg,#d8cdfc,#8974f4); }
+    .avatar-stack i:nth-child(2) { background: linear-gradient(135deg,#c8f2df,#59ba9b); }
+    .avatar-stack i:nth-child(3) { background: linear-gradient(135deg,#ffe4bb,#f09c67); }
+    .hero-art { position: absolute; z-index: 0; left: 67px; top: 84px; width: 205px; height: 205px; transform: rotate(-8deg); }
+    .art-card { position: absolute; inset: 18px 22px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.8); border-radius: 34px; background: linear-gradient(145deg,#8c78f6,#5740d3); box-shadow: 0 22px 50px rgba(91,68,207,.25); }
+    .art-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,.22); border-radius: 26px; }
+    .play-button { width: 67px; height: 67px; display: grid; place-items: center; padding-right: 4px; border-radius: 50%; background: rgba(255,255,255,.19); border: 1px solid rgba(255,255,255,.45); color: white; backdrop-filter: blur(8px); }
+    .play-button svg { width: 25px; height: 25px; }
+    .spark { position: absolute; color: #f4cf71; }
+    .spark.one { top: 2px; right: 6px; font-size: 25px; }
+    .spark.two { bottom: 1px; left: 2px; font-size: 20px; color: #a7e8d0; }
+    .float-tag { position: absolute; z-index: 2; display: flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 12px; background: var(--surface); box-shadow: 0 10px 24px rgba(24,22,44,.12); font-size: 10px; font-weight: 600; white-space: nowrap; }
+    .float-tag svg { width: 17px; height: 17px; color: var(--purple); }
+    .tag-ai { top: 44px; left: 1px; }
+    .tag-free { bottom: 36px; right: -14px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; margin: 60px 0 22px; }
+    .section-heading h2 { margin: 0; font-size: 23px; letter-spacing: -.8px; font-weight: 700; }
+    .section-heading p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .section-count { color: var(--muted); font-size: 11px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; padding-bottom: 62px; }
+    .cards-main { grid-template-columns: 1fr; padding-bottom: 17px; }
+    .cards-main .card { min-height: 0; }
+    .card { position: relative; min-height: 245px; overflow: hidden; display: flex; flex-direction: column; padding: 23px 23px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(27,25,48,.08); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .icon-box { width: 47px; height: 47px; display: grid; place-items: center; border-radius: 15px; }
+    .icon-box svg { width: 23px; height: 23px; }
+    .card-video .icon-box { background: #f0edff; color: #7058e8; }
+    .card-deals .icon-box { background: #e8f7ef; color: #36a979; }
+    .card-x .icon-box { background: #edf0f3; color: #16191e; }
+    .card-label { padding: 6px 9px; border-radius: 7px; font-size: 9px; font-weight: 600; }
+    .card-video .card-label { color: #6a54d9; background: #f6f4ff; }
+    .card-deals .card-label { color: #278b61; background: #effaf4; }
+    .card-x .card-label { color: #525661; background: #f4f5f6; }
+    .card h3 { margin: 19px 0 7px; font-size: 16px; font-weight: 700; letter-spacing: -.35px; }
+    .card p { margin: 0 0 21px; color: var(--muted); font-size: 11px; line-height: 1.9; }
+    .card-action { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; font-weight: 600; }
+    .action-arrow { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; transition: transform .2s ease; }
+    .card:hover .action-arrow { transform: translateX(-3px); }
+    .card-video .action-arrow { background: #f1eeff; color: #7058e8; }
+    .card-deals .action-arrow { background: #eaf8f0; color: #36a979; }
+    .card-x .action-arrow { background: #eff0f2; color: #20232a; }
+    .action-arrow svg { width: 15px; height: 15px; }
+    .badge-expired { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: #fdecec; color: #b3261e; font-size: 10px; font-weight: 700; }
+    html[data-theme="dark"] .badge-expired { background: #3d1f22; color: #ff9d97; }
+    .card.expired { opacity: .75; }
+    .card.expired h3 { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+    .skills-box { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); overflow: hidden; }
+    .skills-summary { display: flex; align-items: center; gap: 15px; padding: 20px 23px; cursor: pointer; list-style: none; }
+    .skills-summary::-webkit-details-marker { display: none; }
+    .skills-summary .icon-box { background: #edf0f3; color: #16191e; flex: none; }
+    html[data-theme="dark"] .skills-summary .icon-box { background: #2a2a3d; color: #f2f1fa; }
+    .skills-summary-text { flex: 1; }
+    .skills-summary-text h2 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
+    .skills-summary-text p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .skills-chevron { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: #f1eeff; color: #7058e8; transition: transform .2s ease; }
+    .skills-chevron svg { width: 15px; height: 15px; }
+    .skills-box[open] .skills-chevron { transform: rotate(180deg); }
+    .skills-body { padding: 4px 23px 23px; }
+    .skills-body .cards { padding-bottom: 0; }
+    .skills-cards { grid-template-columns: repeat(2, 1fr); }
+    .skills-cards .card { min-height: 0; }
+    .skill-name { direction: ltr; unicode-bidi: embed; }
+    footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .footer-brand { color: var(--ink); font-weight: 700; }
+    .header-actions { display: inline-flex; align-items: center; gap: 14px; }
+    .share-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+    .share-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(27,25,48,.08); }
+    .share-btn:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+    .share-btn svg { width: 15px; height: 15px; color: var(--purple); }
+    .theme-btn .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-btn .icon-sun { display: block; }
+    html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+    .share-toast { position: fixed; bottom: 22px; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: calc(100% - 32px); padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 10; }
+    .share-toast.show { opacity: 1; transform: none; }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 32px, 560px); }
+      header { height: 75px; }
+      .brand { font-size: 17px; }
+      .top-note { display: none; }
+      .hero { min-height: 410px; padding: 36px 27px; border-radius: 23px; }
+      .hero-content { max-width: 100%; }
+      .hero::after { left: -100px; top: 70px; }
+      h1 { max-width: 420px; margin-top: 20px; font-size: clamp(41px, 10vw, 58px); letter-spacing: -2px; }
+      .hero p { max-width: 400px; font-size: 13px; }
+      .hero-art { width: 145px; height: 145px; top: auto; bottom: -8px; left: 9px; opacity: .88; }
+      .art-card { inset: 15px; border-radius: 27px; }
+      .art-card::before { border-radius: 20px; }
+      .play-button { width: 53px; height: 53px; }
+      .play-button svg { width: 20px; }
+      .tag-ai { top: 20px; left: -5px; }
+      .tag-free { bottom: 14px; right: -14px; }
+      .hero-bottom { margin-top: 22px; }
+      .section-heading { margin-top: 42px; }
+      .cards { grid-template-columns: 1fr; gap: 12px; padding-bottom: 40px; }
+      .card { min-height: 213px; padding: 20px; }
+      .card h3 { margin-top: 15px; }
+    }
+    @media (max-width: 390px) {
+      .hero { padding-inline: 21px; }
+      .top-note { gap: 7px; font-size: 9px; }
+      .hero-art { left: -1px; opacity: .7; }
+      h1 { font-size: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#" aria-label="تقنيتي، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2 5.7 13h5.1L10 22l8.3-12h-5.2L13.2 2Z" fill="currentColor"/></svg></span>
+        <span>تقنيتي</span>
+      </a>
+      <span class="header-actions"><span class="top-note"><span class="status-dot" aria-hidden="true"></span> محتوى تقني، بلا تعقيد</span><button class="share-btn theme-btn" type="button" id="theme-btn" aria-pressed="false" aria-label="تفعيل الوضع الليلي"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5m0 14v2.5M2.5 12H5m14 0h2.5M5 5l1.8 1.8m10.4 10.4L19 19M19 5l-1.8 1.8M6.8 17.2 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="theme-label">ليلي</span></button><button class="share-btn" type="button" id="share-btn" aria-label="شارك موقع تقنيتي"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.8 7-4M8.2 13.2l7 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>شارك الموقع</span></button></span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" fill="currentColor"/></svg> التقنية على السريع</span>
+          <h1 id="hero-title">اكتشف التقنية<br><span>بطريقتك.</span></h1>
+          <p>شورتات خفيفة تعرّفك على أدوات الذكاء الاصطناعي، وتدلّك على أفضل العروض المجانية — كل جديد ومفيد، في دقيقة.</p>
+          <div class="hero-bottom">
+            <span class="avatar-stack" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>أفكار وأدوات تستحق التجربة</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="spark one">✳</span><span class="spark two">✦</span>
+          <div class="art-card"><span class="play-button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg></span></div>
+          <span class="float-tag tag-ai"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/></svg> ذكاء اصطناعي</span>
+          <span class="float-tag tag-free"><svg viewBox="0 0 24 24" fill="none"><path d="M20 12.5 12.5 20a2.1 2.1 0 0 1-3 0L3 13.5V4h9.5l7.5 7.5a.7.7 0 0 1 0 1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg> فرص مجانية</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="discover-title">
+        <div class="section-heading">
+          <div><h2 id="discover-title">وش تبي تكتشف؟</h2><p>اختر وجهتك وابدأ التصفح</p></div>
+          <span class="section-count">01 — 01</span>
+        </div>
+        <div class="cards cards-main">
+          <article class="card card-video">
+            <div class="card-top"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m16 10 5-3v10l-5-3v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="card-label">دقيقة من وقتك</span></div>
+            <h3>أحدث الشورتات</h3><p>جديد الأدوات والحيل التقنية بمقاطع سريعة ومباشرة.</p>
+            <a class="card-action" href="https://www.youtube.com/@taqniati_tv/shorts"><span>شاهد المقاطع</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="skills-title">
+        <!-- قسم مهارات GitHub: لإضافة مهارة جديدة انسخ بطاقة article داخل الشبكة وعدّل الاسم والنبذة والرابط -->
+        <details class="skills-box">
+          <summary class="skills-summary">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41 1.05.77 2.22 0 1.6-.02 2.89-.02 3.28 0 .32.22.7.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></span>
+            <span class="skills-summary-text"><h2 id="skills-title">مهارات GitHub</h2><p>مهارات وأدوات نستخدمها ونجمعها هنا بروابطها الرسمية — اضغط للفتح</p></span>
+            <span class="section-count">01 — 08</span>
+            <span class="skills-chevron"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="skills-body">
+        <div class="cards skills-cards">
+          <article class="card card-video">
+            <h3 class="skill-name">Scrapling</h3><p>كشط ويب متقدم يستخرج البيانات من المواقع حتى المحمية منها، ويتعامل مع الصفحات الديناميكية.<br>يفيدك في جمع الأسعار والمحتوى والبيانات تلقائياً بدل النسخ اليدوي.</p>
+            <a class="card-action" href="https://github.com/D4Vinci/Scrapling" target="_blank" rel="noopener"><span>افتح في GitHub</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <h3 class="skill-name">muse-video</h3><p>تخطيط فيديو ما قبل الإنتاج: يحول الفكرة إلى سيناريو ولوحات مشاهد وبرومبتات جاهزة.<br>يفيدك في بناء الشورتات بمنهجية قبل التصوير أو التوليد، فتقل إعادة العمل.</p>
+            <a class="card-action" href="https://github.com/LuoJiangYong/muse-video-skill" target="_blank" rel="noopener"><span>افتح في GitHub</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <h3 class="skill-name">Concat</h3><p>محرر فيديو مفتوح المصدر يعمل عبر MCP، فيقص ويركب ويضيف ترجمة بأوامر الوكيل.<br>يفيدك في إنتاج المقاطع بسرعة دون برامج مدفوعة أو علامة مائية.</p>
+            <a class="card-action" href="https://github.com/jub0t/Concat" target="_blank" rel="noopener"><span>افتح في GitHub</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <h3 class="skill-name">ffmpeg-skill</h3><p>تحرير فيديو محلي بأدوات FFmpeg: قص ودمج وضغط وتحويل صيغ وإضافة ترجمة.<br>يفيدك في معالجة ملفاتك على جهازك دون رفعها لمواقع خارجية.</p>
+            <a class="card-action" href="https://github.com/kajisho5/ffmpeg-skill" target="_blank" rel="noopener"><span>افتح في GitHub</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <h3 class="skill-name">color-grading-skill</h3><p>تدرج ألوان الفيديو وتصحيحها وتطبيق ملفات LUT بعمليات محددة قابلة للتحقق.<br>يفيدك في إعطاء مقاطعك مظهراً احترافياً متناسقاً بين المشاهد.</p>
+            <a class="card-action" href="https://github.com/kajisho5/color-grading-skill" target="_blank" rel="noopener"><span>افتح في GitHub</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <h3 class="skill-name">grok-x-search</h3><p>بحث في منصة X عبر Grok يجلب المنشورات والردود والاقتباسات بروابطها وتواريخها.<br>يفيدك في رصد العروض وردود الفعل والترندات من مصدرها المباشر.</p>
+            <a class="card-action" href="https://github.com/kgmkm/muse-grok-x-search" target="_blank" rel="noopener"><span>افتح في GitHub</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <h3 class="skill-name">last30days</h3><p>بحث آخر 30 يوماً في أي موضوع عبر X ويوتيوب وتيك توك وReddit وغيرها.<br>يفيدك في معرفة أحدث ما قيل عن منتج أو خبر قبل اتخاذ قرار.</p>
+            <a class="card-action" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener"><span>افتح في GitHub</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <h3 class="skill-name">jakubkrehel/skills</h3><p>مجموعة مهارات واجهة وحركة: تلميع التصميم والحركة والخطوط والألوان وإمكانية الوصول.<br>تفيدك في رفع جودة المواقع والتطبيقات بصرياً وحركياً بمعايير دقيقة.</p>
+            <a class="card-action" href="https://github.com/jakubkrehel/skills" target="_blank" rel="noopener"><span>افتح في GitHub</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section aria-labelledby="offers-title" style="margin-top:17px">
+        <!-- قسم العروض المجانية: لإضافة فئة جديدة انسخ بطاقة article داخل الشبكة وعدّل العنوان والنبذة والرابط. العرض المنتهي لا يُحذف: أضف class="expired" لبطاقته وشارة <span class="badge-expired">للأسف منتهي</span> بجانب عنوانه -->
+        <details class="skills-box">
+          <summary class="skills-summary">
+            <span class="icon-box" style="background:#e8f7ef;color:#36a979"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12.5 12.5 20a2.1 2.1 0 0 1-3 0L3 13.5V4h9.5l7.5 7.5a.7.7 0 0 1 0 1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg></span>
+            <span class="skills-summary-text"><h2 id="offers-title">العروض المجانية</h2><p>روابط مصنفة لمنشورات العروض والأخبار — اضغط للفتح</p></span>
+            <span class="section-count">01 — 05</span>
+            <span class="skills-chevron"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="skills-body">
+        <div class="cards skills-cards">
+          <article class="card card-deals">
+            <h3>تطبيقات آيفون مجانية</h3><p>تطبيقات مدفوعة صارت مجانية لفترة محدودة على متجر آبل السعودي.<br>كل منشور موثق بالسعر ومدة العرض قبل النشر.</p>
+            <a class="card-action" href="https://x.com/search?q=from%3Aomerqazx%20%D8%A2%D9%8A%D9%81%D9%88%D9%86%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A&src=typed_query&f=live" target="_blank" rel="noopener"><span>افتح المنشورات</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-deals">
+            <h3>تطبيقات أندرويد مجانية</h3><p>تطبيقات أندرويد مدفوعة صارت مجانية مؤقتاً على متجر قوقل.<br>تابعها قبل انتهاء العرض ورجوع السعر.</p>
+            <a class="card-action" href="https://x.com/search?q=from%3Aomerqazx%20%D8%A3%D9%86%D8%AF%D8%B1%D9%88%D9%8A%D8%AF%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A&src=typed_query&f=live" target="_blank" rel="noopener"><span>افتح المنشورات</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-deals">
+            <h3>برامج ويندوز ومتجر مايكروسوفت</h3><p>برامج ويندوز مجانية بتراخيص رسمية وعروض متجر مايكروسوفت.<br>منها تراخيص مدى الحياة وعروض لفترة محدودة.</p>
+            <a class="card-action" href="https://x.com/search?q=from%3Aomerqazx%20%D9%88%D9%8A%D9%86%D8%AF%D9%88%D8%B2%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A&src=typed_query&f=live" target="_blank" rel="noopener"><span>افتح المنشورات</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-deals">
+            <h3>عروض أدوات الذكاء الاصطناعي</h3><p>أدوات ذكاء اصطناعي مجانية أو صفقات مدى الحياة بأسعار مخفضة.<br>مختارة بمدة لا تقل عن ستة أشهر للصفقات المدفوعة.</p>
+            <a class="card-action" href="https://x.com/search?q=from%3Aomerqazx%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A&src=typed_query&f=live" target="_blank" rel="noopener"><span>افتح المنشورات</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-deals">
+            <h3>أخبار الذكاء الاصطناعي</h3><p>جديد النماذج والأدوات والشركات في عالم الذكاء الاصطناعي.<br>أخبار موثقة من مصادرها الرسمية أولاً بأول.</p>
+            <a class="card-action" href="https://x.com/search?q=from%3Aomerqazx%20%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A&src=typed_query&f=live" target="_blank" rel="noopener"><span>افتح المنشورات</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+        </div>
+          </div>
+        </details>
+      </section>
+
+      <section aria-labelledby="follow-title" style="margin-top:17px">
+        <details class="skills-box">
+          <summary class="skills-summary">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="skills-summary-text"><h2 id="follow-title">تابعنا</h2><p>حساباتنا العامة على المنصات — اضغط للفتح</p></span>
+            <span class="section-count">01 — 04</span>
+            <span class="skills-chevron"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="skills-body">
+        <div class="cards skills-cards">
+          <article class="card card-x">
+            <h3>منصة X</h3><p>عروض وأخبار تقنية أولاً بأول.</p>
+            <a class="card-action" href="https://x.com/omerqazx" target="_blank" rel="noopener"><span>تابع الحساب</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-x">
+            <h3>سناب شات</h3><p>مقاطع قصيرة ممتعة ومفيدة كل يوم.</p>
+            <a class="card-action" href="https://www.snapchat.com/add/awse1400" target="_blank" rel="noopener"><span>تابع الحساب</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-x">
+            <h3>إنستقرام</h3><p>مقاطع ومراجعات تقنية بالصور والريلز.</p>
+            <a class="card-action" href="https://www.instagram.com/awse.1400" target="_blank" rel="noopener"><span>تابع الحساب</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-x">
+            <h3>فيسبوك</h3><p>منشورات ومقاطع تقنية على الصفحة.</p>
+            <a class="card-action" href="https://www.facebook.com/awse.1400" target="_blank" rel="noopener"><span>تابع الحساب</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+        </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer><span class="footer-brand">تقنيتي ✳</span><span>محتوى تقني بسيط، وفايدته كبيرة.</span></footer>
+  </div>
+  <div class="share-toast" id="share-toast" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      var btn = document.getElementById('share-btn');
+      var toast = document.getElementById('share-toast');
+      var timer;
+      function show(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+      }
+      btn.addEventListener('click', function () {
+        var data = { title: document.title, text: 'تقنيتي — شورتات سريعة عن أدوات الذكاء الاصطناعي والعروض المجانية.', url: location.href };
+        if (navigator.share) {
+          navigator.share(data).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(location.href).then(function () { show('تم نسخ رابط الموقع'); }, function () { show(location.href); });
+        } else {
+          show(location.href);
+        }
+      });
+    })();
+    (function () {
+      var btn = document.getElementById('theme-btn');
+      var label = document.getElementById('theme-label');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي');
+        label.textContent = dark ? 'نهاري' : 'ليلي';
+        if (meta) meta.setAttribute('content', dark ? '#12121a' : '#f6f5f2');
+      }
+      btn.addEventListener('click', function () {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (dark) { document.documentElement.removeAttribute('data-theme'); }
+        else { document.documentElement.setAttribute('data-theme', 'dark'); }
+        try { localStorage.setItem('taqniati-theme', dark ? 'light' : 'dark'); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>
