@@ -117,6 +117,8 @@
     .cards-main .card h3 { grid-area: title; margin: 0; font-size: 19px; }
     .cards-main .card p { grid-area: desc; margin: 4px 0 0; font-size: 12px; }
     .cards-main .card-action { grid-area: action; margin: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; gap: 10px; }
+    .shorts-cards { grid-template-columns: repeat(3, 1fr); padding-bottom: 17px; }
+    .short-thumb { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 14px; margin-bottom: 4px; }
     .latest-short { color: var(--purple); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     .card { position: relative; min-height: 245px; overflow: hidden; display: flex; flex-direction: column; padding: 23px 23px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(27,25,48,.08); }
@@ -250,6 +252,13 @@
             <div class="card-top"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m16 10 5-3v10l-5-3v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="card-label">دقيقة من وقتك</span></div>
             <h3>أحدث الشورتات</h3><p>أحدثها: <a class="latest-short" href="https://youtube.com/shorts/Vp6APTNK7kQ" target="_blank" rel="noopener">ميوز صدر لويندوز — شاهده الآن</a>، وجديد الأدوات والحيل التقنية بمقاطع سريعة ومباشرة.</p>
             <a class="card-action" href="https://www.youtube.com/@taqniati_tv/shorts"><span>شاهد المقاطع</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+        </div>
+        <div class="cards shorts-cards">
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/RfcUj5uwfJg" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/RfcUj5uwfJg/hqdefault.jpg" alt="وصلتك رسالة رمز تحقق لم تطلبها؟ تجاهلها وخلك آمن" loading="lazy"></a>
+            <h3>وصلتك رسالة رمز تحقق لم تطلبها؟ تجاهلها وخلك آمن</h3><p>تنبيه أمني سريع: تجاهل أي طلب رمز تحقق لم تبدأه أنت ولا تتفاعل معه.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/RfcUj5uwfJg" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </article>
         </div>
       </section>
