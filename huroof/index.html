@@ -60,6 +60,13 @@
   .genderCard:active{transform:scale(.95)}
   .genderCard .face{font-size:min(16vh,32vw);line-height:1.2;display:block}
   .genderCard .who{font-size:clamp(24px,5vh,38px);font-weight:900;color:#7b2d8b;display:block;line-height:1.3}
+  .startBox{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(96vw,560px)}
+  .nameLabel{font-size:clamp(20px,4vh,28px);font-weight:900;color:#7b2d8b}
+  #childNameInput{width:min(92vw,440px);font-family:inherit;font-size:clamp(22px,4.4vh,32px);font-weight:900;text-align:center;color:#7b2d8b;background:#fff;border:5px solid #ffd166;border-radius:99px;padding:8px 18px;outline:none}
+  #childNameInput:focus{border-color:#ff6b9d}
+  .nameNote{font-size:clamp(12px,2.4vh,16px);font-weight:700;color:#888}
+  .skipNameBtn{background:#fff;border:3px solid #8ecae6;border-radius:99px;font-family:inherit;font-weight:900;font-size:clamp(15px,3vh,20px);padding:6px 22px;cursor:pointer;color:#146c94}
+  .certName{font-size:clamp(30px,6.4vh,46px);font-weight:900;color:#e63946;line-height:1.35;margin:2px 0}
   #genderSwitch{align-self:flex-start;background:#fff;border:3px solid #f2b8d8;border-radius:99px;font-family:inherit;font-weight:800;font-size:clamp(13px,2.4vh,16px);padding:4px 14px;cursor:pointer;color:#7b2d8b}
   #micMsg{font-size:clamp(13px,2.5vh,17px);font-weight:700;color:#7b2d8b;line-height:1.35;padding:0 8px;flex:none}
   #traceBox{position:relative;width:min(92vw,38svh,420px);aspect-ratio:1;max-height:100%;background:#fff;border:5px dashed #8ecae6;border-radius:26px;overflow:hidden;touch-action:none;flex:none}
@@ -236,12 +243,22 @@ LETTERS.forEach((c,i)=>c.i=i);
 let gender=null;
 try{gender=localStorage.getItem("huroofGender");}catch(e){}
 if(gender!=="boy"&&gender!=="girl")gender=null;
+/* ===== اسم الطفل: اختياري، يُحفظ على الجهاز فقط ولا يُرسل لأي خادم ===== */
+function sanitizeName(v){return (v||"").toString().replace(/[<>&"'`]/g,"").replace(/\s+/g," ").trim().slice(0,20);}
+let childName="";
+try{childName=sanitizeName(localStorage.getItem("huroofChildName"));}catch(e){}
+function saveName(v){
+  childName=sanitizeName(v);
+  try{if(childName)localStorage.setItem("huroofChildName",childName);else localStorage.removeItem("huroofChildName");}catch(e){}
+}
+function esc(t){return (t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function voc(){return childName?" يا "+childName:"";}
 function isGirl(){return gender==="girl";}
 function g(boy,girl){return isGirl()?girl:boy;}
 function applyGender(){
-  $("sub").textContent=gender?("من أ إلى ز — "+g("العب وتعلّم!","العبي وتعلّمي!")):"من أ إلى ز — هيا نلعب ونتعلّم!";
+  $("sub").textContent=gender?("من أ إلى ز — "+g("العب وتعلّم","العبي وتعلّمي")+voc()+"!"):"من أ إلى ز — هيا نلعب ونتعلّم!";
   const sw=$("genderSwitch");
-  if(gender){sw.style.display="";sw.textContent=g("👦 أنا ولد — تغيير","👧 أنا بنت — تغيير");}
+  if(gender){sw.style.display="";sw.textContent=g("👦 ","👧 ")+(childName?childName+" — تغيير":g("أنا ولد — تغيير","أنا بنت — تغيير"));sw.setAttribute("aria-label","تغيير الاسم أو ولد/بنت");}
   else sw.style.display="none";
 }
 let choosingSwitch=false;
@@ -250,20 +267,43 @@ function chooseGender(){
   $("stageLabel").textContent="⭐ من يلعب؟";
   $("prompt").textContent="من أنت؟ 👇";
   feedback.textContent="";micSay("");controls.innerHTML="";
+  const wrap=document.createElement("div");wrap.className="startBox";
+  const label=document.createElement("label");label.className="nameLabel";label.htmlFor="childNameInput";
+  label.textContent="✏️ ما اسمك؟";
+  const input=document.createElement("input");input.id="childNameInput";input.type="text";
+  input.maxLength=20;input.autocomplete="off";input.value=childName;
+  input.placeholder="اكتب الاسم هنا (اختياري)";
+  input.setAttribute("aria-label","اسم الطفل، اختياري");
+  const note=document.createElement("div");note.className="nameNote";
+  note.textContent="للكبير: الاسم اختياري ويبقى على هذا الجهاز فقط، ولا يُرسل لأي خادم.";
+  const status=document.createElement("div");status.className="nameNote";status.setAttribute("aria-live","polite");
   const box=document.createElement("div");box.className="genderBox";
+  const proceed=val=>{
+    saveName(input.value);
+    gender=val;
+    try{localStorage.setItem("huroofGender",val);}catch(e){}
+    applyGender();
+    choosingSwitch=false;renderStars();showMap();
+    if(interacted)playSeq([["koko","أنا كوكو! هيا نلعب ونتعلم الحروف!"],["@tts",childName?"أهلاً يا "+childName+"!":""]]);
+  };
   [["boy","👦","أنا ولد"],["girl","👧","أنا بنت"]].forEach(([val,face,who])=>{
     const b=document.createElement("button");b.className="genderCard";
     b.innerHTML=`<span class="face">${face}</span><span class="who">${who}</span>`;
-    b.onclick=()=>{
-      gender=val;
-      try{localStorage.setItem("huroofGender",val);}catch(e){}
-      applyGender();
-      choosingSwitch=false;renderStars();showMap();
-      if(interacted)playClip("koko","أنا كوكو! هيا نلعب ونتعلم الحروف!");
-    };
+    b.onclick=()=>proceed(val);
     box.appendChild(b);
   });
-  play.innerHTML="";play.appendChild(box);
+  const skip=document.createElement("button");skip.className="skipNameBtn";skip.type="button";
+  skip.textContent="تخطَّ الاسم ⏭️";
+  skip.onclick=()=>{
+    input.value="";saveName("");
+    if(gender){applyGender();choosingSwitch=false;renderStars();showMap();}
+    else{status.textContent="تمام! اختر: أنا ولد أم أنا بنت؟ 👇";const first=box.querySelector(".genderCard");if(first)first.focus();}
+  };
+  input.addEventListener("keydown",e=>{
+    if(e.key==="Enter"){e.preventDefault();if(gender)proceed(gender);else{status.textContent="اختر: أنا ولد أم أنا بنت؟ 👇";const first=box.querySelector(".genderCard");if(first)first.focus();}}
+  });
+  wrap.append(label,input,note,box,skip,status);
+  play.innerHTML="";play.appendChild(wrap);
 }
 const STAGES=[
  {key:"learn",label:"⭐ المرحلة ١: تعرّف على الحرف"},
@@ -280,6 +320,21 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 
 /* ===== الصوت: مقاطع عربية مضمّنة في الملف، ونطق الجهاز احتياط فقط ===== */
 let curAudio=null;
+function speakText(text,done){
+  if(!text){if(done)done();return;}
+  try{
+    if(!("speechSynthesis" in window)){if(done)done();return;}
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="ar-SA";u.rate=.85;u.pitch=1.1;
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("ar"));
+    if(v)u.voice=v;
+    let finished=false;
+    const fin=()=>{if(!finished){finished=true;if(done)done();}};
+    u.onend=fin;u.onerror=fin;
+    speechSynthesis.speak(u);
+    setTimeout(fin,5000);
+  }catch(e){if(done)done();}
+}
 function speakFallback(text){
   try{
     if(!("speechSynthesis" in window))return;
@@ -308,13 +363,40 @@ function playClip(key,fallbackText,done){
   }catch(e){if(fallbackText)speakFallback(fallbackText);if(done)done();}
 }
 function playSeq(items){
+  items=(items||[]).filter(it=>it&&it[0]&&!(it[0]==="@tts"&&!it[1]));
   if(!items.length)return;
   const [key,text]=items[0];
+  if(key==="@tts"){speakText(text,()=>playSeq(items.slice(1)));return;}
   playClip(key,text,()=>playSeq(items.slice(1)));
 }
+/* نطق الاسم بنطق الجهاز باعتدال: مرة من كل مرتين تشجيع/تصحيح صوتياً، والنص يخاطب بالاسم دائماً */
+let nameAudioCount=0;
+function nameTtsItem(){
+  if(!childName)return null;
+  return (nameAudioCount++%2===0)?["@tts","يا "+childName+"!"]:null;
+}
+function praiseSeq(extra){
+  const items=[[praiseKey(),g("أحسنتَ","أحسنتِ")]];
+  const n=nameTtsItem();if(n)items.push(n);
+  return items.concat(extra||[]);
+}
+function tryAgainSeq(extra){
+  const items=[["tryagain",g("حاول مرة أخرى","حاولي مرة أخرى")]];
+  const n=nameTtsItem();if(n)items.push(n);
+  return items.concat(extra||[]);
+}
+function clipThenName(key,text){
+  const items=[[key,text]];const n=nameTtsItem();if(n)items.push(n);return items;
+}
 function praiseKey(){return shuffle(["praise1","praise2","praise3"])[0];}
-function praiseText(){return shuffle(isGirl()?["أحسنتِ! 🎉","رائعة! ⭐","برافو عليكِ! 🌈","ممتازة! 💖","أنتِ بطلة الحروف! 🏆"]:["أحسنتَ! 🎉","رائع! ⭐","برافو عليك! 🌈","ممتاز! 💖","أنت بطل الحروف! 🏆"])[0];}
-function encourageText(){return shuffle(isGirl()?["حاولي مرة أخرى 💪","قريبة! جرّبي غيرها 🌸","لا بأس، أنتِ تقدرين! 🌟"]:["حاول مرة أخرى 💪","قريب! جرّب غيرها 🌸","لا بأس، أنت تقدر! 🌟"])[0];}
+function praiseText(){
+  const p=shuffle(isGirl()?[["أحسنتِ","🎉"],["رائعة","⭐"],["برافو عليكِ","🌈"],["ممتازة","💖"],["أنتِ بطلة الحروف","🏆"]]:[["أحسنتَ","🎉"],["رائع","⭐"],["برافو عليك","🌈"],["ممتاز","💖"],["أنت بطل الحروف","🏆"]])[0];
+  return p[0]+voc()+"! "+p[1];
+}
+function encourageText(){
+  const p=shuffle(isGirl()?[["حاولي مرة أخرى","💪"],["قريبة! جرّبي غيرها","🌸"],["لا بأس، أنتِ تقدرين","🌟"]]:[["حاول مرة أخرى","💪"],["قريب! جرّب غيرها","🌸"],["لا بأس، أنت تقدر","🌟"]])[0];
+  return p[0]+voc()+" "+p[1];
+}
 
 
 /* ===== الميكروفون: سماع الطفل وتصحيح نطقه ===== */
@@ -383,14 +465,14 @@ function startMic(c){
   micRec=rec;
   rec.lang="ar-SA";rec.interimResults=false;rec.maxAlternatives=5;rec.continuous=false;
   if(micBtnEl){micBtnEl.classList.add("listening");micBtnEl.textContent="🎤 أسمعك...";}
-  micSay(g("أسمعك الآن... قل: ","أسمعكِ الآن... قولي: ")+c.name+" أو "+c.word+" 🎤");
+  micSay(g("أسمعك الآن","أسمعكِ الآن")+voc()+"... "+g("قل: ","قولي: ")+c.name+" أو "+c.word+" 🎤");
   feedback.textContent="";
   let settled=false;
   const finish=fn=>{if(settled)return;settled=true;stopMic(true);if(myRound===roundId&&fn)fn();};
   micTimer=setTimeout(()=>finish(()=>{
     micSay(g("ما سمعت صوتاً 🌸 اضغط الميكروفون وحاول مرة ثانية","ما سمعت صوتاً 🌸 اضغطي الميكروفون وحاولي مرة ثانية"));
-    feedback.textContent=g("حاول مرة ثانية 💪","حاولي مرة ثانية 💪");
-    playSeq([["tryagain",g("حاول مرة أخرى","حاولي مرة أخرى")],["L"+c.i,c.name+"... "+c.word]]);
+    feedback.textContent=g("حاول مرة ثانية","حاولي مرة ثانية")+voc()+" 💪";
+    playSeq(tryAgainSeq([["L"+c.i,c.name+"... "+c.word]]));
   }),9000);
   rec.onresult=e=>{
     const alts=[];
@@ -405,11 +487,11 @@ function startMic(c){
         feedback.textContent=praiseText()+g(" نطقتَها صح! 🎤⭐"," نطقتِها صح! 🎤⭐");
         micSay(heard?(g("سمعتك تقول: ","سمعتكِ تقولين: ")+heard+" ✅"):g("أحسنتَ! ✅","أحسنتِ! ✅"));
         celebrate(12);
-        playSeq([[praiseKey(),g("أحسنتَ","أحسنتِ")],["L"+c.i,c.name+"... "+c.word]]);
+        playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
       }else{
-        feedback.textContent=g("حاول مرة ثانية 🌸 قل: ","حاولي مرة ثانية 🌸 قولي: ")+c.name;
+        feedback.textContent=g("حاول مرة ثانية","حاولي مرة ثانية")+voc()+" 🌸 "+g("قل: ","قولي: ")+c.name;
         micSay(heard?("سمعت: "+heard+g(" — اسمع الحرف وحاول 🎤"," — اسمعي الحرف وحاولي 🎤")):g("ما فهمت 🌸 اسمع الحرف وحاول 🎤","ما فهمت 🌸 اسمعي الحرف وحاولي 🎤"));
-        playSeq([["tryagain",g("حاول مرة أخرى","حاولي مرة أخرى")],["L"+c.i,c.name+"... "+c.word]]);
+        playSeq(tryAgainSeq([["L"+c.i,c.name+"... "+c.word]]));
       }
     });
   };
@@ -420,8 +502,8 @@ function startMic(c){
         micUnsupported();
       }else if(err==="no-speech"){
         micSay(g("ما سمعت صوتاً 🌸 اضغط الميكروفون وحاول مرة ثانية","ما سمعت صوتاً 🌸 اضغطي الميكروفون وحاولي مرة ثانية"));
-        feedback.textContent=g("حاول مرة ثانية 💪","حاولي مرة ثانية 💪");
-        playSeq([["tryagain",g("حاول مرة أخرى","حاولي مرة أخرى")],["L"+c.i,c.name+"... "+c.word]]);
+        feedback.textContent=g("حاول مرة ثانية","حاولي مرة ثانية")+voc()+" 💪";
+        playSeq(tryAgainSeq([["L"+c.i,c.name+"... "+c.word]]));
       }else if(err!=="aborted"){
         micSay(g("تعذّر السمع الآن 🌸 اللعبة تكمل عادياً، وحاول بالميكروفون لاحقاً","تعذّر السمع الآن 🌸 اللعبة تكمل عادياً، وحاولي بالميكروفون لاحقاً"));
       }
@@ -487,7 +569,7 @@ function hearBtn(key,text){
   b.onclick=()=>playClip(key,text);controls.appendChild(b);return b;
 }
 function roundLearn(c){
-  $("prompt").textContent=g("اضغط على الحرف واسمعه 👇","اضغطي على الحرف واسمعيه 👇");
+  $("prompt").textContent=g("اضغط على الحرف واسمعه","اضغطي على الحرف واسمعيه")+voc()+" 👇";
   const card=document.createElement("div");card.className="bigCard";
   card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","حرف "+c.name+"، "+c.word);
   card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();card.onclick();}};
@@ -498,7 +580,7 @@ function roundLearn(c){
     if(locked){playClip("L"+c.i,c.name+"... "+c.word);return;}
     locked=true;stars++;renderStars();recordAct(c,"learn");
     feedback.textContent=praiseText();celebrate(10);
-    playSeq([[praiseKey(),g("أحسنتَ","أحسنتِ")],["L"+c.i,c.name+"... "+c.word]]);
+    playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
     setTimeout(next,2400);
   };
   play.appendChild(card);
@@ -514,8 +596,8 @@ function roundChoose(c,pictureMode){
   const qKey=(pictureMode?"QP":"QL")+c.i;
   const qText=pictureMode?("أي صورة تبدأ بحرف "+c.name+"؟"):("بأي حرف تبدأ كلمة "+c.word+"؟");
   $("prompt").innerHTML=pictureMode
-    ?`أي صورة تبدأ بحرف <span style="color:${c.color};font-size:1.4em">${c.l}</span> ؟`
-    :`بأي حرف تبدأ هذه الصورة؟`;
+    ?`أي صورة تبدأ بحرف <span style="color:${c.color};font-size:1.4em">${c.l}</span>${childName?" يا "+esc(childName):""}؟`
+    :`بأي حرف تبدأ هذه الصورة${childName?" يا "+esc(childName):""}؟`;
   if(!pictureMode){
     const card=document.createElement("div");card.className="bigCard";
     card.innerHTML=`<div class="bigEmoji">${c.em}</div><div class="bigWord">${c.word}</div>`;
@@ -533,11 +615,11 @@ function roundChoose(c,pictureMode){
       if(o.l===c.l){
         locked=true;b.classList.add("good");stars++;renderStars();recordAct(c,pictureMode?"pic":"let");
         feedback.textContent=praiseText();celebrate(10);
-        playSeq([[praiseKey(),g("أحسنتَ","أحسنتِ")],["L"+c.i,c.name+"... "+c.word]]);
+        playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
         setTimeout(next,2400);
       }else{
         b.classList.add("bad");recordErr(c);feedback.textContent=encourageText();
-        playClip("tryagain",g("حاول مرة أخرى","حاولي مرة أخرى"));
+        playSeq(tryAgainSeq());
         setTimeout(()=>b.classList.remove("bad"),500);
       }
     };
@@ -567,7 +649,7 @@ const GUIDES=[
 const AR_NUM=["١","٢","٣"];
 function roundTrace(c){
   const lvl=Math.min(2,lp(c.i).traceLevel||0);
-  $("prompt").innerHTML=`${g("ارسم","ارسمي")} حرف <span style="color:${c.color};font-size:1.4em">${c.l}</span> ${g("بإصبعك","بإصبعكِ")} 👇`;
+  $("prompt").innerHTML=`${g("ارسم","ارسمي")} حرف <span style="color:${c.color};font-size:1.4em">${c.l}</span>${childName?" يا "+esc(childName):""} ${g("بإصبعك","بإصبعكِ")} 👇`;
   const report=document.createElement("div");report.id="traceReport";report.setAttribute("aria-live","polite");
   const lvlRow=document.createElement("div");lvlRow.className="lvlRow";
   const lvlNames=["🔵 منقّط","🫥 باهت","⭐ بلا دليل"];
@@ -588,7 +670,7 @@ function roundTrace(c){
   buildMask(c);
   drawGhost();
   const guide=GUIDES[c.i];
-  report.textContent="① "+g("ابدأ","ابدئي")+" عند ١ واتبع السهم"+(guide.dots.length?"، والنقاط "+guide.where+" أخيراً":"")+" ✏️";
+  report.textContent="① "+g("ابدأ","ابدئي")+voc()+" عند ١ واتبع السهم"+(guide.dots.length?"، والنقاط "+guide.where+" أخيراً":"")+" ✏️";
   const pos=e=>{
     const r=cv.getBoundingClientRect();
     return {x:(e.clientX-r.left)*600/r.width,y:(e.clientY-r.top)*600/r.height};
@@ -773,37 +855,37 @@ function checkTrace(){
     report.textContent="✔ "+g("أكملتَ جسم الحرف","أكملتِ جسم الحرف")+
       (stats.dotsExpected?" والنقاط في مكانها ✔":"")+" — "+g("أحسنتَ يا بطل!","أحسنتِ يا بطلة!");
     celebrate(16);
-    playSeq([[praiseKey(),g("أحسنتَ","أحسنتِ")],["drawn",g("أحسنتَ! رسمتَ الحرف","أحسنتِ! رسمتِ الحرف")],["L"+c.i,c.name+"... "+c.word]]);
+    playSeq(praiseSeq([["drawn",g("أحسنتَ! رسمتَ الحرف","أحسنتِ! رسمتِ الحرف")],["L"+c.i,c.name+"... "+c.word]]));
     setTimeout(next,2800);
   }else if(rep.kind==="empty"){
-    feedback.textContent=g("ارسم بإصبعك فوق النقط أولاً ✏️","ارسمي بإصبعكِ فوق النقط أولاً ✏️");
+    feedback.textContent=g("ارسم بإصبعك فوق النقط أولاً","ارسمي بإصبعكِ فوق النقط أولاً")+voc()+" ✏️";
     report.textContent="① "+g("ابدأ عند الرقم ١","ابدئي عند الرقم ١");
-    playClip("drawfirst",g("ارسم بإصبعك فوق النقط","ارسمي بإصبعكِ فوق النقط"));
+    playSeq(clipThenName("drawfirst",g("ارسم بإصبعك فوق النقط","ارسمي بإصبعكِ فوق النقط")));
   }else if(rep.kind==="dots"){
     trace.highlightDots=true;drawGhost();recordErr(c);
     const where=GUIDES[c.i].where;
     const names={1:g("نسيتَ النقطة","نسيتِ النقطة"),2:g("نسيتَ النقطتين","نسيتِ النقطتين"),3:g("نسيتَ النقاط الثلاث","نسيتِ النقاط الثلاث")};
-    feedback.textContent="🌸 "+names[rep.missing]+"! "+g("ضعها","ضعيها")+" "+where+" الحرف عند الدوائر الصفراء 👇";
+    feedback.textContent="🌸 "+names[rep.missing]+voc()+"! "+g("ضعها","ضعيها")+" "+where+" الحرف عند الدوائر الصفراء 👇";
     report.textContent="✔ "+g("أكملتَ جسم الحرف","أكملتِ جسم الحرف")+" — بقيت النقاط "+where+" فقط!";
-    playClip("dots"+rep.missing,g("بقيت النقاط، ضعها في مكانها","بقيت النقاط، ضعيها في مكانها"));
+    playSeq(clipThenName("dots"+rep.missing,g("بقيت النقاط، ضعها في مكانها","بقيت النقاط، ضعيها في مكانها")));
   }else if(rep.kind==="startLow"){
     recordErr(c);
-    feedback.textContent=g("محاولة جميلة! 🌸 ابدأ من الأعلى عند الرقم ١","محاولة جميلة! 🌸 ابدئي من الأعلى عند الرقم ١");
+    feedback.textContent=g("محاولة جميلة","محاولة جميلة")+voc()+"! 🌸 "+g("ابدأ من الأعلى عند الرقم ١","ابدئي من الأعلى عند الرقم ١");
     report.textContent="① "+g("بدأتَ من الأسفل — جرّب من الأعلى","بدأتِ من الأسفل — جرّبي من الأعلى");
-    playClip("startbottom",g("ابدأ من الأعلى عند الرقم واحد","ابدئي من الأعلى عند الرقم واحد"));
+    playSeq(clipThenName("startbottom",g("ابدأ من الأعلى عند الرقم واحد","ابدئي من الأعلى عند الرقم واحد")));
   }else if(rep.kind==="outside"){
     recordErr(c);
-    feedback.textContent=g("محاولة جميلة! 🌸 ابقَ قريباً من نقط الحرف، الخط الأخضر يعني أنك داخل الحرف","محاولة جميلة! 🌸 ابقي قريبة من نقط الحرف، الخط الأخضر يعني أنكِ داخل الحرف");
+    feedback.textContent=g("محاولة جميلة","محاولة جميلة")+voc()+"! 🌸 "+g("ابقَ قريباً من نقط الحرف، الخط الأخضر يعني أنك داخل الحرف","ابقي قريبة من نقط الحرف، الخط الأخضر يعني أنكِ داخل الحرف");
     report.textContent="🟢 "+g("اتبع الخط الأخضر فوق الحرف","اتبعي الخط الأخضر فوق الحرف");
-    playClip("outside",g("ابقَ قريباً من نقط الحرف","ابقي قريبة من نقط الحرف"));
+    playSeq(clipThenName("outside",g("ابقَ قريباً من نقط الحرف","ابقي قريبة من نقط الحرف")));
   }else if(rep.kind==="bodyDone"){
-    feedback.textContent=g("أكملتَ جسم الحرف! 🌸 أكمل الباقي فوق النقط","أكملتِ جسم الحرف! 🌸 أكملي الباقي فوق النقط");
+    feedback.textContent=g("أكملتَ جسم الحرف","أكملتِ جسم الحرف")+voc()+"! 🌸 "+g("أكمل الباقي فوق النقط","أكملي الباقي فوق النقط");
     report.textContent="✔ "+g("جسم الحرف جاهز، بقي قليل","جسم الحرف جاهز، بقي قليل");
-    playClip("bodydone",g("أكملت جسم الحرف! أكمل الباقي","أكملتِ جسم الحرف! أكملي الباقي"));
+    playSeq(clipThenName("bodydone",g("أكملت جسم الحرف! أكمل الباقي","أكملتِ جسم الحرف! أكملي الباقي")));
   }else{
-    feedback.textContent=g("محاولة جميلة! أكمل الرسم فوق كل النقط 🌸","محاولة جميلة! أكملي الرسم فوق كل النقط 🌸");
+    feedback.textContent=g("محاولة جميلة","محاولة جميلة")+voc()+"! "+g("أكمل الرسم فوق كل النقط","أكملي الرسم فوق كل النقط")+" 🌸";
     report.textContent="✏️ "+g("أكمل فوق كل نقط الحرف","أكملي فوق كل نقط الحرف");
-    playClip("drawmore",g("محاولة جميلة، أكمل الرسم فوق النقط","محاولة جميلة، أكملي الرسم فوق النقط"));
+    playSeq(clipThenName("drawmore",g("محاولة جميلة، أكمل الرسم فوق النقط","محاولة جميلة، أكملي الرسم فوق النقط")));
   }
 }
 function traceCoverage(c,points){
@@ -817,12 +899,12 @@ function final(){
   $("prompt").textContent="";
   play.innerHTML=`<div class="bigCard" style="cursor:default">
     <div id="finalEmoji">🦜🏆🎉⭐</div>
-    <div class="bigWord">${g("أنت بطل الحروف!","أنتِ بطلة الحروف!")}</div>
+    <div class="bigWord">${g("أنت بطل الحروف","أنتِ بطلة الحروف")}${childName?" يا "+esc(childName):""}!</div>
     <p class="sub">جمعت ${stars} نجمة ⭐</p>
     <div class="finalLetters">${LETTERS.map(x=>x.l).join(" ")}</div>
   </div>`;
   feedback.textContent=praiseText();
-  celebrate(40);playClip("final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف"));
+  celebrate(40);playSeq([["final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف")],["@tts",childName?"مبروك يا "+childName+"!":""]]);
   const again=document.createElement("button");again.className="btn green";again.textContent=g("🔄 العب مرة أخرى","🔄 العبي مرة أخرى");
   again.onclick=()=>{stage=0;idx=0;locked=false;order=LETTERS.map((_,i)=>i);renderRound();};controls.appendChild(again);
   const cert=document.createElement("button");cert.className="btn blue";cert.textContent="🏆 شهادتي";
@@ -885,9 +967,9 @@ function mapProgressBar(){$("bar").style.width=(totalLetterStars()/(LETTERS.leng
 
 function showMap(){
   freeMode=false;
-  screenHead("🗺️ خريطة الحروف",g("اختر حرفاً وابدأ اللعب 👇","اختري حرفاً وابدئي اللعب 👇"));
+  screenHead("🗺️ خريطة الحروف",g("اختر حرفاً وابدأ اللعب","اختري حرفاً وابدئي اللعب")+voc()+" 👇");
   renderStars();mapProgressBar();
-  play.appendChild(kokoRow(g("أنا كوكو! 🦜 اختر حرفاً يا بطل!","أنا كوكو! 🦜 اختري حرفاً يا بطلة!"),46));
+  play.appendChild(kokoRow(childName?("أهلاً يا "+esc(childName)+"! 🦜 "+g("اختر حرفاً يا بطل!","اختري حرفاً يا بطلة!")):g("أنا كوكو! 🦜 اختر حرفاً يا بطل!","أنا كوكو! 🦜 اختري حرفاً يا بطلة!"),46));
   const grid=document.createElement("div");grid.className="mapGrid";
   LETTERS.forEach(c=>{
     const b=document.createElement("button");
@@ -907,7 +989,7 @@ function showMap(){
 function letterHub(i){
   freeMode=true;freeIdx=i;
   const c=LETTERS[i];
-  screenHead("🦜 حرف "+c.name,g("ماذا تريد أن تلعب؟ 👇","ماذا تريدين أن تلعبي؟ 👇"));
+  screenHead("🦜 حرف "+c.name,g("ماذا تريد أن تلعب","ماذا تريدين أن تلعبي")+voc()+"؟ 👇");
   mapProgressBar();
   const head=document.createElement("div");head.className="hubHead";
   head.innerHTML=`<span class="hubLetter" style="color:${c.color}">${c.l}</span><span class="hubEmoji">${c.em}</span><span style="font-size:clamp(18px,3.6vh,26px);font-weight:900;color:#b8860b">${starStr(starsFor(i))}</span>`;
@@ -955,7 +1037,7 @@ function shapeForms(c){
   return j?[c.l+"ـ","ـ"+c.l+"ـ","ـ"+c.l]:[c.l,"ـ"+c.l,"ـ"+c.l];
 }
 function roundShapes(c){
-  screenHead("🌈 أشكال حرف "+c.name,g("اضغط على كل شكل واسمعه 👇","اضغطي على كل شكل واسمعيه 👇"));
+  screenHead("🌈 أشكال حرف "+c.name,g("اضغط على كل شكل واسمعه","اضغطي على كل شكل واسمعيه")+voc()+" 👇");
   play.appendChild(kokoRow(g("شكل الحرف يتغيّر في الكلمة!","شكل الحرف يتغيّر في الكلمة!"),50));
   const row=document.createElement("div");row.className="shapeRow";
   const posNames=["أول الكلمة","وسط الكلمة","آخر الكلمة"];
@@ -976,7 +1058,7 @@ function roundShapes(c){
   btn(g("✔ فهمت!","✔ فهمتِ!"),"green",()=>{
     recordAct(c,"shapes");stars++;renderStars();celebrate(12);
     feedback.textContent=praiseText();
-    playSeq([[praiseKey(),g("أحسنتَ","أحسنتِ")]]);
+    playSeq(praiseSeq());
     setTimeout(()=>letterHub(c.i),1300);
   });
   btn("↩️ رجوع","blue",()=>letterHub(c.i));
@@ -1000,7 +1082,7 @@ const HARAKAT_EX=[
 ];
 const HAR_NAMES=["فتحة","كسرة","ضمة"], HAR_KEYS=["a","i","u"];
 function roundHarakat(c){
-  screenHead("🔊 حركات حرف "+c.name,g("اضغط واسمع صوت الحرف 👇","اضغطي واسمعي صوت الحرف 👇"));
+  screenHead("🔊 حركات حرف "+c.name,g("اضغط واسمع صوت الحرف","اضغطي واسمعي صوت الحرف")+voc()+" 👇");
   play.appendChild(kokoRow(g("اسمع الحركات الثلاث كلها!","اسمعي الحركات الثلاث كلها!"),50));
   const heard=new Set();
   const row=document.createElement("div");row.className="harRow";
@@ -1028,7 +1110,7 @@ function roundHarakat(c){
 
 /* ===== صيد الحرف ===== */
 function roundHunt(c){
-  screenHead("🫧 "+g("صيد الحرف","اصطادي الحرف"),g("اصطد حرف ","اصطادي حرف ")+c.l+" في الفقاعات 👇");
+  screenHead("🫧 "+g("صيد الحرف","اصطادي الحرف"),g("اصطد حرف ","اصطادي حرف ")+c.l+" في الفقاعات"+voc()+" 👇");
   let found=0;const need=3;
   const counter=document.createElement("div");
   counter.style.cssText="font-size:clamp(18px,3.6vh,26px);font-weight:900;color:#146c94";
@@ -1052,17 +1134,17 @@ function roundHunt(c){
         b.disabled=true;b.classList.add("popped");b.textContent="⭐";
         found++;counter.textContent="⭐ ".repeat(found)+"○ ".repeat(need-found);
         feedback.textContent=praiseText();
-        playClip(praiseKey(),g("أحسنتَ","أحسنتِ"));
+        playSeq(praiseSeq());
         if(found>=need){
           recordAct(c,"hunt");stars++;renderStars();celebrate(18);
           feedback.textContent=praiseText()+g(" اصطدتَ حرف "," اصطدتِ حرف ")+c.l+"! 🫧⭐";
-          playSeq([[praiseKey(),g("أحسنتَ","أحسنتِ")],["L"+c.i,c.name+"... "+c.word]]);
+          playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
           setTimeout(()=>letterHub(c.i),2200);
         }
       }else{
         b.classList.add("bad");recordErr(c);
         feedback.textContent=encourageText()+g(" ابحث عن "," ابحثي عن ")+c.l;
-        playClip("tryagain",g("حاول مرة أخرى","حاولي مرة أخرى"));
+        playSeq(tryAgainSeq());
         setTimeout(()=>b.classList.remove("bad"),500);
       }
     };
@@ -1076,7 +1158,7 @@ function roundHunt(c){
 
 /* ===== مطابقة الحرف بصورته ===== */
 function roundMatch(c){
-  screenHead("🧩 مطابقة",g("طابق كل حرف مع صورته 👇","طابقي كل حرف مع صورته 👇"));
+  screenHead("🧩 مطابقة",g("طابق كل حرف مع صورته","طابقي كل حرف مع صورته")+voc()+" 👇");
   const set=shuffle([c,...shuffle(LETTERS.filter(x=>x.i!==c.i)).slice(0,3)]);
   let selLetter=null,selPic=null,done=0;
   const wrap=document.createElement("div");wrap.className="matchWrap";
@@ -1090,7 +1172,7 @@ function roundMatch(c){
       L.classList.add("ok");P.classList.add("ok");L.disabled=P.disabled=true;
       done++;const m=LETTERS[+L.dataset.i];recordAct(m,"match");
       feedback.textContent=praiseText()+" "+m.l+" = "+m.word+" "+m.em;
-      playSeq([[praiseKey(),g("أحسنتَ","أحسنتِ")],["L"+m.i,m.name+"... "+m.word]]);
+      playSeq(praiseSeq([["L"+m.i,m.name+"... "+m.word]]));
       if(done>=set.length){
         stars++;renderStars();celebrate(20);
         setTimeout(()=>letterHub(c.i),2400);
@@ -1098,7 +1180,7 @@ function roundMatch(c){
     }else{
       L.classList.add("bad");P.classList.add("bad");recordErr(LETTERS[+L.dataset.i]);
       feedback.textContent=encourageText();
-      playClip("tryagain",g("حاول مرة أخرى","حاولي مرة أخرى"));
+      playSeq(tryAgainSeq());
       setTimeout(()=>{L.classList.remove("bad","sel");P.classList.remove("bad","sel");},550);
     }
   }
@@ -1132,6 +1214,7 @@ function showCert(){
   box.innerHTML=`<div class="certCard">
     ${kokoSVG(76)}
     <h2>🏆 شهادة ${g("بطل","بطلة")} الحروف 🏆</h2>
+    ${childName?`<div class="certName">${esc(childName)}</div>`:""}
     <p class="sub">لعبة كوكو للحروف الهجائية</p>
     <div class="certStars">⭐ ${g("جمعتَ","جمعتِ")} ${totalLetterStars()} من ${LETTERS.length*3} نجمة ⭐</div>
     <p style="font-weight:900;color:#146c94;margin:8px 0 2px">${mastered.length?g("أتقنتَ هذه الحروف:","أتقنتِ هذه الحروف:"):"العب أكثر لتتقن الحروف! 🦜"}</p>
@@ -1142,12 +1225,12 @@ function showCert(){
   play.appendChild(box);
   feedback.textContent=praiseText();
   celebrate(24);
-  playClip("final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف"));
+  playSeq([["final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف")],["@tts",childName?"مبروك يا "+childName+"!":""]]);
   btn("🖨️ طباعة الشهادة","green",()=>window.print(),"طباعة أو حفظ الشهادة");
   btn("🗺️ الخريطة","blue",showMap);
 }
 function showAdult(){
-  screenHead("👨‍👩‍👧 ملخص للكبير","التقدم محفوظ على هذا الجهاز فقط، ولا يُرسل لأي خادم.");
+  screenHead("👨‍👩‍👧 ملخص للكبير",(childName?("تقدم "+childName+" — "):"")+"التقدم والاسم محفوظان على هذا الجهاز فقط، ولا يُرسل شيء لأي خادم.");
   const box=document.createElement("div");box.className="scrollBox";
   const actNames={learn:"تعرّف",pic:"صورة",let:"حرف",trace:"رسم",shapes:"أشكال",harakat:"حركات",hunt:"صيد",match:"مطابقة",mic:"نطق"};
   let rows=LETTERS.map(c=>{
@@ -1175,7 +1258,7 @@ if(location.protocol.indexOf("http")===0&&"serviceWorker" in navigator){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 /* خطافات اختبار وروابط شاشات مباشرة (#map #hub-1 #shapes-1 #harakat-1 #hunt-1 #match-1 #trace-2 #cert #adult #selftest) */
-window.__koko={traceReport,starsFor,totalLetterStars,masteredLetters,reviewLetters,recordAct,recordErr,shapeForms,LETTERS,SHAPES,HARAKAT_EX,GUIDES,
+window.__koko={traceReport,starsFor,totalLetterStars,masteredLetters,reviewLetters,recordAct,recordErr,shapeForms,LETTERS,SHAPES,HARAKAT_EX,GUIDES,sanitizeName,voc,praiseText,encourageText,getName:()=>childName,setName:saveName,
   getProg:()=>JSON.parse(JSON.stringify(prog)),resetProg:()=>{prog={letters:{}};sessionErr.clear();saveProg();}};
 function hashRoute(){
   const h=(location.hash||"").slice(1);if(!h)return false;
@@ -1246,6 +1329,13 @@ function runSelfTest(){
   checkTrace();
   T("trace ba success records act",!!lp(1).act.trace&&trace.done);
   T("trace level faded after success",lp(1).traceLevel>=1);
+  const savedName=childName,savedGender=gender;
+  saveName("  سارة <b>  ");gender="girl";
+  T("name sanitized+saved",childName==="سارة b"&&localStorage.getItem("huroofChildName")==="سارة b");
+  T("praise addresses girl by name",praiseText().includes("يا سارة b"));
+  T("encourage addresses girl by name",encourageText().includes("يا سارة b"));
+  saveName("");T("name skip clears storage",childName===""&&!localStorage.getItem("huroofChildName")&&voc()==="");
+  saveName(savedName);gender=savedGender;applyGender();
   const fails=out.filter(x=>x.startsWith("FAIL")).length;
   document.title="SELFTEST "+(fails?"FAIL "+fails:"ALL PASS "+out.length);
   screenHead("🧪 اختبار ذاتي",out.join(" | "));
