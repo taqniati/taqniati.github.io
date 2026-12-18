@@ -16,6 +16,12 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  /* منع قائمة الضغطة المطولة وتحديد النص في اللعبة كلها */
+  html,body,.wrap,.wrap *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  body{touch-action:manipulation}
+  img,a{-webkit-user-drag:none}
+  /* الاستثناء الوحيد: حقل اسم الطفل يبقى طبيعياً للكتابة واللصق والتحديد */
+  .wrap input,.wrap textarea,input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:auto}
   html,body{height:100%}
   body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#fff7d6,#ffe3f1 55%,#dff3ff);color:#333;text-align:center;overflow:hidden}
   .wrap{max-width:640px;margin:0 auto;padding:6px 10px calc(8px + env(safe-area-inset-bottom));height:100vh;height:100svh;display:flex;flex-direction:column}
@@ -1342,6 +1348,12 @@ function runSelfTest(){
   const pre=document.createElement("pre");pre.id="selftestOut";pre.style.cssText="white-space:pre-wrap;font-size:15px;text-align:right";
   pre.textContent=out.join("\n");play.appendChild(pre);
 }
+/* منع قائمة الضغطة المطولة وسحب الصور/الروابط، عدا حقل الاسم */
+["contextmenu","dragstart","selectstart"].forEach(ev=>document.addEventListener(ev,e=>{
+  if(e.target&&e.target.closest&&e.target.closest("input,textarea"))return;
+  e.preventDefault();
+},{passive:false}));
+document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
 if("speechSynthesis" in window)speechSynthesis.getVoices();
 start();
 hashRoute();
