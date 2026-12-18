@@ -72,6 +72,9 @@
   #childNameInput:focus{border-color:#ff6b9d}
   .nameNote{font-size:clamp(12px,2.4vh,16px);font-weight:700;color:#888}
   .skipNameBtn{background:#fff;border:3px solid #8ecae6;border-radius:99px;font-family:inherit;font-weight:900;font-size:clamp(15px,3vh,20px);padding:6px 22px;cursor:pointer;color:#146c94}
+  .recRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+  .recBtn{background:#fff3f6;border:3px solid #ef476f;border-radius:99px;font-family:inherit;font-weight:900;font-size:clamp(15px,3vh,20px);padding:6px 20px;cursor:pointer;color:#c9184a}
+  .recBtn.recording{background:#ef476f;color:#fff;animation:pop .6s infinite alternate}
   .certName{font-size:clamp(30px,6.4vh,46px);font-weight:900;color:#e63946;line-height:1.35;margin:2px 0}
   #genderSwitch{align-self:flex-start;background:#fff;border:3px solid #f2b8d8;border-radius:99px;font-family:inherit;font-weight:800;font-size:clamp(13px,2.4vh,16px);padding:4px 14px;cursor:pointer;color:#7b2d8b}
   #micMsg{font-size:clamp(13px,2.5vh,17px);font-weight:700;color:#7b2d8b;line-height:1.35;padding:0 8px;flex:none}
@@ -157,8 +160,9 @@
   @keyframes floaty{from{transform:translateY(-7px)}to{transform:translateY(9px)}}
   .bubble.popped{animation:pop .45s forwards;background:#e6ffe9;border-color:#2a9d3a}
   .bubble.bad{animation:shake .45s}
-  .matchWrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(96vw,520px)}
-  .matchCol{display:grid;gap:8px}
+  .matchWrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(96vw,520px);flex:1;min-height:0;max-height:100%}
+  .matchCol{display:grid;grid-template-rows:repeat(4,1fr);gap:8px;min-height:0}
+  .matchBtn{min-height:0;overflow:hidden}
   .matchBtn{background:#fff;border:4px solid #8ecae6;border-radius:20px;padding:6px 2px;cursor:pointer;font-family:inherit;font-weight:900;transition:transform .15s;min-width:0;line-height:1.25}
   .matchBtn .ml{font-size:min(8vh,16vw);display:block}
   .matchBtn .me{font-size:min(7vh,14vw);display:block}
@@ -189,6 +193,12 @@
     .kokoBubble{font-size:clamp(15px,3.4vh,20px);padding:4px 12px}
     #bubbleBox{width:min(88vw,720px)}
     .bubble{width:min(13vh,84px);height:min(13vh,84px);font-size:min(7.5vh,44px)}
+    .matchWrap{width:min(88vw,640px);gap:10px}
+    .matchCol{gap:6px}
+    .matchBtn{padding:2px;border-width:3px;border-radius:16px}
+    .matchBtn .ml{font-size:min(6vh,10vw);line-height:1.1}
+    .matchBtn .me{font-size:min(5vh,9vw);line-height:1.1}
+    .matchBtn .mw{font-size:clamp(13px,2.6vh,18px);line-height:1.15}
   }
   @media print{
     body{background:#fff;overflow:visible}
@@ -257,6 +267,13 @@ function saveName(v){
   childName=sanitizeName(v);
   try{if(childName)localStorage.setItem("huroofChildName",childName);else localStorage.removeItem("huroofChildName");}catch(e){}
 }
+/* تسجيل اسم الطفل بصوت الكبير: يبقى على الجهاز فقط ولا يُرفع لأي خادم أبداً */
+let nameAudioSrc="";
+try{nameAudioSrc=localStorage.getItem("huroofNameAudio")||"";}catch(e){}
+function saveNameAudio(src){
+  nameAudioSrc=src||"";
+  try{if(nameAudioSrc)localStorage.setItem("huroofNameAudio",nameAudioSrc);else localStorage.removeItem("huroofNameAudio");}catch(e){}
+}
 function esc(t){return (t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function voc(){return childName?" يا "+childName:"";}
 function isGirl(){return gender==="girl";}
@@ -290,7 +307,8 @@ function chooseGender(){
     try{localStorage.setItem("huroofGender",val);}catch(e){}
     applyGender();
     choosingSwitch=false;renderStars();showMap();
-    if(interacted)playSeq([["koko","أنا كوكو! هيا نلعب ونتعلم الحروف!"],["@tts",childName?"أهلاً يا "+childName+"!":""]]);
+    if(childName)playSeq([["@name","أهلاً يا "+childName+"!"],["koko","أنا كوكو! هيا نلعب ونتعلم الحروف!"]]);
+    else if(interacted)playClip("koko","أنا كوكو! هيا نلعب ونتعلم الحروف!");
   };
   [["boy","👦","أنا ولد"],["girl","👧","أنا بنت"]].forEach(([val,face,who])=>{
     const b=document.createElement("button");b.className="genderCard";
@@ -308,7 +326,43 @@ function chooseGender(){
   input.addEventListener("keydown",e=>{
     if(e.key==="Enter"){e.preventDefault();if(gender)proceed(gender);else{status.textContent="اختر: أنا ولد أم أنا بنت؟ 👇";const first=box.querySelector(".genderCard");if(first)first.focus();}}
   });
-  wrap.append(label,input,note,box,skip,status);
+  /* تسجيل الاسم بصوت الكبير بديلاً موثوقاً عن نطق الجهاز */
+  const recRow=document.createElement("div");recRow.className="recRow";
+  const recBtn=document.createElement("button");recBtn.type="button";recBtn.className="recBtn";
+  const playRecBtn=document.createElement("button");playRecBtn.type="button";playRecBtn.className="skipNameBtn";playRecBtn.textContent="▶️ اسمع التسجيل";
+  const delRecBtn=document.createElement("button");delRecBtn.type="button";delRecBtn.className="skipNameBtn";delRecBtn.textContent="🗑️ احذف التسجيل";
+  const refreshRec=()=>{
+    recBtn.textContent=nameAudioSrc?"🎤 أعد تسجيل الاسم بصوتك":"🎤 سجّل اسم طفلك بصوتك";
+    playRecBtn.style.display=nameAudioSrc?"":"none";
+    delRecBtn.style.display=nameAudioSrc?"":"none";
+  };
+  let recorder=null,recChunks=[],recTimer=null;
+  recBtn.onclick=async()=>{
+    if(recorder&&recorder.state==="recording"){recorder.stop();return;}
+    if(!navigator.mediaDevices||!window.MediaRecorder){status.textContent="التسجيل غير مدعوم في هذا المتصفح؛ افتح اللعبة بكروم.";return;}
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      recChunks=[];recorder=new MediaRecorder(stream);
+      recorder.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data);};
+      recorder.onstop=()=>{
+        clearTimeout(recTimer);stream.getTracks().forEach(t=>t.stop());
+        recBtn.classList.remove("recording");
+        const blob=new Blob(recChunks,{type:recorder.mimeType||"audio/webm"});
+        if(blob.size>900000){status.textContent="التسجيل طويل؛ جرّب تسجيلاً أقصر: قل «يا» ثم الاسم فقط.";refreshRec();return;}
+        const rd=new FileReader();
+        rd.onload=()=>{saveNameAudio(rd.result);refreshRec();status.textContent="حُفظ التسجيل على هذا الجهاز فقط ✅ اضغط «اسمع التسجيل» للتجربة.";};
+        rd.readAsDataURL(blob);
+      };
+      recorder.start();recBtn.classList.add("recording");recBtn.textContent="⏺️ يسجّل الآن... قل: يا ثم الاسم، ثم اضغط للإيقاف";
+      status.textContent="للكبير: قل «يا» ثم اسم طفلك بوضوح، وسيُحفظ الصوت على هذا الجهاز فقط.";
+      recTimer=setTimeout(()=>{if(recorder&&recorder.state==="recording")recorder.stop();},4000);
+    }catch(e){status.textContent="لم يُسمح بالميكروفون؛ اسمح به من إعدادات المتصفح ثم جرّب.";}
+  };
+  playRecBtn.onclick=()=>{if(nameAudioSrc){try{new Audio(nameAudioSrc).play();}catch(e){}}};
+  delRecBtn.onclick=()=>{saveNameAudio("");refreshRec();status.textContent="حُذف تسجيل الاسم من هذا الجهاز.";};
+  refreshRec();
+  recRow.append(recBtn,playRecBtn,delRecBtn);
+  wrap.append(label,input,note,recRow,box,skip,status);
   play.innerHTML="";play.appendChild(wrap);
 }
 const STAGES=[
@@ -326,20 +380,62 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 
 /* ===== الصوت: مقاطع عربية مضمّنة في الملف، ونطق الجهاز احتياط فقط ===== */
 let curAudio=null;
+let arabicVoice=null;
+function pickArabicVoice(){
+  try{
+    const vs=speechSynthesis.getVoices()||[];
+    arabicVoice=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith("ar"))||arabicVoice;
+  }catch(e){}
+  return arabicVoice;
+}
+if("speechSynthesis" in window){
+  pickArabicVoice();
+  try{speechSynthesis.addEventListener("voiceschanged",pickArabicVoice);}catch(e){}
+  /* تفعيل نطق الجهاز بأول لمسة حتى لا يرفضه أندرويد لاحقاً */
+  document.addEventListener("pointerdown",()=>{
+    pickArabicVoice();
+    try{speechSynthesis.resume();}catch(e){}
+  },{once:true});
+}
 function speakText(text,done){
   if(!text){if(done)done();return;}
-  try{
-    if(!("speechSynthesis" in window)){if(done)done();return;}
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang="ar-SA";u.rate=.85;u.pitch=1.1;
-    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("ar"));
-    if(v)u.voice=v;
-    let finished=false;
-    const fin=()=>{if(!finished){finished=true;if(done)done();}};
-    u.onend=fin;u.onerror=fin;
-    speechSynthesis.speak(u);
-    setTimeout(fin,5000);
-  }catch(e){if(done)done();}
+  if(!("speechSynthesis" in window)){if(done)done();return;}
+  let finished=false;
+  const fin=()=>{if(!finished){finished=true;if(done)done();}};
+  const utter=()=>{
+    try{
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang="ar-SA";u.rate=.85;u.pitch=1.1;
+      const v=pickArabicVoice();if(v){try{u.voice=v;}catch(e){}}
+      u.onend=fin;u.onerror=fin;
+      speechSynthesis.resume();
+      speechSynthesis.speak(u);
+      setTimeout(fin,5000);
+    }catch(e){fin();}
+  };
+  /* الأصوات قد لا تكون جاهزة أول مرة على أندرويد: انتظرها قليلاً ثم انطق على أي حال */
+  if(!pickArabicVoice()&&(speechSynthesis.getVoices()||[]).length===0){
+    let waited=false;
+    const go=()=>{if(!waited){waited=true;utter();}};
+    try{speechSynthesis.addEventListener("voiceschanged",go,{once:true});}catch(e){}
+    setTimeout(go,900);
+  }else utter();
+}
+/* نطق الاسم: التسجيل المحلي إن وجد، وإلا نطق الجهاز */
+function speakName(text,done){
+  if(nameAudioSrc){
+    try{
+      if(curAudio)curAudio.pause();
+      const a=new Audio(nameAudioSrc);curAudio=a;
+      let finished=false;
+      const fin=()=>{if(!finished){finished=true;if(done)done();}};
+      a.onended=fin;a.onerror=()=>speakText(text,fin);
+      const p=a.play();if(p&&p.catch)p.catch(()=>speakText(text,fin));
+      setTimeout(fin,6000);
+      return;
+    }catch(e){}
+  }
+  speakText(text,done);
 }
 function speakFallback(text){
   try{
@@ -347,8 +443,7 @@ function speakFallback(text){
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
     u.lang="ar-SA";u.rate=.82;u.pitch=1.1;
-    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith("ar"));
-    if(v)u.voice=v;
+    const v=pickArabicVoice();if(v){try{u.voice=v;}catch(e){}}
     speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -369,17 +464,18 @@ function playClip(key,fallbackText,done){
   }catch(e){if(fallbackText)speakFallback(fallbackText);if(done)done();}
 }
 function playSeq(items){
-  items=(items||[]).filter(it=>it&&it[0]&&!(it[0]==="@tts"&&!it[1]));
+  items=(items||[]).filter(it=>it&&it[0]&&!((it[0]==="@tts"||it[0]==="@name")&&!it[1]&&!nameAudioSrc));
   if(!items.length)return;
   const [key,text]=items[0];
   if(key==="@tts"){speakText(text,()=>playSeq(items.slice(1)));return;}
+  if(key==="@name"){speakName(text,()=>playSeq(items.slice(1)));return;}
   playClip(key,text,()=>playSeq(items.slice(1)));
 }
 /* نطق الاسم بنطق الجهاز باعتدال: مرة من كل مرتين تشجيع/تصحيح صوتياً، والنص يخاطب بالاسم دائماً */
 let nameAudioCount=0;
 function nameTtsItem(){
   if(!childName)return null;
-  return (nameAudioCount++%2===0)?["@tts","يا "+childName+"!"]:null;
+  return (nameAudioCount++%2===0)?["@name","يا "+childName+"!"]:null;
 }
 function praiseSeq(extra){
   const items=[[praiseKey(),g("أحسنتَ","أحسنتِ")]];
@@ -910,7 +1006,7 @@ function final(){
     <div class="finalLetters">${LETTERS.map(x=>x.l).join(" ")}</div>
   </div>`;
   feedback.textContent=praiseText();
-  celebrate(40);playSeq([["final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف")],["@tts",childName?"مبروك يا "+childName+"!":""]]);
+  celebrate(40);playSeq([["final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف")],["@name",childName?"مبروك يا "+childName+"!":""]]);
   const again=document.createElement("button");again.className="btn green";again.textContent=g("🔄 العب مرة أخرى","🔄 العبي مرة أخرى");
   again.onclick=()=>{stage=0;idx=0;locked=false;order=LETTERS.map((_,i)=>i);renderRound();};controls.appendChild(again);
   const cert=document.createElement("button");cert.className="btn blue";cert.textContent="🏆 شهادتي";
@@ -1231,7 +1327,7 @@ function showCert(){
   play.appendChild(box);
   feedback.textContent=praiseText();
   celebrate(24);
-  playSeq([["final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف")],["@tts",childName?"مبروك يا "+childName+"!":""]]);
+  playSeq([["final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف")],["@name",childName?"مبروك يا "+childName+"!":""]]);
   btn("🖨️ طباعة الشهادة","green",()=>window.print(),"طباعة أو حفظ الشهادة");
   btn("🗺️ الخريطة","blue",showMap);
 }
