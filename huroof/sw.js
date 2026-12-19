@@ -1,8 +1,14 @@
-/* لعبة كوكو للحروف الهجائية — عمل بلا إنترنت بعد أول فتح */
-const CACHE = "koko-huroof-v8";
+/* لعبة كوكو للحروف الهجائية — كاش أولاً مع تحديث في الخلفية، عمل بلا إنترنت بعد أول فتح */
+const CACHE = "koko-huroof-v9";
 const ASSETS = [
   "./",
   "./index.html",
+  "./audio-core.js",
+  "./audio-names.js",
+  "./audio-g0.js",
+  "./audio-g1.js",
+  "./audio-g2.js",
+  "./audio-g3.js",
   "./manifest.webmanifest",
   "./icon.svg",
   "./og.svg"
@@ -24,13 +30,16 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
-        return res;
-      })
-      .catch(() => caches.match(e.request, { ignoreSearch: true })
-        .then((hit) => hit || caches.match("./index.html")))
+    caches.match(e.request, { ignoreSearch: true }).then((hit) => {
+      const refresh = fetch(e.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => hit || caches.match("./index.html"));
+      /* كاش أولاً: لا تعلق على شبكة ضعيفة، والتحديث يصل في الخلفية */
+      return hit || refresh;
+    })
   );
 });
