@@ -956,34 +956,34 @@ function roundChoose(c,pictureMode){
 /* ===== مرحلة التتبع / الكتابة: خطوات مرقّمة وتصحيح موجّه ===== */
 let trace=null;
 const GUIDES=[
- {steps:[{x:300,y:115,dx:0,dy:1}],dots:[]},                                            /* أ */
- {steps:[{x:475,y:290,dx:-1,dy:.3}],dots:[{x:300,y:450}],where:"تحت"},                  /* ب */
- {steps:[{x:475,y:290,dx:-1,dy:.3}],dots:[{x:252,y:250},{x:348,y:250}],where:"فوق"},    /* ت */
- {steps:[{x:475,y:290,dx:-1,dy:.3}],dots:[{x:300,y:190},{x:252,y:245},{x:348,y:245}],where:"فوق"}, /* ث */
- {steps:[{x:445,y:168,dx:-.65,dy:.75}],dots:[{x:300,y:392}],where:"تحت"},               /* ج */
- {steps:[{x:445,y:168,dx:-.65,dy:.75}],dots:[]},                                        /* ح */
- {steps:[{x:445,y:168,dx:-.65,dy:.75}],dots:[{x:300,y:195}],where:"فوق"},               /* خ */
- {steps:[{x:450,y:198,dx:-.75,dy:.65}],dots:[]},                                        /* د */
- {steps:[{x:450,y:198,dx:-.75,dy:.65}],dots:[{x:300,y:195}],where:"فوق"},               /* ذ */
- {steps:[{x:415,y:218,dx:-.3,dy:1}],dots:[]},                                           /* ر */
- {steps:[{x:415,y:218,dx:-.3,dy:1}],dots:[{x:300,y:195}],where:"فوق"},                  /* ز */
- {steps:[{x:455,y:255,dx:-1,dy:0.25}],dots:[]},
- {steps:[{x:455,y:255,dx:-1,dy:0.25}],dots:[{x:300,y:165},{x:252,y:218},{x:348,y:218}],where:"فوق"},
- {steps:[{x:430,y:250,dx:-0.8,dy:0.4}],dots:[]},
- {steps:[{x:430,y:250,dx:-0.8,dy:0.4}],dots:[{x:300,y:175}],where:"فوق"},
- {steps:[{x:360,y:120,dx:0,dy:1}],dots:[]},
- {steps:[{x:360,y:120,dx:0,dy:1}],dots:[{x:300,y:150}],where:"فوق"},
- {steps:[{x:430,y:205,dx:-0.8,dy:0.5}],dots:[]},
- {steps:[{x:430,y:205,dx:-0.8,dy:0.5}],dots:[{x:300,y:140}],where:"فوق"},
- {steps:[{x:400,y:225,dx:-0.7,dy:0.6}],dots:[{x:300,y:150}],where:"فوق"},
- {steps:[{x:400,y:225,dx:-0.7,dy:0.6}],dots:[{x:252,y:150},{x:348,y:150}],where:"فوق"},
- {steps:[{x:430,y:120,dx:-0.35,dy:1},{x:330,y:215,dx:0.5,dy:0.6}],dots:[]},
- {steps:[{x:345,y:115,dx:0.1,dy:1}],dots:[]},
- {steps:[{x:360,y:240,dx:-0.5,dy:0.8}],dots:[]},
- {steps:[{x:460,y:250,dx:-0.9,dy:0.45}],dots:[{x:300,y:270}],where:"فوق"},
- {steps:[{x:400,y:200,dx:-0.7,dy:0.7}],dots:[]},
- {steps:[{x:395,y:215,dx:-0.7,dy:0.65}],dots:[]},
- {steps:[{x:460,y:250,dx:-0.9,dy:0.45}],dots:[{x:252,y:455},{x:348,y:455}],where:"تحت"}
+ {paths:[[[302,92],[300,382]],[[330,12],[298,30],[282,55],[322,72]]],dots:[]},                                            /* أ */
+ {paths:[[[438,190],[448,285],[405,355],[310,380],[215,372],[155,325],[148,242]]],dots:[{x:300,y:450}],where:"تحت"},                  /* ب */
+ {paths:[[[438,190],[448,285],[405,355],[310,380],[215,372],[155,325],[148,242]]],dots:[{x:252,y:250},{x:348,y:250}],where:"فوق"},    /* ت */
+ {paths:[[[438,190],[448,285],[405,355],[310,380],[215,372],[155,325],[148,242]]],dots:[{x:300,y:190},{x:252,y:245},{x:348,y:245}],where:"فوق"}, /* ث */
+ {paths:[[[432,228],[345,206],[255,202],[198,232],[198,292],[255,330],[355,345],[305,385],[232,420],[202,475],[230,528],[320,545],[435,500]]],dots:[{x:300,y:392}],where:"تحت"},               /* ج */
+ {paths:[[[432,228],[345,206],[255,202],[198,232],[198,292],[255,330],[355,345],[305,385],[232,420],[202,475],[230,528],[320,545],[435,500]]],dots:[]},                                        /* ح */
+ {paths:[[[432,228],[345,206],[255,202],[198,232],[198,292],[255,330],[355,345],[305,385],[232,420],[202,475],[230,528],[320,545],[435,500]]],dots:[{x:300,y:195}],where:"فوق"},               /* خ */
+ {paths:[[[332,178],[362,255],[360,340],[305,382],[238,375],[218,345]]],dots:[]},                                        /* د */
+ {paths:[[[332,178],[362,255],[360,340],[305,382],[238,375],[218,345]]],dots:[{x:300,y:195}],where:"فوق"},               /* ذ */
+ {paths:[[[338,215],[358,320],[330,430],[255,482],[198,458]]],dots:[]},                                           /* ر */
+ {paths:[[[338,215],[358,320],[330,430],[255,482],[198,458]]],dots:[{x:300,y:195}],where:"فوق"},                  /* ز */
+ {paths:[[[525,218],[515,315],[488,372],[455,368],[440,282],[412,368],[378,368],[352,282],[305,380],[215,440],[130,505],[75,470],[70,390]]],dots:[]},
+ {paths:[[[525,218],[515,315],[488,372],[455,368],[440,282],[412,368],[378,368],[352,282],[305,380],[215,440],[130,505],[75,470],[70,390]]],dots:[{x:300,y:165},{x:252,y:218},{x:348,y:218}],where:"فوق"},
+ {paths:[[[465,208],[375,235],[285,315],[330,368],[455,382],[540,340],[548,265],[465,208]],[[300,375],[205,430],[120,505],[62,470],[58,390]]],dots:[]},
+ {paths:[[[465,208],[375,235],[285,315],[330,368],[455,382],[540,340],[548,265],[465,208]],[[300,375],[205,430],[120,505],[62,470],[58,390]]],dots:[{x:300,y:175}],where:"فوق"},
+ {paths:[[[218,60],[218,375],[175,390],[125,378]],[[285,375],[340,260],[430,215],[468,265],[450,350],[370,385],[295,382]]],dots:[]},
+ {paths:[[[218,60],[218,375],[175,390],[125,378]],[[285,375],[340,260],[430,215],[468,265],[450,350],[370,385],[295,382]]],dots:[{x:300,y:150}],where:"فوق"},
+ {paths:[[[300,168],[235,195],[208,265],[230,335],[310,352],[378,322],[322,362],[252,402],[222,470],[255,532],[350,548],[445,505]]],dots:[]},
+ {paths:[[[300,168],[235,195],[208,265],[230,335],[310,352],[378,322],[322,362],[252,402],[222,470],[255,532],[350,548],[445,505]]],dots:[{x:300,y:140}],where:"فوق"},
+ {paths:[[[420,158],[365,200],[352,285],[390,360],[455,372],[490,300],[472,205],[420,158]],[[385,378],[285,390],[185,385],[132,355],[128,322]]],dots:[{x:300,y:150}],where:"فوق"},
+ {paths:[[[362,192],[305,235],[288,325],[325,398],[398,408],[435,345],[420,245],[362,192]],[[345,420],[295,495],[225,518],[182,470],[180,395]]],dots:[{x:252,y:150},{x:348,y:150}],where:"فوق"},
+ {paths:[[[392,60],[392,360],[370,385],[260,390],[175,382]],[[318,190],[278,205],[262,245],[292,275],[335,262]]],dots:[]},
+ {paths:[[[385,60],[385,380],[365,480],[295,518],[215,500],[188,440],[190,400]]],dots:[]},
+ {paths:[[[392,332],[375,265],[315,222],[250,245],[228,305],[275,355],[365,362]],[[232,385],[218,480],[228,555]]],dots:[]},
+ {paths:[[[405,288],[415,400],[360,495],[275,518],[205,470],[190,390]]],dots:[{x:300,y:270}],where:"فوق"},
+ {paths:[[[298,192],[355,235],[372,320],[330,380],[262,378],[238,320],[265,262],[315,272]]],dots:[]},
+ {paths:[[[322,224],[268,258],[252,330],[290,382],[355,378],[390,320],[372,248],[322,224]],[[340,395],[305,470],[240,490],[210,460]]],dots:[]},
+ {paths:[[[420,218],[368,262],[338,345],[360,445],[295,515],[215,495],[188,420],[192,375]]],dots:[{x:252,y:455},{x:348,y:455}],where:"تحت"}
 ];
 const AR_NUM=["١","٢","٣"];
 function roundTrace(c){
@@ -995,7 +995,7 @@ function roundTrace(c){
   const lvlBtns=lvlNames.map((n,k)=>{
     const b=document.createElement("button");b.className="lvlBtn"+(k===lvl?" on":"");b.textContent=n;
     b.setAttribute("aria-label","مستوى دليل الرسم: "+n);
-    b.onclick=()=>{if(!trace||trace.done)return;trace.level=k;lp(c.i).traceLevel=k;saveProg();
+    b.onclick=()=>{if(!trace||trace.done)return;stopGuideAnim();trace.animStatic=false;trace.level=k;lp(c.i).traceLevel=k;saveProg();
       lvlBtns.forEach((x,j)=>x.classList.toggle("on",j===k));drawGhost();};
     lvlRow.appendChild(b);return b;
   });
@@ -1005,19 +1005,22 @@ function roundTrace(c){
   box.appendChild(cv);
   play.append(lvlRow,box,report);
   const ctx=cv.getContext("2d");
-  trace={c,ctx,cv,drawing:false,strokes:[],cur:null,done:false,level:lvl,report,highlightDots:false,mask:null};
+  stopGuideAnim();
+  trace={c,ctx,cv,drawing:false,strokes:[],cur:null,done:false,level:lvl,report,highlightDots:false,mask:null,anim:null,animStatic:false};
   computeGuideDots(c);
   buildMask(c);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(trace&&trace.c===c&&!trace.done){computeGuideDots(c);buildMask(c);drawGhost();}});
   drawGhost();
+  if(lvl<2)startGuideAnim();
   const guide=GUIDES[c.i];
-  report.textContent="① "+g("ابدأ","ابدئي")+voc()+" عند ١ واتبع السهم"+(guide.dots.length?"، والنقاط "+guide.where+" أخيراً":"")+" ✏️";
+  report.textContent="👀 "+g("شاهد السهم المتحرك ثم ابدأ","شاهدي السهم المتحرك ثم ابدئي")+voc()+" عند ١"+(guide.dots.length?"، والنقاط "+guide.where+" أخيراً":"")+" ✏️";
   const pos=e=>{
     const r=cv.getBoundingClientRect();
     return {x:(e.clientX-r.left)*600/r.width,y:(e.clientY-r.top)*600/r.height};
   };
   const begin=e=>{
     e.preventDefault();if(trace.done)return;
+    stopGuideAnim();trace.animStatic=false;drawGhost();
     trace.drawing=true;const p=pos(e);p.inside=insideMask(p);
     trace.cur=[p];trace.strokes.push(trace.cur);dot(p);
   };
@@ -1041,19 +1044,22 @@ function roundTrace(c){
     const prev={x:kb.x,y:kb.y,inside:insideMask(kb)};
     if(e.key==="ArrowUp")kb.y-=step;else if(e.key==="ArrowDown")kb.y+=step;
     else if(e.key==="ArrowRight")kb.x+=step;else if(e.key==="ArrowLeft")kb.x-=step;
-    else if(e.key===" "){kb.pen=!kb.pen;if(kb.pen){trace.cur=[{x:kb.x,y:kb.y,inside:insideMask(kb)}];trace.strokes.push(trace.cur);dot(trace.cur[0]);}else trace.cur=null;}
+    else if(e.key===" "){kb.pen=!kb.pen;if(kb.pen){stopGuideAnim();trace.animStatic=false;drawGhost();trace.cur=[{x:kb.x,y:kb.y,inside:insideMask(kb)}];trace.strokes.push(trace.cur);dot(trace.cur[0]);}else trace.cur=null;}
     else moved=false;
     if(moved){e.preventDefault();kb.x=Math.max(0,Math.min(600,kb.x));kb.y=Math.max(0,Math.min(600,kb.y));
       if(kb.pen&&trace.cur){const p={x:kb.x,y:kb.y,inside:insideMask(kb)};trace.cur.push(p);line(prev,p);}}
   });
 
+  const replay=document.createElement("button");replay.className="btn blue";iconBtn(replay,"👀",g("شاهد الحركة","شاهدي الحركة"));
+  replay.setAttribute("aria-label",g("شاهد حركة كتابة الحرف من جديد","شاهدي حركة كتابة الحرف من جديد"));
+  replay.onclick=()=>{if(!trace.done)startGuideAnim();};
   const clear=document.createElement("button");clear.className="btn blue";iconBtn(clear,"🧽",g("امسح","امسحي"));
-  clear.onclick=()=>{if(trace.done)return;trace.strokes=[];trace.highlightDots=false;drawGhost();feedback.textContent="";};
+  clear.onclick=()=>{if(trace.done)return;trace.strokes=[];trace.highlightDots=false;feedback.textContent="";startGuideAnim();};
   const check=document.createElement("button");check.className="btn green pulse";iconBtn(check,"✔️","أنهيت!");
   check.onclick=checkTrace;
   const skip=document.createElement("button");skip.className="btn gray";iconBtn(skip,"⏭️",g("تخطَّ","تخطَّي"));
-  skip.onclick=()=>{if(!trace.done){trace.done=true;next();}};
-  controls.append(clear,check,skip);
+  skip.onclick=()=>{if(!trace.done){stopGuideAnim();trace.done=true;next();}};
+  controls.append(replay,clear,check,skip);
   if(freeMode)btn("↩️ رجوع","blue",()=>letterHub(c.i));
   hearBtn("QD"+c.i,g("ارسم حرف ","ارسمي حرف ")+c.name);
   if(interacted)playClip("QD"+c.i,g("ارسم حرف ","ارسمي حرف ")+c.name);
@@ -1114,37 +1120,147 @@ function computeGuideDots(c){
     }
   }catch(e){}
 }
+/* مسار كتابة الحرف: نقاط بداية واتجاهات مطابقة لكتابة الحرف، وسهم متحرك يرسمه أمام الطفل */
+function smoothPath(pts){
+  if(pts.length<3)return pts.map(p=>({x:p[0],y:p[1]}));
+  const out=[];
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    const seg=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]),n=Math.max(4,Math.round(seg/14));
+    for(let j=0;j<n;j++){
+      const t=j/n,t2=t*t,t3=t2*t;
+      out.push({
+        x:.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+        y:.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)
+      });
+    }
+  }
+  const last=pts[pts.length-1];out.push({x:last[0],y:last[1]});
+  return out;
+}
+function guideTimeline(c){
+  const guide=GUIDES[c.i],segs=[];
+  guide.paths.forEach((p,k)=>{
+    const pts=smoothPath(p);let len=0;const cum=[0];
+    for(let i=1;i<pts.length;i++){len+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);cum.push(len);}
+    segs.push({type:"path",pts,cum,len,dur:Math.max(900,len/240*1000)});
+    segs.push({type:"pause",dur:k<guide.paths.length-1?450:250});
+  });
+  if(guide.dots.length)segs.push({type:"dots",dur:guide.dots.length*650});
+  segs.push({type:"pause",dur:1200});
+  return segs;
+}
+function pointAt(seg,dist){
+  const {pts,cum}=seg;let i=1;
+  while(i<cum.length-1&&cum[i]<dist)i++;
+  const span=Math.max(1,cum[i]-cum[i-1]),t=Math.max(0,Math.min(1,(dist-cum[i-1])/span));
+  const a=pts[i-1],b=pts[i];
+  return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,ang:Math.atan2(b.y-a.y,b.x-a.x),idx:i};
+}
+const reducedMotion=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}};
+function stopGuideAnim(){
+  if(trace&&trace.anim){if(trace.anim.raf)cancelAnimationFrame(trace.anim.raf);trace.anim=null;}
+}
+function startGuideAnim(){
+  if(!trace||trace.done)return;
+  stopGuideAnim();
+  if(reducedMotion()){trace.animStatic=true;drawGhost();return;}
+  trace.animStatic=false;
+  const mine=trace,segs=guideTimeline(trace.c);
+  const total=segs.reduce((s,x)=>s+x.dur,0);
+  const anim={raf:0,t0:performance.now(),segs,total,seg:0,dist:0,dotIdx:-1};
+  trace.anim=anim;
+  const frame=now=>{
+    if(trace!==mine||mine.done||mine.anim!==anim||!mine.cv.isConnected)return;
+    let t=(now-anim.t0)%total;
+    anim.seg=0;anim.dist=0;anim.dotIdx=-1;
+    for(let i=0;i<segs.length;i++){
+      const s=segs[i];
+      if(t<s.dur){
+        anim.seg=i;
+        if(s.type==="path")anim.dist=s.len*(t/s.dur);
+        if(s.type==="dots")anim.dotIdx=Math.min(GUIDES[mine.c.i].dots.length-1,Math.floor(t/650));
+        break;
+      }
+      t-=s.dur;anim.seg=i;
+      if(s.type==="path")anim.dist=s.len;
+    }
+    drawGhost();
+    anim.raf=requestAnimationFrame(frame);
+  };
+  anim.raf=requestAnimationFrame(frame);
+}
+function drawGuideTrail(ctx,c){
+  if(!trace)return;
+  const guide=GUIDES[c.i];
+  const drawSeg=(seg,dist,pen)=>{
+    if(dist<=0)return;
+    const head=pointAt(seg,Math.min(dist,seg.len));
+    ctx.save();ctx.strokeStyle="rgba(42,157,58,.75)";ctx.lineWidth=17;ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.beginPath();ctx.moveTo(seg.pts[0].x,seg.pts[0].y);
+    for(let i=1;i<head.idx;i++)ctx.lineTo(seg.pts[i].x,seg.pts[i].y);
+    ctx.lineTo(head.x,head.y);ctx.stroke();
+    if(pen){
+      ctx.fillStyle="#146c94";ctx.beginPath();ctx.arc(head.x,head.y,17,0,7);ctx.fill();
+      ctx.fillStyle="#fff";ctx.beginPath();
+      ctx.moveTo(head.x+Math.cos(head.ang)*30,head.y+Math.sin(head.ang)*30);
+      ctx.lineTo(head.x+Math.cos(head.ang+2.6)*19,head.y+Math.sin(head.ang+2.6)*19);
+      ctx.lineTo(head.x+Math.cos(head.ang-2.6)*19,head.y+Math.sin(head.ang-2.6)*19);
+      ctx.closePath();ctx.fill();
+      ctx.font="30px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText("✏️",head.x+26,head.y-30);
+    }
+    ctx.restore();
+  };
+  if(trace.animStatic){
+    guideTimeline(c).forEach(s=>{if(s.type==="path")drawSeg(s,s.len,false);});
+    return;
+  }
+  const anim=trace.anim;if(!anim)return;
+  anim.segs.forEach((s,i)=>{
+    if(s.type!=="path")return;
+    if(i<anim.seg)drawSeg(s,s.len,false);
+    else if(i===anim.seg)drawSeg(s,anim.dist,true);
+  });
+}
 function drawGuide(ctx,c){
   const guide=GUIDES[c.i];
-  guide.steps.forEach((s,k)=>{
+  guide.paths.forEach((p,k)=>{
+    const seg={pts:smoothPath(p),cum:null,len:0};
+    seg.cum=[0];
+    for(let i=1;i<seg.pts.length;i++){seg.len+=Math.hypot(seg.pts[i].x-seg.pts[i-1].x,seg.pts[i].y-seg.pts[i-1].y);seg.cum.push(seg.len);}
+    const s=seg.pts[0],head=pointAt(seg,Math.min(78,seg.len));
     ctx.save();
-    ctx.strokeStyle="#2a9d3a";ctx.lineWidth=9;ctx.lineCap="round";
-    const ex=s.x+s.dx*86,ey=s.y+s.dy*86;
+    ctx.strokeStyle="#2a9d3a";ctx.lineWidth=9;ctx.lineCap="round";ctx.lineJoin="round";
     ctx.beginPath();ctx.moveTo(s.x,s.y);
-    ctx.quadraticCurveTo(s.x+s.dx*46,s.y+s.dy*46-14,ex,ey);ctx.stroke();
-    const ang=Math.atan2(ey-s.y,ex-s.x);
+    for(let i=1;i<head.idx;i++)ctx.lineTo(seg.pts[i].x,seg.pts[i].y);
+    ctx.lineTo(head.x,head.y);ctx.stroke();
     ctx.fillStyle="#2a9d3a";ctx.beginPath();
-    ctx.moveTo(ex+Math.cos(ang)*22,ey+Math.sin(ang)*22);
-    ctx.lineTo(ex+Math.cos(ang+2.5)*20,ey+Math.sin(ang+2.5)*20);
-    ctx.lineTo(ex+Math.cos(ang-2.5)*20,ey+Math.sin(ang-2.5)*20);
+    ctx.moveTo(head.x+Math.cos(head.ang)*22,head.y+Math.sin(head.ang)*22);
+    ctx.lineTo(head.x+Math.cos(head.ang+2.5)*20,head.y+Math.sin(head.ang+2.5)*20);
+    ctx.lineTo(head.x+Math.cos(head.ang-2.5)*20,head.y+Math.sin(head.ang-2.5)*20);
     ctx.closePath();ctx.fill();
-    ctx.beginPath();ctx.arc(s.x,s.y,23,0,7);ctx.fill();
+    const mx=Math.max(26,Math.min(574,s.x)),my=Math.max(26,Math.min(574,s.y));
+    ctx.beginPath();ctx.arc(mx,my,23,0,7);ctx.fill();
     ctx.fillStyle="#fff";ctx.font="900 28px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.fillText(AR_NUM[k],s.x,s.y+1);
+    ctx.fillText(AR_NUM[k],mx,my+1);
     ctx.restore();
   });
   if(guide.dots.length){
-    const stepNo=guide.steps.length;
+    const stepNo=guide.paths.length;
+    const animDot=trace&&trace.anim?trace.anim.dotIdx:-1;
     ctx.save();
-    guide.dots.forEach(d=>{
-      ctx.beginPath();ctx.arc(d.x,d.y,trace&&trace.highlightDots?42:32,0,7);
-      ctx.fillStyle=trace&&trace.highlightDots?"rgba(255,183,3,.85)":"rgba(255,107,157,.35)";ctx.fill();
+    guide.dots.forEach((d,di)=>{
+      const hot=(trace&&trace.highlightDots)||di===animDot;
+      ctx.beginPath();ctx.arc(d.x,d.y,hot?42:32,0,7);
+      ctx.fillStyle=hot?"rgba(255,183,3,.85)":"rgba(255,107,157,.35)";ctx.fill();
       ctx.setLineDash([6,6]);ctx.lineWidth=4;ctx.strokeStyle="#c2437a";ctx.stroke();ctx.setLineDash([]);
     });
     const d0=guide.dots[0];
-    ctx.beginPath();ctx.arc(d0.x-64,d0.y,23,0,7);ctx.fillStyle="#c2437a";ctx.fill();
+    const mx=Math.max(26,d0.x-64),my=Math.max(26,Math.min(574,d0.y));
+    ctx.beginPath();ctx.arc(mx,my,23,0,7);ctx.fillStyle="#c2437a";ctx.fill();
     ctx.fillStyle="#fff";ctx.font="900 28px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.fillText(AR_NUM[stepNo],d0.x-64,d0.y+1);
+    ctx.fillText(AR_NUM[stepNo],mx,my+1);
     ctx.restore();
   }
 }
@@ -1160,6 +1276,7 @@ function drawGhost(){
     ctx.save();ctx.globalAlpha=.07;ctx.fillStyle=c.color;ghostPath(ctx,c);ctx.restore();
   }
   drawGuide(ctx,c);
+  drawGuideTrail(ctx,c);
   ctx.save();ctx.lineWidth=30;ctx.lineCap="round";ctx.lineJoin="round";
   trace.strokes.forEach(st=>{
     for(let i=1;i<st.length;i++){
@@ -1227,6 +1344,7 @@ function traceReport(stats){
 }
 function checkTrace(){
   if(!trace||trace.done)return;
+  stopGuideAnim();trace.animStatic=false;drawGhost();
   const c=trace.c, stats=traceStats(c), rep=traceReport(stats);
   const report=trace.report;
   if(rep.kind==="success"){
@@ -2201,6 +2319,10 @@ function runSelfTest(){
   T("shapes data 28",SHAPES.length===28&&SHAPES.every(r=>r.ex.length===3));
   T("guides data 28",GUIDES.length===28);
   T("guides dots ta=2 tha=3 sheen=3 qaf=2 ya=2",GUIDES[2].dots.length===2&&GUIDES[3].dots.length===3&&GUIDES[12].dots.length===3&&GUIDES[20].dots.length===2&&GUIDES[27].dots.length===2);
+  T("guides paths all letters",GUIDES.every(gd=>gd.paths&&gd.paths.length>=1&&gd.paths.every(p=>p.length>=2)));
+  T("guide qaf starts top of loop",GUIDES[20].paths[0][0][1]<GUIDES[20].paths[0][2][1]&&GUIDES[20].paths[0][0][1]<220);
+  T("guide ba starts right tip",GUIDES[1].paths[0][0][0]>420&&GUIDES[1].paths[0][0][1]<220);
+  T("guide timeline animated",guideTimeline(LETTERS[20]).some(s=>s.type==="path"&&s.len>300)&&typeof startGuideAnim==="function"&&typeof stopGuideAnim==="function");
   T("shapes waw non-joiner",shapeForms(LETTERS[26]).join("|")==="و|ـو|ـو");
   T("mic sheen accepts name+word",micMatch(["شين"],LETTERS[12])&&micMatch(["شمس"],LETTERS[12]));
   T("mic ain rejects ghain word",!micMatch(["غيمة"],LETTERS[17]));
