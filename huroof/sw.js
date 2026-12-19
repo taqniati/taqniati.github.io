@@ -1,5 +1,5 @@
 /* لعبة كوكو للحروف الهجائية — كاش أولاً مع تحديث في الخلفية، عمل بلا إنترنت بعد أول فتح */
-const CACHE = "koko-huroof-v11";
+const CACHE = "koko-huroof-v12";
 const ASSETS = [
   "./",
   "./index.html",

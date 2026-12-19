@@ -332,8 +332,8 @@
   #pathBar .step.done{background:#dcfce7;border-color:#2a9d3a;opacity:.55}
   #pathBar .step.cur{background:#fff;border-color:#ffb703;opacity:1;transform:scale(1.22);animation:nextPulse 1.1s ease-in-out infinite;box-shadow:0 4px 12px rgba(255,183,3,.45)}
   #pathBar .arr{color:#94a3b8;font-weight:900}
-  .hubBtn.doneAct{opacity:.45;filter:grayscale(.55);pointer-events:auto;cursor:pointer}
-  .mapBtn.done{pointer-events:auto;cursor:pointer}
+  .hubBtn.doneAct{opacity:.45;filter:grayscale(.55);cursor:not-allowed}
+  .mapBtn.done{cursor:not-allowed}
   .hubBtn.nextAct{border-color:#ffb703;box-shadow:0 0 0 4px #ffe9a8,0 6px 16px rgba(255,183,3,.4);animation:nextPulse 1.1s ease-in-out infinite}
   .mapBtn.done{opacity:.62}
   .mapBtn.resumeHere{border-color:#ffb703;box-shadow:0 0 0 4px #ffe9a8;animation:nextPulse 1.1s ease-in-out infinite;opacity:1}
@@ -876,9 +876,11 @@ function current(){return LETTERS[order[idx]];}
 function next(){
   if(freeMode){locked=false;letterHub(freeIdx);return;}
   /* حرف واحد كاملاً ثم الحرف التالي: تعرّف ← صورة ← حرف ← ارسم */
-  stage++;
-  if(stage>=STAGES.length){stage=0;idx++;}
-  if(idx>=order.length)return final();
+  do{
+    stage++;
+    if(stage>=STAGES.length){stage=0;idx++;}
+    if(idx>=order.length)return final();
+  }while(lp(order[idx]).act[STAGES[stage].key]&&!adultReview);
   locked=false;renderRound();
 }
 function startStages(){
@@ -1594,6 +1596,17 @@ function screenHead(label,promptText){
 }
 function mapProgressBar(){$("bar").style.width=(totalLetterStars()/(LETTERS.length*3)*100)+"%";}
 
+let adultReview=false;
+function letterDone(c){return nextPathKey(c)===null;}
+function guideToNextLetter(fromI){
+  const nxt=LETTERS.filter(x=>letterUnlocked(x.i)&&!letterDone(x))
+    .sort((a,b)=>((a.i-fromI+28)%28)-((b.i-fromI+28)%28))[0];
+  if(!nxt){showCert();return;}
+  document.querySelectorAll(".mapBtn").forEach((b,k)=>b.classList.toggle("resumeHere",k===nxt.i));
+  feedback.textContent="⭐ "+g("أحسنتَ! هيّا إلى حرف جديد يا بطل!","أحسنتِ! هيّا إلى حرف جديد يا بطلة!")+voc()+" 👇";
+  kokoReact("cheer");
+  playSeq([["next","التالي!"],["@name",childName?"يا "+childName+"!":""]]);
+}
 function showMap(){
   freeMode=false;curLetterIdx=null;renderPath(null);renderStars();
   screenHead("🗺️ خريطة الحروف",g("اختر حرفاً وابدأ اللعب","اختري حرفاً وابدئي اللعب")+voc()+" 👇");
@@ -1615,7 +1628,7 @@ function showMap(){
     const open=letterUnlocked(c.i);
     const b=document.createElement("button");
     const resume=resumeOnce;
-    b.className="mapBtn g"+groupOf(c.i)+(starsFor(c.i)>=3?" done":"")+(open?"":" locked")+(resume&&resume.i===c.i?" resumeHere":"");
+    b.className="mapBtn g"+groupOf(c.i)+(letterDone(c)?" done":"")+(open?"":" locked")+(resume&&resume.i===c.i&&!letterDone(c)?" resumeHere":"");
     b.setAttribute("aria-label","حرف "+c.name+(open?"، "+starsFor(c.i)+" من ٣ نجوم":"، مقفل، أكمل المجموعة قبله"));
     b.innerHTML=`<span class="ml" style="color:${c.color}">${open?c.l:"🔒"}</span><span class="me">${c.em}</span><span class="ms">${starStr(starsFor(c.i))}${starsFor(c.i)>=3?" ✔":""}</span>`;
     b.onclick=()=>{
@@ -1624,6 +1637,7 @@ function showMap(){
         feedback.textContent="🔒 "+g("أكمل حروف المجموعة قبلها أولاً يا بطل!","أكملي حروف المجموعة قبلها أولاً يا بطلة!")+voc();
         return;
       }
+      if(letterDone(c)&&!adultReview){guideToNextLetter(c.i);return;}
       letterHub(c.i);
     };
     grid.appendChild(b);
@@ -1655,6 +1669,7 @@ function showMap(){
 }
 
 function letterHub(i){
+  if(letterDone(LETTERS[i])&&!adultReview){showMap();guideToNextLetter(i);return;}
   loadAudioGroup(groupOf(i));
   freeMode=true;freeIdx=i;curLetterIdx=i;renderStars();renderPath(LETTERS[i],nextPathKey(LETTERS[i]));saveResume(LETTERS[i]);
   const c=LETTERS[i];
@@ -1683,7 +1698,16 @@ function letterHub(i){
     const b=document.createElement("button");b.className="hubBtn"+(lp(i).act[key]?" doneAct":(key===nextPathKey(c)?" nextAct":""));
     b.innerHTML='<span class="ic" aria-hidden="true">'+icon+'</span><span class="lb">'+label+(lp(i).act[key]?' <span class="doneMark">✔</span>':"")+'</span>';
     b.setAttribute("aria-label",label);
-    b.onclick=fn;grid.appendChild(b);
+    b.onclick=()=>{
+      if(lp(i).act[key]&&!adultReview){
+        feedback.textContent="⭐ "+g("أنجزتَها يا بطل! هيّا إلى التالي 👇","أنجزتِها يا بطلة! هيّا إلى التالي 👇")+voc();
+        kokoReact("cheer");
+        playSeq([["next","التالي!"],["@name",childName?"يا "+childName+"!":""]]);
+        const nb=document.querySelector("#controls .btn.green.pulse");if(nb)nb.focus();
+        return;
+      }
+      fn();
+    };grid.appendChild(b);
   });
   play.appendChild(grid);
   nextStepBtn(c,null);
@@ -2049,7 +2073,7 @@ function activityDone(c,key,restart,withMic){
   controls.innerHTML="";micSay("");
   const nb=nextStepBtn(c,key);
   if(withMic)micBtn(c);
-  if(restart)btn(g("🔁 العب مرة أخرى","🔁 العبي مرة أخرى"),"gray",restart);
+  /* لا إعادة للمنجز من واجهة الطفل حتى لا يعلق فيه؛ المراجعة من شاشة الكبير */
   btn("🗺️ الخريطة","gray",showMap);
   return nb;
 }
@@ -2343,6 +2367,11 @@ function showAdult(){
     feedback.textContent=prog.unlockAll?"فُتحت كل المجموعات ✔":"أُعيد قفل المجموعات المتقدمة ✔";
     showAdult();
   },"فتح كل مجموعات الحروف أو إعادة قفلها");
+  btn(adultReview?"🔁 مراجعة المنجز: مفعّلة للكبير":"🔁 تفعيل مراجعة المنجز للكبير","blue",()=>{
+    adultReview=!adultReview;
+    feedback.textContent=adultReview?"فُعّلت مراجعة الحروف والبطاقات المنجزة من الخريطة ✔":"أُوقفت مراجعة المنجز؛ الباهت لا يُدخل من واجهة الطفل ✔";
+    showAdult();
+  },"مراجعة الحروف والأنشطة المنجزة الباهتة، للكبير فقط");
   btn(prog.easyMode?"🐣 الوضع السهل جداً: يعمل":"🐣 تفعيل الوضع السهل جداً","blue",()=>{
     prog.easyMode=!prog.easyMode;saveProg();
     feedback.textContent=prog.easyMode?"فُعّل الوضع السهل جداً: استماع وضغط وخيارات أقل ✔":"أُلغي الوضع السهل جداً ✔";
@@ -2461,7 +2490,8 @@ function runSelfTest(){
   saveResume(LETTERS[2],"pic");T("resume saved",loadResume().i===2&&loadResume().key==="pic");
   letterHub(1);
   T("hub done dimmed",!!document.querySelector(".hubBtn.doneAct"));
-  T("done card clickable for review",(()=>{const b=document.querySelector(".hubBtn.doneAct");if(!b)return false;b.click();return document.getElementById("stageLabel").textContent.length>0&&!!document.querySelector("#play > *");})());
+  T("done card blocked for child",(()=>{letterHub(1);const b=document.querySelector(".hubBtn.doneAct");if(!b)return false;const before=document.getElementById("stageLabel").textContent;b.click();return document.getElementById("stageLabel").textContent===before;})());
+  T("done letter guides to next",(()=>{const keep=JSON.stringify(prog);PATH.forEach(([k])=>recordAct(LETTERS[5],k));showMap();document.querySelectorAll(".mapBtn")[5].click();const ok=document.getElementById("stageLabel").textContent.includes("خريطة");prog=JSON.parse(keep);saveProg();return ok;})());
   T("stopAudio cancels narration",(()=>{const before=playSeqId;stopAudio();return playSeqId>before;})());
   T("next path key exists or done",nextPathKey(LETTERS[1])===null||typeof nextPathKey(LETTERS[1])==="string");
   roundHunt(LETTERS[1]);
