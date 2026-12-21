@@ -178,6 +178,12 @@
     html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
     .share-toast { position: fixed; bottom: 22px; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: calc(100% - 32px); padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 10; }
     .share-toast.show { opacity: 1; transform: none; }
+    .to-top { position: fixed; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); inset-inline-start: 22px; z-index: 9; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--purple); cursor: pointer; box-shadow: 0 10px 24px rgba(27,25,48,.14); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+    .to-top.show { opacity: 1; visibility: visible; transform: none; }
+    .to-top:hover { transform: translateY(-2px); }
+    .to-top:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+    .to-top svg { width: 18px; height: 18px; }
+    @media (max-width: 760px) { .share-toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); } }
     @media (max-width: 760px) {
       .page { width: min(100% - 32px, 560px); }
       header { height: 75px; }
@@ -284,11 +290,6 @@
             <a href="https://www.youtube.com/shorts/Eub5h3CCAZo" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/Eub5h3CCAZo/hqdefault.jpg" alt="هزّ النافذة وتختفي البقية | حيلة ويندوز" loading="lazy"></a>
             <h3>هزّ النافذة وتختفي البقية | حيلة ويندوز</h3><p>هزّ النافذة التي تعمل عليها في ويندوز لتختفي بقية النوافذ وتركز على شغلك، وهزّها مجدداً لترجع كما كانت.</p>
             <a class="card-action" href="https://www.youtube.com/shorts/Eub5h3CCAZo" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/PEKshRqxfuo" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/PEKshRqxfuo/hqdefault.jpg" alt="اقفل جهازك فوراً بمفتاحين! Win+L" loading="lazy"></a>
-            <h3>اقفل جهازك فوراً بمفتاحين! Win+L</h3><p>اقفل جهاز ويندوز فوراً بضغط مفتاحي Win+L معاً كلما تركت مكتبك، حمايةً لخصوصيتك وشغلك.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/PEKshRqxfuo" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </article>
           <article class="card card-video">
             <a href="https://www.youtube.com/shorts/tdIOxVTivz4" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/tdIOxVTivz4/hqdefault.jpg" alt="برنامجين جنب بعض بضغطة! تقسيم الشاشة في ويندوز" loading="lazy"></a>
@@ -572,6 +573,7 @@
     <footer><span class="footer-brand">تقنيتي ✳</span><span>محتوى تقني بسيط، وفايدته كبيرة.</span></footer>
   </div>
   <div class="share-toast" id="share-toast" role="status" aria-live="polite"></div>
+  <button class="to-top" type="button" id="to-top" aria-label="العودة إلى أعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <script>
     (function () {
       var btn = document.getElementById('share-btn');
@@ -632,6 +634,17 @@
         headings.forEach(function (h) { h.hidden = !!q; });
         if (empty) empty.hidden = visible !== 0;
       });
+    })();
+    (function () {
+      var btn = document.getElementById('to-top');
+      if (!btn) return;
+      function sync() { btn.classList.toggle('show', window.scrollY > 600); }
+      window.addEventListener('scroll', sync, { passive: true });
+      btn.addEventListener('click', function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
+      sync();
     })();
   </script>
 </body>
