@@ -75,7 +75,8 @@
   .nameNote{font-size:clamp(12px,2.4vh,16px);font-weight:700;color:#888}
   .skipNameBtn{background:#fff;border:3px solid #8ecae6;border-radius:99px;font-family:inherit;font-weight:900;font-size:clamp(15px,3vh,20px);padding:6px 22px;cursor:pointer;color:#146c94}
   .certName{font-size:clamp(30px,6.4vh,46px);font-weight:900;color:#e63946;line-height:1.35;margin:2px 0}
-  #genderSwitch{align-self:flex-start;background:#fff;border:3px solid #f2b8d8;border-radius:99px;font-family:inherit;font-weight:800;font-size:clamp(13px,2.4vh,16px);padding:4px 14px;cursor:pointer;color:#7b2d8b}
+  .topRow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
+  #genderSwitch,#muteBtn{align-self:flex-start;background:#fff;border:3px solid #f2b8d8;border-radius:99px;font-family:inherit;font-weight:800;font-size:clamp(13px,2.4vh,16px);padding:4px 14px;cursor:pointer;color:#7b2d8b}
   #micMsg{font-size:clamp(13px,2.5vh,17px);font-weight:700;color:#7b2d8b;line-height:1.35;padding:0 8px;flex:none}
   #traceBox{position:relative;width:min(92vw,38svh,420px);aspect-ratio:1;max-height:100%;background:#fff;border:5px dashed #8ecae6;border-radius:26px;overflow:hidden;touch-action:none;flex:none}
   #traceCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
@@ -89,7 +90,7 @@
     .wrap{max-width:min(97vw,920px);padding-top:2px}
     h1{font-size:clamp(18px,4vh,26px)}
     .sub{display:none}
-    #genderSwitch{padding:2px 12px;font-size:clamp(12px,2.6vh,15px)}
+    #genderSwitch,#muteBtn{padding:2px 12px;font-size:clamp(12px,2.6vh,15px)}
     #stars{font-size:clamp(15px,3.4vh,22px)}
     #progress{height:9px;margin:1px auto 2px}
     #stageLabel{font-size:clamp(15px,3.6vh,22px)}
@@ -270,7 +271,7 @@
   @media print{
     body{background:#fff;overflow:visible}
     .wrap{height:auto}
-    h1,.sub,#genderSwitch,#stars,#progress,#stageLabel,#prompt,#feedback,#micMsg,#controls{display:none!important}
+    h1,.sub,.topRow,#stars,#progress,#stageLabel,#prompt,#feedback,#micMsg,#controls{display:none!important}
     #play{overflow:visible}
     .scrollBox{overflow:visible;max-height:none}
   }
@@ -426,7 +427,7 @@
 <div class="wrap">
   <h1>🦜 لعبة كوكو للحروف الهجائية</h1>
   <p class="sub" id="sub">الحروف الـ28 من أ إلى ي — العب وتعلّم!</p>
-  <button id="genderSwitch" style="display:none"></button>
+  <div class="topRow"><button id="genderSwitch" style="display:none"></button><button id="muteBtn" aria-label="كتم الصوت" aria-pressed="false">🔊 الصوت</button></div>
   <div id="stars" aria-label="النجوم"></div>
   <div id="pathBar" aria-label="خطوات الحرف"></div>
   <div id="progress"><div id="bar"></div></div>
@@ -578,6 +579,11 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 
 /* ===== الصوت: مقاطع كوكو المضمّنة فقط، صوت واحد في اللعبة كلها ===== */
 let curAudio=null,playSeqId=0,pageId=0;
+/* مؤقّت مرتبط بالشاشة الحالية: أي تنقّل يزيد pageId فيُلغى المؤقّت ولا يخطف الطفل من شاشته */
+function later(fn,ms){const p=pageId;return setTimeout(()=>{if(p===pageId)fn();},ms);}
+let muted=false;try{muted=localStorage.getItem("kokoMuted")==="1";}catch(e){}
+function renderMute(){const b=$("muteBtn");if(!b)return;b.textContent=muted?"🔇 مكتوم":"🔊 الصوت";b.setAttribute("aria-label",muted?"تشغيل الصوت":"كتم الصوت");b.setAttribute("aria-pressed",muted?"true":"false");}
+function setMuted(v){muted=!!v;try{localStorage.setItem("kokoMuted",muted?"1":"0");}catch(e){}if(muted)stopAudio();if(curAudio)try{curAudio.muted=muted;}catch(e){}renderMute();}
 function stopAudio(){playSeqId++;if(curAudio){try{curAudio.pause();curAudio.onended=null;curAudio.onerror=null;}catch(e){}}}
 const audioGroupState={};
 function audioGroupForKey(key){
@@ -585,23 +591,24 @@ function audioGroupForKey(key){
   return mm?Math.floor(+mm[1]/7):null;
 }
 let audioNamesState=null;
-function loadAudioNames(){
-  if(audioNamesState)return audioNamesState;
-  audioNamesState=new Promise(res=>{
+function loadAudioScript(src){
+  const once=url=>new Promise(res=>{
     const sc=document.createElement("script");
-    sc.src="audio-names.js";sc.onload=()=>res();sc.onerror=()=>res();
+    sc.src=url;sc.onload=()=>res(true);sc.onerror=()=>{sc.remove();res(false);};
     document.head.appendChild(sc);
   });
+  /* محاولة ثانية واحدة فقط عند فشل التحميل، ولا يُحفظ الفشل فيُعاد الطلب لاحقاً */
+  return once(src).then(ok=>ok||once(src+"?retry=1"));
+}
+function loadAudioNames(){
+  if(audioNamesState)return audioNamesState;
+  audioNamesState=loadAudioScript("audio-names.js").then(ok=>{if(!ok)audioNamesState=null;return ok;});
   return audioNamesState;
 }
 function loadAudioGroup(gi){
-  if(gi===null||gi===undefined)return Promise.resolve();
+  if(gi===null||gi===undefined)return Promise.resolve(true);
   if(audioGroupState[gi])return audioGroupState[gi];
-  audioGroupState[gi]=new Promise(res=>{
-    const sc=document.createElement("script");
-    sc.src="audio-g"+gi+".js";sc.onload=()=>res();sc.onerror=()=>res();
-    document.head.appendChild(sc);
-  });
+  audioGroupState[gi]=loadAudioScript("audio-g"+gi+".js").then(ok=>{if(!ok)delete audioGroupState[gi];return ok;});
   return audioGroupState[gi];
 }
 function preloadAudioGroups(){
@@ -609,6 +616,7 @@ function preloadAudioGroups(){
   if(window.requestIdleCallback)requestIdleCallback(step,{timeout:4000});else setTimeout(step,1500);
 }
 function unlockAudio(){
+  if(muted)return;
   try{
     if(!curAudio)curAudio=new Audio();
     curAudio.volume=0;
@@ -620,16 +628,17 @@ document.addEventListener("pointerdown",unlockAudio,{once:true});
 function playClip(key,fallbackText,done,seqId){
   const mySeq=seqId===undefined?++playSeqId:seqId;
   const myPage=pageId;
+  if(muted){if(done&&mySeq===playSeqId&&myPage===pageId)done();return;}
   if(isGirl()&&AUDIO[key+"_f"])key=key+"_f";
   const src=AUDIO[key];
   if(!src){
     if(/^name\d+$/.test(key)&&!audioNamesState){
-      loadAudioNames().then(()=>{if(mySeq===playSeqId&&myPage===pageId)playClip(key,fallbackText,done,mySeq);});
+      loadAudioNames().then(ok=>{if(mySeq!==playSeqId||myPage!==pageId)return;if(ok)playClip(key,fallbackText,done,mySeq);else if(done)done();});
       return;
     }
     const gi=audioGroupForKey(key);
     if(gi!==null&&!audioGroupState[gi]){
-      loadAudioGroup(gi).then(()=>{if(mySeq===playSeqId&&myPage===pageId)playClip(key,fallbackText,done,mySeq);});
+      loadAudioGroup(gi).then(ok=>{if(mySeq!==playSeqId||myPage!==pageId)return;if(ok)playClip(key,fallbackText,done,mySeq);else if(done)done();});
       return;
     }
     if(done&&mySeq===playSeqId&&myPage===pageId)done();return;
@@ -637,7 +646,7 @@ function playClip(key,fallbackText,done,seqId){
   try{
     if(!curAudio)curAudio=new Audio();
     const a=curAudio;
-    a.pause();a.volume=1;a.src=src;
+    a.pause();a.volume=1;a.muted=muted;a.src=src;
     let finished=false,timer=null;
     const fin=()=>{if(finished)return;finished=true;clearTimeout(timer);
       if(done&&mySeq===playSeqId&&myPage===pageId)done();};
@@ -869,6 +878,7 @@ function start(){
   order=unlockedLetters().map(c=>c.i);
   renderStars();applyGender();kokoReact();
   $("genderSwitch").onclick=()=>{choosingSwitch=true;chooseGender();};
+  renderMute();$("muteBtn").onclick=()=>setMuted(!muted);
   if(!gender){chooseGender();return;}
   showMap();
 }
@@ -892,7 +902,7 @@ function startStages(){
   renderRound();
 }
 function renderRound(){
-  pageId++;stopAudio();
+  pageId++;stopAudio();stopGuideAnim();
   stopMic();roundId++;micAwarded=false;micBtnEl=null;
   renderProgress();feedback.textContent="";controls.innerHTML="";play.innerHTML="";
   if(stage>=STAGES.length)return final();
@@ -926,7 +936,7 @@ function roundLearn(c){
     locked=true;awardOnce(c,"learn");recordAct(c,"learn");renderStars();
     feedback.textContent=praiseText();celebrate(10);
     playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
-    if(freeMode)setTimeout(()=>activityDone(c,"learn",()=>freeStage(c.i,0),true),900);else setTimeout(next,2400);
+    if(freeMode)later(()=>activityDone(c,"learn",()=>freeStage(c.i,0),true),900);else later(next,2400);
   };
   play.appendChild(card);
   hearBtn("L"+c.i,c.name+"... "+c.word);
@@ -966,11 +976,11 @@ function roundChoose(c,pictureMode){
         locked=true;b.classList.add("good");awardOnce(c,pictureMode?"pic":"let");recordAct(c,pictureMode?"pic":"let");renderStars();
         feedback.textContent=praiseText();celebrate(10);
         playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
-        if(freeMode)setTimeout(()=>activityDone(c,pictureMode?"pic":"let",()=>freeStage(c.i,pictureMode?1:2),true),900);else setTimeout(next,2400);
+        if(freeMode)later(()=>activityDone(c,pictureMode?"pic":"let",()=>freeStage(c.i,pictureMode?1:2),true),900);else later(next,2400);
       }else{
         b.classList.add("bad");recordErr(c);feedback.textContent=encourageText();
         playSeq(tryAgainSeq());
-        setTimeout(()=>b.classList.remove("bad"),500);
+        later(()=>b.classList.remove("bad"),500);
       }
     };
     box.appendChild(b);
@@ -1036,7 +1046,7 @@ function roundTrace(c){
   trace={c,ctx,cv,drawing:false,strokes:[],cur:null,done:false,level:lvl,report,highlightDots:false,mask:null,anim:null,animStatic:false};
   computeGuideDots(c);
   buildMask(c);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(trace&&trace.c===c&&!trace.done){computeGuideDots(c);buildMask(c);drawGhost();}});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(trace&&trace.c===c&&!trace.done&&cv.isConnected){computeGuideDots(c);buildMask(c);drawGhost();}});
   drawGhost();
   if(lvl<2)startGuideAnim();
   const guide=GUIDES[c.i];
@@ -1376,9 +1386,10 @@ function checkTrace(){
   const report=trace.report;
   if(rep.kind==="success"){
     trace.done=true;trace.highlightDots=false;drawGhost();
+    const wasDone=!!lp(c.i).act.trace;
     recordAct(c,"trace");
     const L=lp(c.i);L.traceGood=(L.traceGood||0)+1;
-    if(L.traceLevel<2)L.traceLevel++; /* تلاشٍ تدريجي لمن أتقن */
+    if(!wasDone&&L.traceLevel<2)L.traceLevel++; /* تلاشٍ تدريجي لمن أتقن، لا عند إعادة المنجز */
     saveProg();
     awardOnce(c,"trace");renderStars();
     let msg=praiseText()+g(" رسمتَ حرف "," رسمتِ حرف ")+c.l+"! ✏️⭐";
@@ -1389,7 +1400,7 @@ function checkTrace(){
       (stats.dotsExpected?" والنقاط في مكانها ✔":"")+" — "+g("أحسنتَ يا بطل!","أحسنتِ يا بطلة!");
     celebrate(16);
     playSeq(praiseSeq([["drawn",g("أحسنتَ! رسمتَ الحرف","أحسنتِ! رسمتِ الحرف")],["L"+c.i,c.name+"... "+c.word]]));
-    if(freeMode)setTimeout(()=>activityDone(c,"trace",()=>freeStage(c.i,3)),1200);else setTimeout(next,2800);
+    if(freeMode)later(()=>activityDone(c,"trace",()=>freeStage(c.i,3)),1200);else later(next,2800);
   }else if(rep.kind==="empty"){
     feedback.textContent=g("ارسم بإصبعك فوق النقط أولاً","ارسمي بإصبعكِ فوق النقط أولاً")+voc()+" ✏️";
     report.textContent="① "+g("ابدأ عند الرقم ١","ابدئي عند الرقم ١");
@@ -1427,7 +1438,7 @@ function traceCoverage(c,points){
 }
 
 function final(){
-  pageId++;stopAudio();
+  pageId++;stopAudio();stopGuideAnim();stopMic();roundId++;
   renderPath(null);controls.innerHTML="";feedback.textContent="";
   $("bar").style.width="100%";
   $("stageLabel").textContent="🏆 انتهت اللعبة!";
@@ -1479,10 +1490,15 @@ function lp(i){
   L.err=+L.err||0;L.ok=+L.ok||0;L.traceLevel=Math.min(2,+L.traceLevel||0);L.traceGood=+L.traceGood||0;
   return L;
 }
-function recordAct(c,key){const L=lp(c.i);if(!L.act[key]){L.act[key]=1;}L.ok++;saveProg();if(typeof checkBadge==="function")setTimeout(checkBadge,600);}
+function recordAct(c,key){const L=lp(c.i);if(!L.act[key]){L.act[key]=1;}L.ok++;saveProg();if(typeof checkBadge==="function")later(checkBadge,600);}
 function recordErr(c){const L=lp(c.i);L.err++;sessionErr.add(c.i);saveProg();}
 function actCount(i){return Object.keys(lp(i).act).length;}
-function starsFor(i){const n=actCount(i);return n>=6?3:n>=3?2:n>=1?1:0;}
+const EASY_ACTS=["learn","listen","feed","color"];
+function starsFor(i){
+  /* الوضع السهل: النجوم نسبة لأنشطته الأربعة فقط حتى تكون الثلاث قابلة للتحقيق */
+  if(prog.easyMode){const n=EASY_ACTS.filter(k=>lp(i).act[k]).length;return n>=4?3:n>=2?2:n>=1?1:0;}
+  const n=actCount(i);return n>=6?3:n>=3?2:n>=1?1:0;
+}
 function totalLetterStars(){return LETTERS.reduce((s,c)=>s+starsFor(c.i),0);}
 function masteredLetters(){return LETTERS.filter(c=>starsFor(c.i)>=3);}
 function reviewLetters(){return LETTERS.filter(c=>starsFor(c.i)<3&&(lp(c.i).err>=2||sessionErr.has(c.i)||(actCount(c.i)>0&&starsFor(c.i)<2)));}
@@ -1588,7 +1604,7 @@ function btn(label,cls,fn,aria){
   b.onclick=fn;controls.appendChild(b);return b;
 }
 function screenHead(label,promptText){
-  pageId++;stopAudio();
+  pageId++;stopAudio();stopGuideAnim();
   stopMic();roundId++;micAwarded=false;micBtnEl=null;
   feedback.textContent="";controls.innerHTML="";controls.classList.remove("mapControls");play.innerHTML="";
   $("stageLabel").textContent=label;
@@ -1637,8 +1653,7 @@ function showMap(){
         feedback.textContent="🔒 "+g("أكمل حروف المجموعة قبلها أولاً يا بطل!","أكملي حروف المجموعة قبلها أولاً يا بطلة!")+voc();
         return;
       }
-      if(letterDone(c)&&!adultReview){guideToNextLetter(c.i);return;}
-      letterHub(c.i);
+      letterHub(c.i); /* المنجز يُعاد لعبه بلا نجوم إضافية: awardOnce/recordAct لا يضيفان نشاطاً جديداً */
     };
     grid.appendChild(b);
   });
@@ -1647,7 +1662,7 @@ function showMap(){
   if(resume&&letterUnlocked(resume.i)){
     btn(g("▶️ أكمل من هنا","▶️ أكملي من هنا"),"green pulse",()=>{
       playSeq([["resume",g("أكمل من هنا!","أكملي من هنا!")],["@name",childName?"يا "+childName+"!":""]]);
-      setTimeout(()=>resume.key?goPathStep(LETTERS[resume.i],resume.key):letterHub(resume.i),700);
+      later(()=>resume.key?goPathStep(LETTERS[resume.i],resume.key):letterHub(resume.i),700);
     });
   }
   btn(g("▶️ العب المراحل","▶️ العبي المراحل"),resume?"blue":"green pulse",startStages);
@@ -1669,7 +1684,7 @@ function showMap(){
 }
 
 function letterHub(i){
-  if(letterDone(LETTERS[i])&&!adultReview){showMap();guideToNextLetter(i);return;}
+  if(!letterUnlocked(i)&&!IS_LOCAL){showMap();feedback.textContent="🔒 "+g("أكمل حروف المجموعة قبلها أولاً يا بطل!","أكملي حروف المجموعة قبلها أولاً يا بطلة!")+voc();return;}
   loadAudioGroup(groupOf(i));
   freeMode=true;freeIdx=i;curLetterIdx=i;renderStars();renderPath(LETTERS[i],nextPathKey(LETTERS[i]));saveResume(LETTERS[i]);
   const c=LETTERS[i];
@@ -1692,22 +1707,14 @@ function letterHub(i){
     ["color","🎨",g("لوّن الحرف","لوّني الحرف"),()=>roundColor(c)],
     ["trace","✏️",g("ارسم","ارسمي"),()=>freeStage(i,3)]
   ];
-  if(prog.easyMode)acts=acts.filter(([k])=>["learn","listen","feed","color"].includes(k));
+  if(prog.easyMode)acts=acts.filter(([k])=>EASY_ACTS.includes(k));
   const grid=document.createElement("div");grid.className="hubGrid";
   acts.forEach(([key,icon,label,fn])=>{
     const b=document.createElement("button");b.className="hubBtn"+(lp(i).act[key]?" doneAct":(key===nextPathKey(c)?" nextAct":""));
     b.innerHTML='<span class="ic" aria-hidden="true">'+icon+'</span><span class="lb">'+label+(lp(i).act[key]?' <span class="doneMark">✔</span>':"")+'</span>';
-    b.setAttribute("aria-label",label);
-    b.onclick=()=>{
-      if(lp(i).act[key]&&!adultReview){
-        feedback.textContent="⭐ "+g("أنجزتَها يا بطل! هيّا إلى التالي 👇","أنجزتِها يا بطلة! هيّا إلى التالي 👇")+voc();
-        kokoReact("cheer");
-        playSeq([["next","التالي!"],["@name",childName?"يا "+childName+"!":""]]);
-        const nb=document.querySelector("#controls .btn.green.pulse");if(nb)nb.focus();
-        return;
-      }
-      fn();
-    };grid.appendChild(b);
+    b.setAttribute("aria-label",label+(lp(i).act[key]?"، منجزة، العبها مرة أخرى":""));
+    b.onclick=()=>fn(); /* إعادة المنجز مسموحة، ولا نجوم إضافية لأن النشاط مسجل أصلاً */
+    grid.appendChild(b);
   });
   play.appendChild(grid);
   nextStepBtn(c,null);
@@ -1716,6 +1723,7 @@ function letterHub(i){
   btn("🗺️ الخريطة","gray",showMap);
 }
 function freeStage(i,st){
+  if(!letterUnlocked(i)&&!IS_LOCAL){showMap();return;}
   freeMode=true;freeIdx=i;stage=st;idx=0;order=[i];locked=false;
   renderRound();
 }
@@ -1786,7 +1794,7 @@ function roundShapes(c){curLetterIdx=c.i;renderStars();renderPath(c,"shapes");sa
     awardOnce(c,"shapes");recordAct(c,"shapes");renderStars();celebrate(12);
     feedback.textContent=praiseText();
     playSeq(praiseSeq());
-    setTimeout(()=>activityDone(c,"shapes",()=>roundShapes(c)),900);
+    later(()=>activityDone(c,"shapes",()=>roundShapes(c)),900);
   };
   controls.appendChild(doneShapesBtn);
   hearBtn("shapes",g("شاهد شكل الحرف في الكلمة!","شاهدي شكل الحرف في الكلمة!"));
@@ -1844,7 +1852,7 @@ function roundHarakat(c){curLetterIdx=c.i;renderStars();renderPath(c,"harakat");
           awardOnce(c,"harakat");recordAct(c,"harakat");renderStars();celebrate(14);
           feedback.textContent=praiseText()+g(" سمعتَ الحركات كلها! ⭐"," سمعتِ الحركات كلها! ⭐");
           playSeq(praiseSeq());
-          setTimeout(()=>activityDone(c,"harakat",()=>roundHarakat(c)),1100);
+          later(()=>activityDone(c,"harakat",()=>roundHarakat(c)),1100);
         }
       }
     };
@@ -1892,13 +1900,13 @@ function roundHunt(c){
           awardOnce(c,"hunt");recordAct(c,"hunt");renderStars();celebrate(18);
           feedback.textContent=praiseText()+g(" اصطدتَ حرف "," اصطدتِ حرف ")+c.l+"! 🫧⭐";
           playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
-          setTimeout(()=>activityDone(c,"hunt",()=>roundHunt(c)),1100);
+          later(()=>activityDone(c,"hunt",()=>roundHunt(c)),1100);
         }
       }else{
         b.classList.add("bad");recordErr(c);
         feedback.textContent=encourageText()+g(" ابحث عن "," ابحثي عن ")+c.l;
         playSeq(tryAgainSeq());
-        setTimeout(()=>b.classList.remove("bad"),500);
+        later(()=>b.classList.remove("bad"),500);
       }
     };
     box.appendChild(b);
@@ -1930,13 +1938,13 @@ function roundMatch(c){
       playSeq(praiseSeq([["L"+m.i,m.name+"... "+m.word]]));
       if(done>=set.length){
         flyStar();renderStars();celebrate(20);
-        setTimeout(()=>activityDone(c,"match",()=>roundMatch(c)),1100);
+        later(()=>activityDone(c,"match",()=>roundMatch(c)),1100);
       }
     }else{
       L.classList.add("bad");P.classList.add("bad");recordErr(LETTERS[+L.dataset.i]);
       feedback.textContent=encourageText();
       playSeq(tryAgainSeq());
-      setTimeout(()=>{L.classList.remove("bad","sel");P.classList.remove("bad","sel");},550);
+      later(()=>{L.classList.remove("bad","sel");P.classList.remove("bad","sel");},550);
     }
   }
   shuffle(set).forEach(o=>{
@@ -2009,7 +2017,7 @@ function roundOrder(){
         b.classList.add("bad");recordErr(seq[pos]);
         feedback.textContent=encourageText()+g(" ابحث عن حرف "," ابحثي عن حرف ")+seq[pos].l;
         playSeq(tryAgainSeq());
-        setTimeout(()=>b.classList.remove("bad"),500);
+        later(()=>b.classList.remove("bad"),500);
       }
     };
     row.appendChild(b);
@@ -2053,7 +2061,7 @@ function roundMissing(){
         b.classList.add("bad");recordErr(target);
         feedback.textContent=encourageText();
         playSeq(tryAgainSeq());
-        setTimeout(()=>b.classList.remove("bad"),500);
+        later(()=>b.classList.remove("bad"),500);
       }
     };
     box.appendChild(b);
@@ -2073,7 +2081,7 @@ function activityDone(c,key,restart,withMic){
   controls.innerHTML="";micSay("");
   const nb=nextStepBtn(c,key);
   if(withMic)micBtn(c);
-  /* لا إعادة للمنجز من واجهة الطفل حتى لا يعلق فيه؛ المراجعة من شاشة الكبير */
+  /* إعادة المنجز من المركز بلا نجوم إضافية، وزر التالي يبقى واضحاً هنا */
   btn("🗺️ الخريطة","gray",showMap);
   return nb;
 }
@@ -2095,7 +2103,7 @@ function roundListen(c){
     b.onclick=()=>{
       if(locked2)return;
       if(o.i===c.i){locked2=true;b.classList.add("good");gameDone(c,"listen",()=>roundListen(c));}
-      else{b.classList.add("bad");recordErr(c);feedback.textContent=encourageText();playSeq(tryAgainSeq([["L"+c.i,c.name+"... "+c.word]]));setTimeout(()=>b.classList.remove("bad"),500);}
+      else{b.classList.add("bad");recordErr(c);feedback.textContent=encourageText();playSeq(tryAgainSeq([["L"+c.i,c.name+"... "+c.word]]));later(()=>b.classList.remove("bad"),500);}
     };
     box.appendChild(b);
   });
@@ -2132,7 +2140,7 @@ function roundMemory(c){
           else feedback.textContent=praiseText();
         }else{
           busy=true;recordErr(c);feedback.textContent=encourageText();
-          setTimeout(()=>{x.b.classList.remove("open");y.b.classList.remove("open");x.b.textContent="🦜";y.b.textContent="🦜";busy=false;},1100);
+          later(()=>{x.b.classList.remove("open");y.b.classList.remove("open");x.b.textContent="🦜";y.b.textContent="🦜";busy=false;},1100);
         }
       }
     };
@@ -2158,7 +2166,7 @@ function roundFeed(c){
     b.onclick=()=>{
       if(locked2)return;
       if(o.i===c.i){locked2=true;b.classList.add("good");wrap.classList.add("eat");gameDone(c,"feed",()=>roundFeed(c));}
-      else{b.classList.add("bad");recordErr(c);kokoReact("think");feedback.textContent=encourageText();playSeq(tryAgainSeq([["L"+c.i,c.name]]));setTimeout(()=>b.classList.remove("bad"),500);}
+      else{b.classList.add("bad");recordErr(c);kokoReact("think");feedback.textContent=encourageText();playSeq(tryAgainSeq([["L"+c.i,c.name]]));later(()=>b.classList.remove("bad"),500);}
     };
     box.appendChild(b);
   });
@@ -2233,8 +2241,9 @@ function roundColor(c){
 
 
 /* ===== مسار موجّه لكل حرف + استئناف من حيث وصل الطفل ===== */
+const ACT_NAMES={learn:"تعرّف",pic:"صورة",let:"حرف",listen:"اسمع واختر",shapes:"أشكال",harakat:"حركات",hunt:"صيد",match:"مطابقة",memory:"ذاكرة",feed:"أطعم كوكو",color:"تلوين",trace:"رسم",mic:"نطق",order:"ترتيب",missing:"ناقص"};
 const PATH=[["learn","👀"],["pic","🖼️"],["let","🔤"],["listen","👂"],["shapes","🔀"],["harakat","🔊"],["hunt","🫧"],["match","🧩"],["memory","🃏"],["feed","🍎"],["color","🎨"],["trace","✏️"]];
-function activePath(){return prog.easyMode?PATH.filter(([k])=>["learn","listen","feed","color"].includes(k)):PATH;}
+function activePath(){return prog.easyMode?PATH.filter(([k])=>EASY_ACTS.includes(k)):PATH;}
 function pathStepDone(c,key){try{return !!lp(c.i).act[key];}catch(e){return false;}}
 function nextPathKey(c){const p=activePath().find(([k])=>!pathStepDone(c,k));return p?p[0]:null;}
 function renderPath(c,curKey){
@@ -2247,6 +2256,7 @@ function renderPath(c,curKey){
   }).join("");
 }
 function goPathStep(c,key){
+  if(!letterUnlocked(c.i)&&!IS_LOCAL){showMap();return;}
   freeMode=true;freeIdx=c.i;curLetterIdx=c.i;
   if(key==="learn")freeStage(c.i,0);
   else if(key==="pic")freeStage(c.i,1);
@@ -2265,6 +2275,7 @@ function goPathStep(c,key){
 function saveResume(c,key){
   try{localStorage.setItem("kokoResume",JSON.stringify({i:c.i,key:key===undefined?nextPathKey(c):key}));}catch(e){}
 }
+function clearResume(){try{localStorage.removeItem("kokoResume");}catch(e){}}
 function loadResume(){
   try{const r=JSON.parse(localStorage.getItem("kokoResume")||"null");if(r&&LETTERS[r.i])return r;}catch(e){}
   return null;
@@ -2277,9 +2288,9 @@ function nextStepBtn(c,afterKey){
   const label=nk?"التالي":(nextLetter?"حرف "+nextLetter.l+" ⏭️":"شهادتي 🏆");
   const b=btn("⏭️ "+label,"green pulse",()=>{
     playSeq([["next","التالي!"],["@name",childName?"يا "+childName+"!":""]]);
-    if(nk)setTimeout(()=>goPathStep(c,nk),650);
-    else if(nextLetter)setTimeout(()=>goPathStep(nextLetter,nextPathKey(nextLetter)),650);
-    else setTimeout(showCert,650);
+    if(nk)later(()=>goPathStep(c,nk),650);
+    else if(nextLetter)later(()=>goPathStep(nextLetter,nextPathKey(nextLetter)),650);
+    else later(showCert,650);
   });
   return b;
 }
@@ -2327,17 +2338,16 @@ function adultGate(){
     else{feedback.textContent="🌸 حاول مرة أخرى";input.value="";input.focus();}
   });
   btn("🗺️ الخريطة","blue",showMap);
-  setTimeout(()=>input.focus(),100);
+  later(()=>input.focus(),100);
 }
 function showAdult(){
   if(!adultUnlocked){adultGate();return;}
   renderPath(null);
   screenHead("👨‍👩‍👧 ملخص للكبير",(childName?("تقدم "+childName+" — "):"")+"التقدم والاسم محفوظان على هذا الجهاز فقط ولا يُرسلان لأي خادم. الاستثناء الوحيد: الميكروفون في كروم يعالج صوت الطفل سحابياً عند جوجل عند استخدامه بموافقة الوالد.");
   const box=document.createElement("div");box.className="scrollBox";
-  const actNames={learn:"تعرّف",pic:"صورة",let:"حرف",trace:"رسم",shapes:"أشكال",harakat:"حركات",hunt:"صيد",match:"مطابقة",mic:"نطق",order:"ترتيب",missing:"ناقص"};
   let rows=LETTERS.map(c=>{
     const L=lp(c.i);
-    const acts=Object.keys(actNames).filter(k=>L.act[k]).map(k=>actNames[k]).join("، ")||"—";
+    const acts=Object.keys(L.act).filter(k=>L.act[k]).map(k=>ACT_NAMES[k]||k).join("، ")||"—";
     const state=starsFor(c.i)>=3?"متقن ✔":(reviewLetters().includes(c)?"يحتاج مراجعة":"قيد التعلم");
     return `<tr><td style="color:${c.color};font-size:1.3em">${c.l}</td><td>${starStr(starsFor(c.i))}</td><td>${acts}</td><td>${L.err}</td><td>${state}</td></tr>`;
   }).join("");
@@ -2355,7 +2365,7 @@ function showAdult(){
     box2.textContent="⚠️ سيُمسح تقدم الطفل ونجومه وشاراته من هذا الجهاز. هل أنت متأكد؟";
     play.prepend(box2);
     const yes=document.createElement("button");yes.className="btn green";iconBtn(yes,"✔️","نعم، صفّر التقدم");
-    yes.onclick=()=>{prog={letters:{}};sessionErr.clear();stars=0;saveProg();renderStars();
+    yes.onclick=()=>{prog={letters:{}};sessionErr.clear();stars=0;clearResume();saveProg();renderStars();
       feedback.textContent="تم تصفير التقدم ✔";showMap();};
     const no=document.createElement("button");no.className="btn gray";iconBtn(no,"✖️","إلغاء");
     no.onclick=()=>showAdult();
@@ -2369,7 +2379,7 @@ function showAdult(){
   },"فتح كل مجموعات الحروف أو إعادة قفلها");
   btn(adultReview?"🔁 مراجعة المنجز: مفعّلة للكبير":"🔁 تفعيل مراجعة المنجز للكبير","blue",()=>{
     adultReview=!adultReview;
-    feedback.textContent=adultReview?"فُعّلت مراجعة الحروف والبطاقات المنجزة من الخريطة ✔":"أُوقفت مراجعة المنجز؛ الباهت لا يُدخل من واجهة الطفل ✔";
+    feedback.textContent=adultReview?"فُعّلت مراجعة المراحل المنجزة في وضع المراحل ✔":"أُوقفت مراجعة المراحل؛ وإعادة المنجز من الخريطة متاحة بلا نجوم إضافية ✔";
     showAdult();
   },"مراجعة الحروف والأنشطة المنجزة الباهتة، للكبير فقط");
   btn(prog.easyMode?"🐣 الوضع السهل جداً: يعمل":"🐣 تفعيل الوضع السهل جداً","blue",()=>{
@@ -2386,20 +2396,22 @@ if(location.protocol.indexOf("http")===0&&"serviceWorker" in navigator){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 /* خطافات اختبار وروابط شاشات مباشرة (#map #hub-1 #shapes-1 #harakat-1 #hunt-1 #match-1 #trace-2 #cert #adult #selftest) */
-const IS_LOCAL=location.protocol==="file:"||["localhost","127.0.0.1"].includes(location.hostname);
+const IS_LOCAL=location.protocol==="file:"||["localhost","127.0.0.1","::1"].includes(location.hostname);
 if(IS_LOCAL)window.__koko={traceReport,starsFor,totalLetterStars,masteredLetters,reviewLetters,recordAct,recordErr,shapeForms,LETTERS,SHAPES,HARAKAT_EX,GUIDES,GROUPS,groupUnlocked,groupBadge,badgesEarned,letterUnlocked,micMatch,sanitizeName,voc,praiseText,encourageText,getName:()=>childName,setName:saveName,
-  getProg:()=>JSON.parse(JSON.stringify(prog)),resetProg:()=>{prog={letters:{}};sessionErr.clear();saveProg();}};
+  getProg:()=>JSON.parse(JSON.stringify(prog)),resetProg:()=>{prog={letters:{}};sessionErr.clear();clearResume();saveProg();}};
 function hashRoute(){
   const h=(location.hash||"").slice(1);if(!h)return false;
+  if(!gender&&!IS_LOCAL){chooseGender();return true;} /* رابط عميق لا يتجاوز اختيار ولد/بنت والاسم */
   if(!gender){gender="boy";applyGender();}
   const m=h.match(/^(hub|shapes|harakat|hunt|match|trace|learn|listen|memory|feed|color)-(\d+)$/);
   if(h==="map")showMap();
   else if(h==="order")roundOrder();
   else if(h==="missing")roundMissing();
-  else if(h==="cert")showCert();
+  else if(h==="cert"){if(IS_LOCAL||totalLetterStars()>0)showCert();else showMap();}
   else if(h==="adult")showAdult();
   else if(h==="gender")chooseGender();
   else if(m){const i=+m[2]%LETTERS.length,c=LETTERS[i];
+    if(!letterUnlocked(i)&&!IS_LOCAL){showMap();feedback.textContent="🔒 "+g("أكمل حروف المجموعة قبلها أولاً يا بطل!","أكملي حروف المجموعة قبلها أولاً يا بطلة!")+voc();return true;}
     if(m[1]==="hub")letterHub(i);
     else if(m[1]==="shapes"){freeMode=true;freeIdx=i;roundShapes(c);}
     else if(m[1]==="harakat"){freeMode=true;freeIdx=i;roundHarakat(c);}
@@ -2412,7 +2424,7 @@ function hashRoute(){
     else if(m[1]==="trace")freeStage(i,3);
     else if(m[1]==="learn")freeStage(i,0);
   }
-  else if(h==="selftest"&&(IS_LOCAL||/[?&]selftest=1/.test(location.search))){runSelfTest();}
+  else if(h==="selftest"&&IS_LOCAL){runSelfTest();} /* الاختبار الذاتي محلي فقط: file أو localhost */
   else return false;
   return true;
 }
@@ -2490,8 +2502,13 @@ function runSelfTest(){
   saveResume(LETTERS[2],"pic");T("resume saved",loadResume().i===2&&loadResume().key==="pic");
   letterHub(1);
   T("hub done dimmed",!!document.querySelector(".hubBtn.doneAct"));
-  T("done card blocked for child",(()=>{letterHub(1);const b=document.querySelector(".hubBtn.doneAct");if(!b)return false;const before=document.getElementById("stageLabel").textContent;b.click();return document.getElementById("stageLabel").textContent===before;})());
-  T("done letter guides to next",(()=>{const keep=JSON.stringify(prog);PATH.forEach(([k])=>recordAct(LETTERS[5],k));showMap();document.querySelectorAll(".mapBtn")[5].click();const ok=document.getElementById("stageLabel").textContent.includes("خريطة");prog=JSON.parse(keep);saveProg();return ok;})());
+  T("done card replayable",(()=>{letterHub(1);const b=document.querySelector(".hubBtn.doneAct");if(!b)return false;const before=document.getElementById("stageLabel").textContent;b.click();return document.getElementById("stageLabel").textContent!==before;})());
+  T("done letter replayable from map",(()=>{const keep=JSON.stringify(prog);PATH.forEach(([k])=>recordAct(LETTERS[5],k));showMap();document.querySelectorAll(".mapBtn")[5].click();const ok=document.getElementById("stageLabel").textContent.includes("حاء");prog=JSON.parse(keep);saveProg();return ok;})());
+  T("easy stars relative",(()=>{const keep=JSON.stringify(prog);prog={letters:{},easyMode:true};EASY_ACTS.forEach(k=>recordAct(LETTERS[1],k));const ok=starsFor(1)===3;prog=JSON.parse(keep);saveProg();return ok;})());
+  T("act names complete",PATH.every(([k])=>ACT_NAMES[k])&&!!ACT_NAMES.mic&&!!ACT_NAMES.order&&!!ACT_NAMES.missing);
+  T("mute button present",!!$("muteBtn")&&typeof setMuted==="function");
+  T("timer token helper",typeof later==="function");
+  saveResume(LETTERS[2],"pic");clearResume();T("clear resume",loadResume()===null);
   T("stopAudio cancels narration",(()=>{const before=playSeqId;stopAudio();return playSeqId>before;})());
   T("next path key exists or done",nextPathKey(LETTERS[1])===null||typeof nextPathKey(LETTERS[1])==="string");
   roundHunt(LETTERS[1]);

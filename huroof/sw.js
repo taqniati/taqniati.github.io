@@ -1,5 +1,5 @@
 /* لعبة كوكو للحروف الهجائية — كاش أولاً مع تحديث في الخلفية، عمل بلا إنترنت بعد أول فتح */
-const CACHE = "koko-huroof-v12";
+const CACHE = "koko-huroof-v13";
 const ASSETS = [
   "./",
   "./index.html",
@@ -33,8 +33,10 @@ self.addEventListener("fetch", (e) => {
     caches.match(e.request, { ignoreSearch: true }).then((hit) => {
       const refresh = fetch(e.request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+          if (res.ok) { /* لا نحفظ رد فشل في الكاش */
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+          }
           return res;
         })
         .catch(() => hit || caches.match("./index.html"));
