@@ -461,11 +461,12 @@
     #traceBox{width:min(70vw,42svh,420px)}
   }
   @media (orientation:landscape) and (max-height:520px){
-    body:has(#play.tracePlay) #pathBar{display:none}
-    #play.tracePlay #traceBox{order:1;width:min(64vw,26svh,360px)}
-    #play.tracePlay #traceReport{font-size:14px}
-    #play.tracePlay .lvlRow{order:2}
-    #play.tracePlay #traceReport{order:3}
+    /* لوحة الرسم بارتفاع المساحة كلها، والمستويات والتقرير بجانبها */
+    body:has(#play.tracePlay) #pathBar{display:none!important}
+    #play.tracePlay{display:grid;grid-template-columns:auto minmax(0,250px);grid-template-rows:minmax(0,1fr) minmax(0,1fr);justify-content:center;column-gap:18px;row-gap:6px;padding-bottom:2px;overflow:hidden}
+    #play.tracePlay #traceBox{grid-column:1;grid-row:1/3;height:100%;width:auto;max-width:none;margin:0}
+    #play.tracePlay .lvlRow{grid-column:2;grid-row:1;align-self:end;margin:0;flex-wrap:wrap}
+    #play.tracePlay #traceReport{grid-column:2;grid-row:2;align-self:start;margin:0;font-size:14px}
   }
 </style>
 </head>
@@ -945,22 +946,21 @@ function next(){
   [stage,idx]=adv;
   locked=false;renderRound();
 }
-/* مراحل مناسبة للوضع الحالي؛ وإعادة اللعب بعد إكمال كل شيء تمر على المراحل كلها */
-let replayMode=false;
-function stageAllowed(key){return !prog.easyMode||EASY_ACTS.includes(key);}
-function stageNeeded(i,key){return stageAllowed(key)&&(adultReview||replayMode||!lp(i).act[key]);}
-function stagesLeft(){return LETTERS.filter(c=>STAGES.some(s=>stageAllowed(s.key)&&!lp(c.i).act[s.key])).length;}
-function startStages(replay){
-  replayMode=false;freeMode=false;locked=false;order=LETTERS.map(c=>c.i); /* المراحل رحلة الـ28، لا مجموعة الخريطة المفتوحة فقط */
+/* الوضع السهل: استماع وضغط بخيارات أقل، بلا رسم. والحرف الباهت لا تدخله المراحل إلا في مراجعة الكبير */
+function stageAllowed(key){return !prog.easyMode||key!=="trace";}
+function stageTodo(i,key){return stageAllowed(key)&&!lp(i).act[key]&&!letterDone(LETTERS[i]);}
+function stageNeeded(i,key){return adultReview?stageAllowed(key):stageTodo(i,key);}
+function stagesLeft(){return LETTERS.filter(c=>STAGES.some(s=>stageTodo(c.i,s.key))).length;}
+/* معيار واحد للقب البطل في نهاية المراحل وفي الشهادة: ثلاث نجوم لكل حرف */
+function isChampion(){return masteredLetters().length===LETTERS.length;}
+function startStages(){
+  freeMode=false;locked=false;order=LETTERS.map(c=>c.i); /* المراحل رحلة الـ28، لا مجموعة الخريطة المفتوحة فقط */
   stage=0;idx=0;
   let found=adultReview;
   outer:for(let li=0;li<order.length;li++)for(let st=0;st<STAGES.length;st++){
-    if(stageAllowed(STAGES[st].key)&&!lp(order[li]).act[STAGES[st].key]){idx=li;stage=st;found=true;break outer;}
+    if(stageTodo(order[li],STAGES[st].key)){idx=li;stage=st;found=true;break outer;}
   }
-  if(!found){
-    if(replay!==true)return final();
-    replayMode=true; /* «العب مرة أخرى» بعد إكمال الكل */
-  }
+  if(!found)return final();
   renderRound();
 }
 function renderRound(){
@@ -1508,23 +1508,25 @@ function final(){
   pageId++;stopAudio();stopGuideAnim();stopMic();roundId++;
   renderPath(null);controls.innerHTML="";controls.classList.remove("mapControls");feedback.textContent="";
   $("bar").style.width="100%";
-  const left=stagesLeft(),champ=left===0; /* لقب البطل لمن أكمل المراحل فعلاً لا لمن تخطاها */
-  $("stageLabel").textContent=champ?"🏆 انتهت اللعبة!":"🌟 انتهت الجولة!";
+  adultReview=false;
+  const left=stagesLeft(),champ=isChampion();
+  $("stageLabel").textContent=champ?"🏆 انتهت اللعبة!":left?"🌟 انتهت الجولة!":"🎉 اكتملت المراحل!";
   $("prompt").textContent="";
   play.innerHTML=`<div class="bigCard" style="cursor:default">
     <div id="finalEmoji">🦜🏆🎉⭐</div>
     <div class="bigWord">${champ?g("أنت بطل الحروف","أنتِ بطلة الحروف"):g("أحسنتَ","أحسنتِ")}${childName?" يا "+esc(childName):""}!</div>
-    ${champ?"":`<p class="sub">${g("بقيت لك مراحل لم تكملها في","بقيت لكِ مراحل لم تكمليها في")} ${left} من ${LETTERS.length} حرفاً</p>`}
+    ${left?`<p class="sub">${g("بقيت لك مراحل لم تكملها في","بقيت لكِ مراحل لم تكمليها في")} ${left} من ${LETTERS.length} حرفاً</p>`:champ?"":`<p class="sub">${g("أكملتَ المراحل كلها! اجمع ٣ نجوم لكل حرف لتصير بطل الحروف","أكملتِ المراحل كلها! اجمعي ٣ نجوم لكل حرف لتصيري بطلة الحروف")}</p>`}
     <p class="sub">جمعت ${totalLetterStars()} نجمة ⭐</p>
     <div class="finalLetters">${LETTERS.filter(x=>champ||actCount(x.i)>0).map(x=>x.l).join(" ")}</div>
   </div>`;
   feedback.textContent=praiseText();
   celebrate(champ?40:16);playSeq(!champ?praiseSeq():[["final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف")],["@name",childName?"مبروك يا "+childName+"!":""]]);
-  const again=document.createElement("button");again.className="btn green pulse";iconBtn(again,"▶️",champ?g("العب مرة أخرى","العبي مرة أخرى"):g("أكمل المراحل","أكملي المراحل"));
-  again.onclick=()=>startStages(true);controls.appendChild(again);
+  const again=document.createElement("button");again.className=left?"btn green pulse":"btn gray";iconBtn(again,left?"▶️":"👨‍👩‍👧",left?g("أكمل المراحل","أكملي المراحل"):"إعادة مع الكبير");
+  /* الإعادة تدخل حروفاً باهتة، فهي مراجعة يفتحها الكبير لا الطفل وحده */
+  again.onclick=left?startStages:()=>adultGate(()=>{adultReview=true;startStages();},final);controls.appendChild(again);
   const cert=document.createElement("button");cert.className="btn blue";iconBtn(cert,"🏅","شهادتي");
   cert.onclick=showCert;controls.appendChild(cert);
-  const mapB=document.createElement("button");mapB.className="btn blue";iconBtn(mapB,"🗺️","الخريطة");
+  const mapB=document.createElement("button");mapB.className=left?"btn blue":"btn green pulse";iconBtn(mapB,"🗺️","الخريطة");
   mapB.onclick=showMap;controls.appendChild(mapB);
   if(champ)hearBtn("final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف"));
 }
@@ -1699,7 +1701,9 @@ function guideToNextLetter(fromI){
   kokoReact("cheer");
   playSeq([["next","التالي!"],["@name",childName?"يا "+childName+"!":""]]);
 }
-function showMap(){
+/* المراجعة لحرف واحد في كل مرة: تنتهي بالعودة إلى الخريطة، فلا تبقى مفتوحة للطفل */
+function showMap(review){
+  adultReview=review===true;
   freeMode=false;curLetterIdx=null;adultUnlocked=false;renderPath(null);renderStars();
   screenHead("🗺️ خريطة الحروف",g("اختر حرفاً وابدأ اللعب","اختري حرفاً وابدئي اللعب")+voc()+" 👇");
   play.classList.add("mapPlay");
@@ -1859,9 +1863,9 @@ function roundShapes(c){curLetterIdx=c.i;renderStars();renderPath(c,"shapes");sa
   const doneShapesBtn=document.createElement("button");doneShapesBtn.className="btn gray";
   iconBtn(doneShapesBtn,"✔️",g("فهمت!","فهمتِ!"));
   const markShapeNext=()=>shapeBtns.forEach((x,k)=>x.classList.toggle("nextAct",!heardShapes.has(k)&&k===Math.min(...[0,1,2].filter(j=>!heardShapes.has(j)))));
-  const base=shapeForms(c);let odd=null;
+  const base=shapeForms(c),odd=[];
   SHAPES[c.i].ex.forEach(([word,hi,em],k)=>{
-    const form=formInWord(word,hi);if(form!==base[k]&&!odd)odd=word;
+    const form=formInWord(word,hi);if(form!==base[k])odd.push([word,form,base[k]]);
     const b=document.createElement("button");b.className="shapeCard hubBtn";
     b.setAttribute("aria-label",posNames[k]+": "+word);
     b.innerHTML=`<span class="pos">${posNames[k]}</span><span class="form" style="color:${c.color}">${form}</span><span class="em">${em}</span><span class="ex">${word.slice(0,hi)}<b>${word[hi]}</b>${word.slice(hi+1)}</span>`;
@@ -1872,13 +1876,13 @@ function roundShapes(c){curLetterIdx=c.i;renderStars();renderPath(c,"shapes");sa
   });
   markShapeNext();
   play.appendChild(row);
-  if(!SHAPES[c.i].join){
+  const notes=[];
+  if(!SHAPES[c.i].join)notes.push("🤝 حرف «"+c.l+"» لا يمسك يد الحرف الذي بعده!");
+  /* كل كلمة خالف فيها الشكل شكل الموضع المعتاد، لا أول كلمة فقط */
+  if(odd.length)notes.push("🤝 الحرف الذي قبل «"+c.l+"» لا يمسك يده في "+odd.map(([w,f,b])=>"«"+w+"»: "+f+" بدل "+b).join("، وفي "));
+  if(notes.length){
     const note=document.createElement("div");note.className="noteCard";
-    note.textContent="🤝 حرف «"+c.l+"» لا يمسك يد الحرف الذي بعده، يقف وحده!";
-    play.appendChild(note);
-  }else if(odd){
-    const note=document.createElement("div");note.className="noteCard";
-    note.textContent="🤝 في «"+odd+"» الحرف السابق لا يمسك يد «"+c.l+"»، فتغيّر شكله!";
+    notes.forEach(t=>{const d=document.createElement("div");d.textContent=t;note.appendChild(d);});
     play.appendChild(note);
   }
   doneShapesBtn.onclick=()=>{
@@ -2397,7 +2401,7 @@ function nextStepBtn(c,afterKey){
   const b=btn("⏭️ "+label,"green pulse",()=>{
     playSeq([["next","التالي!"],["@name",childName?"يا "+childName+"!":""]]);
     if(nk)later(()=>goPathStep(c,nk),650);
-    else if(nextLetter)later(()=>goPathStep(nextLetter,nextPathKey(nextLetter)),650);
+    else if(nextLetter)adultReview=false,later(()=>goPathStep(nextLetter,nextPathKey(nextLetter)),650);
     else later(showCert,650);
   });
   return b;
@@ -2406,7 +2410,8 @@ function showCert(){
   if(totalLetterStars()===0){
     showMap();feedback.textContent="🌸 "+g("العب مع حرف واحد أولاً لتحصل على شهادتك!","العبي مع حرف واحد أولاً لتحصلي على شهادتكِ!");return;
   }
-  const champ=masteredLetters().length===LETTERS.length;
+  adultReview=false;
+  const champ=isChampion();
   renderPath(null);
   screenHead("🏆 شهادتي","");
   mapProgressBar();
@@ -2490,9 +2495,9 @@ function showAdult(){
     feedback.textContent=prog.unlockAll?"فُتحت كل المجموعات ✔":"أُعيد قفل المجموعات المتقدمة ✔";
   },"فتح كل مجموعات الحروف أو إعادة قفلها");
   btn(adultReview?"🔁 مراجعة المنجز: مفعّلة للكبير":"🔁 تفعيل مراجعة المنجز للكبير","blue",()=>{
-    adultReview=!adultReview;
-    showAdult();
-    feedback.textContent=adultReview?"فُعّلت مراجعة المنجز للكبير ✔":"أُوقفت مراجعة الكبير؛ الباهت المنجز يبقى بلا دخول للطفل ✔";
+    if(adultReview){adultReview=false;showAdult();feedback.textContent="أُوقفت مراجعة الكبير؛ الباهت المنجز يبقى بلا دخول للطفل ✔";return;}
+    showMap(true);
+    feedback.textContent="👨‍👩‍👧 مراجعة الكبير: اختر حرفاً باهتاً. تنتهي المراجعة عند العودة إلى الخريطة";
   },"مراجعة الحروف والأنشطة المنجزة الباهتة، للكبير فقط");
   btn(prog.easyMode?"🐣 الوضع السهل جداً: يعمل":"🐣 تفعيل الوضع السهل جداً","blue",()=>{
     prog.easyMode=!prog.easyMode;saveProg();
@@ -2623,6 +2628,20 @@ function runSelfTest(){
   T("hub done dimmed",!!document.querySelector(".hubBtn.doneAct"));
   T("done card not enterable",(()=>{letterHub(1);const b=document.querySelector(".hubBtn.doneAct");if(!b)return false;const before=document.getElementById("stageLabel").textContent;b.click();return document.getElementById("stageLabel").textContent===before;})());
   T("done letter not enterable from map",(()=>{const keep=JSON.stringify(prog);PATH.forEach(([k])=>recordAct(LETTERS[5],k));showMap();document.querySelectorAll(".mapBtn")[5].click();const ok=!document.getElementById("stageLabel").textContent.includes("حاء")&&document.getElementById("stageLabel").textContent.includes("خريطة");prog=JSON.parse(keep);saveProg();return ok;})());
+  /* قاعدة الباهت: المراجعة للكبير فقط وتنتهي بالعودة إلى الخريطة */
+  const withProg=(p,fn)=>{const keep=JSON.stringify(prog);prog=p;let ok=false;try{ok=fn();}finally{prog=JSON.parse(keep);saveProg();adultReview=false;adultUnlocked=false;}return ok;};
+  const fill=(keys,n)=>LETTERS.slice(0,n||28).forEach(c=>keys.forEach(k=>{lp(c.i).act[k]=1;}));
+  const allKeys=PATH.map(([k])=>k),stageKeys=STAGES.map(s=>s.key);
+  const label=()=>$("stageLabel").textContent,clickMap=i=>document.querySelectorAll(".mapBtn")[i].click();
+  const ctl=t=>[...controls.querySelectorAll(".btn")].find(b=>b.textContent.includes(t));
+  T("review opens faded letter for adult",withProg({letters:{},unlockAll:true},()=>{fill(allKeys,3);adultUnlocked=true;showAdult();ctl("مراجعة المنجز").click();clickMap(1);return adultReview&&label().includes(LETTERS[1].name);}));
+  T("review ends on map return",withProg({letters:{},unlockAll:true},()=>{fill(allKeys,3);showMap(true);clickMap(1);ctl("الخريطة").click();const off=!adultReview;clickMap(1);return off&&label().includes("خريطة");}));
+  T("review ends on cert, stages end and next letter",withProg({letters:{},unlockAll:true},()=>{fill(allKeys,3);adultReview=true;showCert();const a=!adultReview;adultReview=true;final();const b=!adultReview;showMap(true);clickMap(1);controls.querySelector(".btn.green.pulse").click();const d=!adultReview;stopAudio();showMap();return a&&b&&d;}));
+  T("replay after all stages needs adult",withProg({letters:{},unlockAll:true},()=>{fill(allKeys);startStages();const end=!!$("finalEmoji");ctl("إعادة مع الكبير").click();return end&&!adultReview&&label().includes("للكبير فقط");}));
+  T("one champion rule for stages end and cert",withProg({letters:{},unlockAll:true},()=>{const same=()=>{final();const x=play.querySelector(".bigWord").textContent.includes("بطل");showCert();return x===!play.textContent.includes("شهادة تقدّم")?(x?"champ":"progress"):"differ";};fill(stageKeys);const a=same();fill(allKeys);return a==="progress"&&same()==="champ";}));
+  T("easy stages: learn, pic, let",withProg({letters:{},easyMode:true},()=>stageKeys.filter(k=>stageNeeded(0,k)).join()==="learn,pic,let"));
+  T("stages never enter faded letter",withProg({letters:{},easyMode:true},()=>{fill(EASY_ACTS,2);startStages();return order[idx]===2;}));
+  T("shape note covers every odd word",(()=>LETTERS.every(c=>{roundShapes(c);const note=(play.querySelector(".noteCard")||{}).textContent||"";return SHAPES[c.i].ex.every(([w,p],k)=>formInWord(w,p)===shapeForms(c)[k]||note.includes("«"+w+"»"));}))());
   T("easy stars relative",(()=>{const keep=JSON.stringify(prog);prog={letters:{},easyMode:true};EASY_ACTS.forEach(k=>recordAct(LETTERS[1],k));const ok=starsFor(1)===3;prog=JSON.parse(keep);saveProg();return ok;})());
   T("act names complete",PATH.every(([k])=>ACT_NAMES[k])&&!!ACT_NAMES.mic&&!!ACT_NAMES.order&&!!ACT_NAMES.missing);
   T("mute button present",!!$("muteBtn")&&typeof setMuted==="function");
