@@ -1653,12 +1653,14 @@ function showMap(){
         feedback.textContent="🔒 "+g("أكمل حروف المجموعة قبلها أولاً يا بطل!","أكملي حروف المجموعة قبلها أولاً يا بطلة!")+voc();
         return;
       }
-      letterHub(c.i); /* المنجز يُعاد لعبه بلا نجوم إضافية: awardOnce/recordAct لا يضيفان نشاطاً جديداً */
+      if(letterDone(c)&&!adultReview){guideToNextLetter(c.i);return;} /* الباهت يبقى باهتاً: لا دخول ولا نطق حرف، توجيه للتالي الزاهي؛ المراجعة للكبير فقط */
+      letterHub(c.i);
     };
     grid.appendChild(b);
   });
   play.appendChild(grid);
-  const resume=loadResume();
+  const resumeRaw=loadResume();
+  const resume=(resumeRaw&&!letterDone(LETTERS[resumeRaw.i])&&!(resumeRaw.key&&pathStepDone(LETTERS[resumeRaw.i],resumeRaw.key)))?resumeRaw:null; /* استئناف قديم لا يدخل باهتاً منجزاً */
   if(resume&&letterUnlocked(resume.i)){
     btn(g("▶️ أكمل من هنا","▶️ أكملي من هنا"),"green pulse",()=>{
       playSeq([["resume",g("أكمل من هنا!","أكملي من هنا!")],["@name",childName?"يا "+childName+"!":""]]);
@@ -1712,8 +1714,8 @@ function letterHub(i){
   acts.forEach(([key,icon,label,fn])=>{
     const b=document.createElement("button");b.className="hubBtn"+(lp(i).act[key]?" doneAct":(key===nextPathKey(c)?" nextAct":""));
     b.innerHTML='<span class="ic" aria-hidden="true">'+icon+'</span><span class="lb">'+label+(lp(i).act[key]?' <span class="doneMark">✔</span>':"")+'</span>';
-    b.setAttribute("aria-label",label+(lp(i).act[key]?"، منجزة، العبها مرة أخرى":""));
-    b.onclick=()=>fn(); /* إعادة المنجز مسموحة، ولا نجوم إضافية لأن النشاط مسجل أصلاً */
+    b.setAttribute("aria-label",label+(lp(i).act[key]?"، منجزة":""));
+    b.onclick=()=>{if(lp(i).act[key]&&!adultReview)return;fn();}; /* الباهت المنجز لا يدخل ولا ينطق؛ المراجعة للكبير فقط */
     grid.appendChild(b);
   });
   play.appendChild(grid);
@@ -2081,7 +2083,7 @@ function activityDone(c,key,restart,withMic){
   controls.innerHTML="";micSay("");
   const nb=nextStepBtn(c,key);
   if(withMic)micBtn(c);
-  /* إعادة المنجز من المركز بلا نجوم إضافية، وزر التالي يبقى واضحاً هنا */
+  /* الباهت المنجز لا يُعاد من المركز، وزر التالي يبقى واضحاً هنا */
   btn("🗺️ الخريطة","gray",showMap);
   return nb;
 }
@@ -2379,7 +2381,7 @@ function showAdult(){
   },"فتح كل مجموعات الحروف أو إعادة قفلها");
   btn(adultReview?"🔁 مراجعة المنجز: مفعّلة للكبير":"🔁 تفعيل مراجعة المنجز للكبير","blue",()=>{
     adultReview=!adultReview;
-    feedback.textContent=adultReview?"فُعّلت مراجعة المراحل المنجزة في وضع المراحل ✔":"أُوقفت مراجعة المراحل؛ وإعادة المنجز من الخريطة متاحة بلا نجوم إضافية ✔";
+    feedback.textContent=adultReview?"فُعّلت مراجعة المنجز للكبير ✔":"أُوقفت مراجعة الكبير؛ الباهت المنجز يبقى بلا دخول للطفل ✔";
     showAdult();
   },"مراجعة الحروف والأنشطة المنجزة الباهتة، للكبير فقط");
   btn(prog.easyMode?"🐣 الوضع السهل جداً: يعمل":"🐣 تفعيل الوضع السهل جداً","blue",()=>{
@@ -2412,6 +2414,7 @@ function hashRoute(){
   else if(h==="gender")chooseGender();
   else if(m){const i=+m[2]%LETTERS.length,c=LETTERS[i];
     if(!letterUnlocked(i)&&!IS_LOCAL){showMap();feedback.textContent="🔒 "+g("أكمل حروف المجموعة قبلها أولاً يا بطل!","أكملي حروف المجموعة قبلها أولاً يا بطلة!")+voc();return true;}
+    if(letterDone(c)&&!adultReview&&!IS_LOCAL){showMap();guideToNextLetter(i);return true;} /* رابط عميق لا يدخل حرفاً باهتاً منجزاً للطفل */
     if(m[1]==="hub")letterHub(i);
     else if(m[1]==="shapes"){freeMode=true;freeIdx=i;roundShapes(c);}
     else if(m[1]==="harakat"){freeMode=true;freeIdx=i;roundHarakat(c);}
@@ -2502,8 +2505,8 @@ function runSelfTest(){
   saveResume(LETTERS[2],"pic");T("resume saved",loadResume().i===2&&loadResume().key==="pic");
   letterHub(1);
   T("hub done dimmed",!!document.querySelector(".hubBtn.doneAct"));
-  T("done card replayable",(()=>{letterHub(1);const b=document.querySelector(".hubBtn.doneAct");if(!b)return false;const before=document.getElementById("stageLabel").textContent;b.click();return document.getElementById("stageLabel").textContent!==before;})());
-  T("done letter replayable from map",(()=>{const keep=JSON.stringify(prog);PATH.forEach(([k])=>recordAct(LETTERS[5],k));showMap();document.querySelectorAll(".mapBtn")[5].click();const ok=document.getElementById("stageLabel").textContent.includes("حاء");prog=JSON.parse(keep);saveProg();return ok;})());
+  T("done card not enterable",(()=>{letterHub(1);const b=document.querySelector(".hubBtn.doneAct");if(!b)return false;const before=document.getElementById("stageLabel").textContent;b.click();return document.getElementById("stageLabel").textContent===before;})());
+  T("done letter not enterable from map",(()=>{const keep=JSON.stringify(prog);PATH.forEach(([k])=>recordAct(LETTERS[5],k));showMap();document.querySelectorAll(".mapBtn")[5].click();const ok=!document.getElementById("stageLabel").textContent.includes("حاء")&&document.getElementById("stageLabel").textContent.includes("خريطة");prog=JSON.parse(keep);saveProg();return ok;})());
   T("easy stars relative",(()=>{const keep=JSON.stringify(prog);prog={letters:{},easyMode:true};EASY_ACTS.forEach(k=>recordAct(LETTERS[1],k));const ok=starsFor(1)===3;prog=JSON.parse(keep);saveProg();return ok;})());
   T("act names complete",PATH.every(([k])=>ACT_NAMES[k])&&!!ACT_NAMES.mic&&!!ACT_NAMES.order&&!!ACT_NAMES.missing);
   T("mute button present",!!$("muteBtn")&&typeof setMuted==="function");
