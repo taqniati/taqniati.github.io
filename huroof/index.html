@@ -421,6 +421,29 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
   }
+
+  /* ===== دفعة v15: خريطة تُمرَّر بلا تداخل، ورسم لا يُقص ===== */
+  #play.mapPlay,#play.tracePlay{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;padding-bottom:6px}
+  .mapGrid{flex:none;min-height:auto;grid-auto-rows:78px;grid-template-columns:repeat(4,minmax(0,1fr));width:min(97vw,600px)}
+  .mapBtn{min-height:0;overflow:hidden;padding:3px 1px}
+  .mapBtn .ml{font-size:30px;line-height:1.2}
+  .mapBtn .ms{font-size:13px;line-height:1.2;white-space:nowrap}
+  #traceBox{width:min(90vw,26svh,420px);flex:none}
+  .lvlRow{flex:none}
+  @media (orientation:landscape){
+    .mapGrid{grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:74px;width:min(94vw,820px)}
+    .mapBtn .ml{font-size:27px;line-height:1.15}
+    .mapBtn .me{font-size:15px;line-height:1.1}
+    .mapBtn .ms{font-size:12px}
+    #traceBox{width:min(70vw,42svh,420px)}
+  }
+  @media (orientation:landscape) and (max-height:520px){
+    body:has(#play.tracePlay) #pathBar{display:none}
+    #play.tracePlay #traceBox{order:1;width:min(64vw,26svh,360px)}
+    #play.tracePlay #traceReport{font-size:14px}
+    #play.tracePlay .lvlRow{order:2}
+    #play.tracePlay #traceReport{order:3}
+  }
 </style>
 </head>
 <body>
@@ -506,6 +529,7 @@ function applyGender(){
 }
 let choosingSwitch=false;
 function chooseGender(){
+  play.classList.remove("mapPlay","tracePlay");
   pageId++;stopAudio();
   stopMic();roundId++;
   $("stageLabel").textContent="⭐ من يلعب؟";
@@ -625,20 +649,21 @@ function unlockAudio(){
   }catch(e){}
 }
 document.addEventListener("pointerdown",unlockAudio,{once:true});
-function playClip(key,fallbackText,done,seqId){
+function playClip(key,fallbackText,done,seqId,triedLoad){
   const mySeq=seqId===undefined?++playSeqId:seqId;
   const myPage=pageId;
   if(muted){if(done&&mySeq===playSeqId&&myPage===pageId)done();return;}
   if(isGirl()&&AUDIO[key+"_f"])key=key+"_f";
   const src=AUDIO[key];
   if(!src){
-    if(/^name\d+$/.test(key)&&!audioNamesState){
-      loadAudioNames().then(ok=>{if(mySeq!==playSeqId||myPage!==pageId)return;if(ok)playClip(key,fallbackText,done,mySeq);else if(done)done();});
+    /* انتظر ملف الصوت إن كان قيد التحميل فعلاً، لا تتخطَّ المقطع؛ محاولة انتظار واحدة فقط حتى لا ندور */
+    if(!triedLoad&&/^name\d+$/.test(key)){
+      loadAudioNames().then(ok=>{if(mySeq!==playSeqId||myPage!==pageId)return;if(ok)playClip(key,fallbackText,done,mySeq,true);else if(done)done();});
       return;
     }
     const gi=audioGroupForKey(key);
-    if(gi!==null&&!audioGroupState[gi]){
-      loadAudioGroup(gi).then(ok=>{if(mySeq!==playSeqId||myPage!==pageId)return;if(ok)playClip(key,fallbackText,done,mySeq);else if(done)done();});
+    if(!triedLoad&&gi!==null){
+      loadAudioGroup(gi).then(ok=>{if(mySeq!==playSeqId||myPage!==pageId)return;if(ok)playClip(key,fallbackText,done,mySeq,true);else if(done)done();});
       return;
     }
     if(done&&mySeq===playSeqId&&myPage===pageId)done();return;
@@ -883,25 +908,35 @@ function start(){
   showMap();
 }
 function current(){return LETTERS[order[idx]];}
+/* تقدّم المراحل نقي قابل للاختبار: يتخطى المنجز، وتخطي الرسم لا يوقف الرحلة */
+function stageAdvance(st,ix,ord,isDone){
+  do{
+    st++;
+    if(st>=STAGES.length){st=0;ix++;}
+    if(ix>=ord.length)return null;
+  }while(isDone(ord[ix],STAGES[st].key));
+  return [st,ix];
+}
 function next(){
   if(freeMode){locked=false;letterHub(freeIdx);return;}
-  /* حرف واحد كاملاً ثم الحرف التالي: تعرّف ← صورة ← حرف ← ارسم */
-  do{
-    stage++;
-    if(stage>=STAGES.length){stage=0;idx++;}
-    if(idx>=order.length)return final();
-  }while(lp(order[idx]).act[STAGES[stage].key]&&!adultReview);
+  /* حرف واحد كاملاً ثم الحرف التالي: تعرّف ← صورة ← حرف ← ارسم، عبر الحروف الـ28 كلها */
+  const adv=stageAdvance(stage,idx,order,(li,key)=>!!lp(li).act[key]&&!adultReview);
+  if(!adv)return final();
+  [stage,idx]=adv;
   locked=false;renderRound();
 }
 function startStages(){
-  freeMode=false;locked=false;order=unlockedLetters().map(c=>c.i);
+  freeMode=false;locked=false;order=LETTERS.map(c=>c.i); /* المراحل رحلة الـ28، لا مجموعة الخريطة المفتوحة فقط */
   stage=0;idx=0;
+  let found=adultReview;
   outer:for(let li=0;li<order.length;li++)for(let st=0;st<STAGES.length;st++){
-    if(!lp(order[li]).act[STAGES[st].key]){idx=li;stage=st;break outer;}
+    if(!lp(order[li]).act[STAGES[st].key]){idx=li;stage=st;found=true;break outer;}
   }
+  if(!found)return final();
   renderRound();
 }
 function renderRound(){
+  play.classList.remove("mapPlay","tracePlay");
   pageId++;stopAudio();stopGuideAnim();
   stopMic();roundId++;micAwarded=false;micBtnEl=null;
   renderProgress();feedback.textContent="";controls.innerHTML="";play.innerHTML="";
@@ -1024,6 +1059,7 @@ const GUIDES=[
 ];
 const AR_NUM=["١","٢","٣"];
 function roundTrace(c){
+  play.classList.add("tracePlay");
   const lvl=Math.min(2,lp(c.i).traceLevel||0);
   $("prompt").innerHTML=`${g("ارسم","ارسمي")} حرف <span style="color:${c.color};font-size:1.4em">${c.l}</span>${childName?" يا "+esc(childName):""} ${g("بإصبعك","بإصبعكِ")} 👇`;
   const report=document.createElement("div");report.id="traceReport";report.setAttribute("aria-live","polite");
@@ -1604,6 +1640,7 @@ function btn(label,cls,fn,aria){
   b.onclick=fn;controls.appendChild(b);return b;
 }
 function screenHead(label,promptText){
+  play.classList.remove("mapPlay","tracePlay");
   pageId++;stopAudio();stopGuideAnim();
   stopMic();roundId++;micAwarded=false;micBtnEl=null;
   feedback.textContent="";controls.innerHTML="";controls.classList.remove("mapControls");play.innerHTML="";
@@ -1612,6 +1649,11 @@ function screenHead(label,promptText){
 }
 function mapProgressBar(){$("bar").style.width=(totalLetterStars()/(LETTERS.length*3)*100)+"%";}
 
+function scrollMapTo(i){
+  const b=document.querySelectorAll(".mapBtn")[i];if(!b)return;
+  const reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(()=>{try{b.scrollIntoView({block:"center",behavior:reduced?"auto":"smooth"});}catch(e){b.scrollIntoView();}},60);
+}
 let adultReview=false;
 function letterDone(c){return nextPathKey(c)===null;}
 function guideToNextLetter(fromI){
@@ -1619,6 +1661,7 @@ function guideToNextLetter(fromI){
     .sort((a,b)=>((a.i-fromI+28)%28)-((b.i-fromI+28)%28))[0];
   if(!nxt){showCert();return;}
   document.querySelectorAll(".mapBtn").forEach((b,k)=>b.classList.toggle("resumeHere",k===nxt.i));
+  scrollMapTo(nxt.i); /* الخريطة تُمرَّر، فلا يبقى الحرف التالي خارج الشاشة */
   feedback.textContent="⭐ "+g("أحسنتَ! هيّا إلى حرف جديد يا بطل!","أحسنتِ! هيّا إلى حرف جديد يا بطلة!")+voc()+" 👇";
   kokoReact("cheer");
   playSeq([["next","التالي!"],["@name",childName?"يا "+childName+"!":""]]);
@@ -1626,6 +1669,7 @@ function guideToNextLetter(fromI){
 function showMap(){
   freeMode=false;curLetterIdx=null;renderPath(null);renderStars();
   screenHead("🗺️ خريطة الحروف",g("اختر حرفاً وابدأ اللعب","اختري حرفاً وابدئي اللعب")+voc()+" 👇");
+  play.classList.add("mapPlay");
   renderStars();mapProgressBar();kokoReact();
   play.appendChild(kokoRow(childName?("أهلاً يا "+esc(childName)+"! 🦜 "+g("اختر حرفاً يا بطل!","اختري حرفاً يا بطلة!")):g("أنا كوكو! 🦜 اختر حرفاً يا بطل!","أنا كوكو! 🦜 اختري حرفاً يا بطلة!"),42));
   const grow=document.createElement("div");grow.className="groupRow";
@@ -1682,6 +1726,8 @@ function showMap(){
   btn("🏅 شهادتي","blue",showCert);
   btn("👨‍👩‍👧 للكبير","gray",showAdult,"ملخص للكبير وإعادة تصفير التقدم");
   controls.classList.add("mapControls");
+  const focusI=(resume&&letterUnlocked(resume.i))?resume.i:(LETTERS.find(c=>letterUnlocked(c.i)&&!letterDone(c))||{}).i;
+  if(focusI!==undefined)scrollMapTo(focusI);
   if(interacted)playClip("map",g("اختر حرفاً من الخريطة!","اختري حرفاً من الخريطة!"));
 }
 
@@ -2029,6 +2075,15 @@ function roundOrder(){
   btn("🗺️ الخريطة","gray",showMap);
   if(interacted)playClip("order",g("رتّب الحروف مع كوكو!","رتّبي الحروف مع كوكو!"));
 }
+/* خيارات الحرف الناقص: مشتت لا يقع بين الجارين ولا يكرر حرفاً ظاهراً، فإجابة واحدة فقط تصلح */
+function missingOptions(seq,missPos){
+  const target=seq[missPos],prev=seq[missPos-1],nextL=seq[missPos+1];
+  const want=prog.easyMode?1:2;
+  const fits=o=>o.i>prev.i&&o.i<nextL.i&&!seq.some(c=>c.i===o.i);
+  let pool=unlockedLetters().filter(o=>o.i!==target.i&&!fits(o)&&!seq.some(c=>c.i===o.i));
+  if(pool.length<want)pool=LETTERS.filter(o=>o.i!==target.i&&!fits(o)&&!seq.some(c=>c.i===o.i));
+  return shuffle([target,...shuffle(pool).slice(0,want)]);
+}
 function roundMissing(){
   freeMode=false;renderPath(null);
   const pool=seqPool();
@@ -2044,7 +2099,7 @@ function roundMissing(){
   word.setAttribute("aria-label","سلسلة حروف فيها حرف ناقص");
   play.appendChild(word);
   const box=document.createElement("div");box.className="choices";
-  optionsFor(target).forEach(o=>{
+  missingOptions(seq,missPos).forEach(o=>{
     const b=document.createElement("button");b.className="choice";
     b.innerHTML=`<span class="lt" style="color:${o.color}">${o.l}</span>`;
     b.setAttribute("aria-label","حرف "+o.name);
@@ -2480,6 +2535,8 @@ function runSelfTest(){
   T("order 4 slots+buttons",document.querySelectorAll(".orderSlot").length===4&&document.querySelectorAll(".orderBtn").length===4);
   roundMissing();
   T("missing 3 choices",document.querySelectorAll(".choice").length===3);
+  T("missing exactly one correct 2000 rounds",(()=>{for(let n=0;n<2000;n++){const pool=shuffle(LETTERS).slice(0,4+Math.floor(Math.random()*25)).sort((a,b)=>a.i-b.i);if(pool.length<4)continue;const st=Math.floor(Math.random()*(pool.length-3)),seq=pool.slice(st,st+4),mp=1+Math.floor(Math.random()*2),opts=missingOptions(seq,mp);const correct=opts.filter(o=>o.i>seq[mp-1].i&&o.i<seq[mp+1].i&&!seq.some((c,k)=>k!==mp&&c.i===o.i));if(correct.length!==1||correct[0].i!==seq[mp].i)return false;}return true;})());
+  T("stages complete 28 even skipping trace",(()=>{const ord=LETTERS.map(c=>c.i),done=new Set(),seen=new Set();let st=0,ix=0,guard=0;while(guard++<500){seen.add(ord[ix]);if(STAGES[st].key!=="trace")done.add(ord[ix]+":"+STAGES[st].key);const adv=stageAdvance(st,ix,ord,(li,key)=>done.has(li+":"+key));if(!adv)break;[st,ix]=adv;}return seen.size===28&&guard<500;})());
   letterHub(1);
   T("hub 12 activities",document.querySelectorAll(".hubBtn").length===12);
   T("names 80 covered",NAMES.length===80&&!!nameKey("هيّا")&&!!nameKey("هيا")&&!!nameKey("عنود")&&!nameKey("اسمغيرموجود"));
