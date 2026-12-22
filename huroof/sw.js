@@ -1,7 +1,7 @@
 /* لعبة كوكو للحروف الهجائية — الصفحة من الشبكة أولاً ليصل التحديث فوراً، والصوت من الكاش أولاً، وتعمل بلا إنترنت بعد أول فتح */
 /* عند تغيير ملفات الصوت: ارفع AUDIO_V هنا وفي index.html. وعند كل نشر: ارفع رقم CACHE */
 const PREFIX = "koko-huroof-";
-const CACHE = PREFIX + "v26";
+const CACHE = PREFIX + "v27";
 const AUDIO_V = "?v=18";
 const PAGE = "./index.html";
 const PAGE_TIMEOUT = 4000;

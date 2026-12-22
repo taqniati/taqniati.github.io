@@ -2513,10 +2513,13 @@ function letterHub(i){
   });
   play.appendChild(grid);
   nextStepBtn(c,null);
-  hearBtn("L"+i,c.name+"... "+c.word,false);
+  /* مركز الحرف قبل فتح أي نشاط: تعليمة الاختيار فقط، لا اسم الحرف ولا مثاله ولا «التالي»؛
+     الحرف ومثاله يُنطقان داخل نشاط التعرف عند فتحه. مقطع hub/hub_f قيد التسجيل بصوت كوكو،
+     وحتى يُسجَّل تبقى التعليمة نصاً ظاهراً بلا نطق جهاز */
+  hearBtn("hub",g("ماذا تريد أن تلعب؟","ماذا تريدين أن تلعبي؟"),false);
   if(lp(i).act.learn)micBtn(c);
   btn("🗺️ الخريطة","gray",showMap);
-  if(interacted&&!adultReview)playClip("L"+i,c.name+"... "+c.word); /* تعليمة قصيرة: الحرف وحده، بلا تحية مكررة */
+  if(interacted&&!adultReview&&AUDIO.hub)playClip("hub",g("ماذا تريد أن تلعب؟","ماذا تريدين أن تلعبي؟"));
 }
 function freeStage(i,st){
   if(!letterUnlocked(i)&&!IS_LOCAL){showMap();return;}
@@ -3569,6 +3572,22 @@ function runSelfTest(){
     await new Promise(r=>setTimeout(r,10));pageId++;stopAudio();playSeq([["next",""],["L0",""]]);
     await new Promise(r=>setTimeout(r,500));audioPlayOneImpl=null;audioGapMs=savedGap;
     return max===1&&order.join(",")==="ahlan,map,next,L0"&&audioIdle();});
+
+  TA("v27 hub entry speaks no letter word or next",async()=>{
+    stopAudio();audioGapMs=20;const order=[];
+    audioPlayOneImpl=async item=>{order.push(item.key);await new Promise(r=>setTimeout(r,10));};
+    const wasInteracted=interacted,wasReview=adultReview;
+    interacted=true;adultReview=false;letterHub(0);
+    await new Promise(r=>setTimeout(r,150));
+    interacted=wasInteracted;adultReview=wasReview;audioPlayOneImpl=null;audioGapMs=savedGap;stopAudio();
+    return order.every(k=>k==="hub"||k==="hub_f")&&!order.includes("L0")&&!order.includes("next");});
+  TA("v27 learn activity speaks letter and word",async()=>{
+    stopAudio();audioGapMs=20;const order=[];
+    audioPlayOneImpl=async item=>{order.push(item.key);await new Promise(r=>setTimeout(r,10));};
+    const wasInteracted=interacted;interacted=true;roundLearn(LETTERS[0]);
+    await new Promise(r=>setTimeout(r,150));
+    interacted=wasInteracted;audioPlayOneImpl=null;audioGapMs=savedGap;stopAudio();
+    return order.join(",")==="L0";});
 
   Promise.all(pending).then(()=>{
   const fails=out.filter(x=>x.startsWith("FAIL")).length;
