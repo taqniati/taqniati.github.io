@@ -720,6 +720,35 @@
     body:has(#play.tracePlay) #prompt{font-size:19px}
     .topRow{padding-top:8px}
   }
+
+  /* ===== v21: الأفقي القصير: كوكو بجانب المحتوى لا فوقه، والشهادة في شاشة واحدة ===== */
+  .letterChip{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+  @media (orientation:portrait) and (max-height:720px){
+    .chipEm{display:none}.letterChip{min-width:38px}
+    .certCard .kokoSvg{display:none}
+    body:has(.certCard) #progress,body:has(.certCard) #stageLabel{display:none}
+    .certCard .chip{font-size:14px}
+  }
+  @media (orientation:landscape) and (max-height:460px){
+    .wrap{position:relative;padding-top:2px}
+    .topRow{min-height:42px;padding:0;padding-inline-start:78px}
+    #kokoMini{position:absolute;top:2px;inset-inline-start:10px;width:64px;height:64px;border-width:3px;z-index:9}
+    #kokoMini svg{width:56px;height:56px}
+    #kokoMini .kokoBadge{font-size:13px;padding:1px 4px;border-width:2px;top:-2px}
+    #stars{position:absolute;top:4px;left:50%;transform:translateX(-50%);width:auto;min-height:34px;padding:0 14px}
+    #pathBar,#progress,#stageLabel{display:none!important}
+    #prompt{min-height:22px;padding:0 84px}
+    #play{gap:4px}
+    .mapGrid{grid-auto-rows:66px}
+    #play.mapPlay .groupRow{display:none}
+    .hubGrid{grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:8px;padding:4px}
+    .hubBtn{min-height:72px}.hubBtn .ic{font-size:34px;line-height:1.15}.hubBtn .lb{font-size:13px}
+    #play:has(.feedKoko){flex-direction:row;justify-content:center;gap:16px}
+    .feedKoko .kokoSvg{width:92px;height:92px}.feedKoko .mouth{font-size:30px}
+    #play:has(.feedKoko) .choices{flex:1;max-width:540px;margin:0}
+    .chipEm{display:none}.letterChip{min-width:34px}
+    .certCard .kokoSvg{display:none}
+  }
 </style>
 </head>
 <body>
@@ -941,7 +970,8 @@ const KOKO_CHAR_KEYS=new Set(["koko","ahlan","next","praise1","praise2","praise3
 function isKokoChar(key){return KOKO_CHAR_KEYS.has(String(key||"").replace(/_f$/,""));}
 function clipRate(key){return 1;}
 let kokoCtx=null,kokoSrcNode=null;const kokoBufCache={};
-function stopKokoVoice(){if(kokoSrcNode){try{kokoSrcNode.onended=null;kokoSrcNode.stop();}catch(e){}kokoSrcNode=null;}}
+let kokoVoiceTok=0; /* كل إيقاف يلغي أيضاً مقطعاً ما زال يُفكّ */
+function stopKokoVoice(){kokoVoiceTok++;if(kokoSrcNode){try{kokoSrcNode.onended=null;kokoSrcNode.stop();}catch(e){}kokoSrcNode=null;}}
 /* تشغيل مقطع كوكو من ذاكرة الصوت بمعادل نبرة: أخف وأوضح، بنفس المدة حرفياً */
 function playKokoVoice(key,src,fin){
   try{
@@ -949,8 +979,9 @@ function playKokoVoice(key,src,fin){
     if(!AC||!src||src.indexOf("data:")!==0)return false;
     if(!kokoCtx)kokoCtx=new AC();
     if(kokoCtx.state==="suspended")kokoCtx.resume();
+    stopKokoVoice();const tok=kokoVoiceTok;
     const start=buf=>{
-      stopKokoVoice();
+      if(tok!==kokoVoiceTok)return; /* أُوقف أثناء الفك: لا يبدأ متأخراً فوق التعليمات */
       const node=kokoCtx.createBufferSource();node.buffer=buf;node.playbackRate.value=1;
       const low=kokoCtx.createBiquadFilter();low.type="lowshelf";low.frequency.value=300;low.gain.value=-7;
       const mid=kokoCtx.createBiquadFilter();mid.type="peaking";mid.frequency.value=1400;mid.Q.value=.9;mid.gain.value=5;
@@ -1407,7 +1438,7 @@ function roundTrace(c){
   play.append(lvlRow,box,progBar,report);
   const ctx=cv.getContext("2d");
   stopGuideAnim();
-  trace={c,ctx,cv,drawing:false,strokes:[],cur:null,done:false,level:lvl,report,highlightDots:false,mask:null,anim:null,animStatic:false,showMissing:false,missing:[],progBar,progAt:0,cheered50:false,cheered85:false};
+  trace={c,ctx,cv,drawing:false,strokes:[],cur:null,done:false,level:lvl,report,highlightDots:false,mask:null,anim:null,animStatic:false,showMissing:false,missing:[],progBar,progAt:0,cheered50:false,fails:0,assist:false};
   computeGuideDots(c);
   buildMask(c);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(trace&&trace.c===c&&!trace.done&&cv.isConnected){computeGuideDots(c);buildMask(c);drawGhost();}});
@@ -1423,12 +1454,13 @@ function roundTrace(c){
   const updateProgress=()=>{
     if(!trace||trace.done)return;
     const now=performance.now();if(now-trace.progAt<220)return;trace.progAt=now;
-    const cov=traceScore(c,trace.strokes).checkpointCoverage;
+    const st=traceScore(c,trace.strokes),tidy=st.precision>=.75;
+    /* الشريط لا يعد بما لم يتم: الخربشة لا تملؤه، والنجمة الثالثة بعد النقاط */
+    let cov=st.checkpointCoverage*(tidy?1:.4);if(st.dotsHit<st.dotsExpected)cov=Math.min(cov,.85);
     const fill=progBar.querySelector("#traceProgressFill"),lab=progBar.querySelector("#traceProgressLabel");
     if(fill)fill.style.width=Math.round(cov*100)+"%";
     if(lab)lab.textContent="🦜 "+(cov>=0.88?"⭐⭐⭐":cov>=0.55?"⭐⭐☆":cov>=0.25?"⭐☆☆":"☆☆☆");
-    if(cov>=0.5&&!trace.cheered50){trace.cheered50=true;if(typeof kokoReact==="function")kokoReact("cheer");}
-    if(cov>=0.85&&!trace.cheered85){trace.cheered85=true;if(typeof kokoReact==="function")kokoReact("celebrate");}
+    if(tidy&&cov>=0.5&&!trace.cheered50){trace.cheered50=true;if(typeof kokoReact==="function")kokoReact("cheer");}
   };
   trace.updateProgress=updateProgress;
   const begin=e=>{
@@ -1469,7 +1501,7 @@ function roundTrace(c){
   replay.setAttribute("aria-label",g("شاهد حركة كتابة الحرف من جديد","شاهدي حركة كتابة الحرف من جديد"));
   replay.onclick=()=>{if(!trace.done)startGuideAnim();};
   const clear=document.createElement("button");clear.className="btn blue";iconBtn(clear,"🧽",g("امسح","امسحي"));
-  clear.onclick=()=>{if(trace.done)return;trace.strokes=[];trace.highlightDots=false;trace.showMissing=false;trace.missing=[];trace.cheered50=false;trace.cheered85=false;trace.progAt=0;updateProgress();feedback.textContent="";if(trace.level<2)startGuideAnim();else{stopGuideAnim();trace.animStatic=false;drawGhost();}};
+  clear.onclick=()=>{if(trace.done)return;trace.strokes=[];trace.highlightDots=false;trace.showMissing=false;trace.missing=[];trace.cheered50=false;trace.progAt=0;updateProgress();feedback.textContent="";if(trace.level<2)startGuideAnim();else{stopGuideAnim();trace.animStatic=false;drawGhost();}};
   const check=document.createElement("button");check.className="btn green pulse";iconBtn(check,"✔️","أنهيت!");
   check.onclick=checkTrace;
   const skip=document.createElement("button");skip.className="btn gray adultSmall";iconBtn(skip,"⏭️",g("تخطَّ","تخطَّي"));
@@ -1746,13 +1778,80 @@ function resampleStroke(pts,step){
    نقاط تفتيش على المسار بالترتيب والاتجاه، حبر قريب من المسار، حبر بعيد يُحسب،
    والنقاط لا تُحسب إلا بضغطة قصيرة منفصلة قربها (مرور خط الجسم قربها لا يكفي).
    متسامح مع اهتزاز طفل خمس سنوات، وصارم مع الناقص والخربشة والمعكوس. */
-function traceScore(c,strokes){
+/* الحدود ببكسل الشاشة لا بوحدات اللوحة: الإصبع بالحجم نفسه على الهاتف واللوحي */
+function traceLimits(widthPx,assist){
+  let w=widthPx;
+  if(!w)try{w=trace&&trace.cv&&trace.cv.isConnected?trace.cv.getBoundingClientRect().width:0;}catch(e){}
+  const u=600/(w>40?w:320),k=(assist===undefined?!!(trace&&trace.assist):assist)?1.25:1;
+  const path=Math.min(84,Math.max(56,22*u)*k),dot=Math.min(88,Math.max(52,24*u)*k);
+  return{path,near:path+6,far:path+52,dot};
+}
+function traceDense(guide){
+  const out=[];
+  guide.paths.forEach((p,pi)=>resampleStroke(smoothPath(p),13).forEach((q,k)=>out.push({x:q.x,y:q.y,pi,s:k*13})));
+  return out;
+}
+function nearestOn(dense,p){
+  let d=1e9,t=null;for(const q of dense){const e=Math.hypot(p.x-q.x,p.y-q.y);if(e<d){d=e;t=q;}}
+  return{d,t};
+}
+/* ضغطة النقطة: خط قصير وسطه أقرب إلى النقطة من جسم الحرف. ضغطة واحدة = نقطة واحدة */
+function dotTapIndex(guide,dense,pts,lim,filled){
+  if(!guide.dots.length||!pts.length)return -1;
+  let len=0;for(let k=1;k<pts.length;k++)len+=Math.hypot(pts[k].x-pts[k-1].x,pts[k].y-pts[k-1].y);
+  if(len>260)return -1;
+  const m={x:pts.reduce((a,p)=>a+p.x,0)/pts.length,y:pts.reduce((a,p)=>a+p.y,0)/pts.length};
+  if(Math.max(...pts.map(p=>Math.hypot(p.x-m.x,p.y-m.y)))>60)return -1;
+  const body=nearestOn(dense,m).d;let bi=-1,bd=1e9;
+  guide.dots.forEach((d,i)=>{const e=Math.hypot(m.x-d.x,m.y-d.y);if(e<=lim.dot&&(len<=40||e<body)&&!(filled&&filled[i])&&e<bd){bd=e;bi=i;}});
+  return bi;
+}
+/* فرز الحبر بعد «أنهيت»: يبقى ما سار على الحرف في اتجاهه، ويُزال الشارد والمعكوس وحدهما */
+function sortInk(c,strokes,lim){
+  const guide=GUIDES[c.i],dense=traceDense(guide),keep=[];lim=lim||traceLimits();
+  let total=0,off=0,back=0,near=0;
+  strokes.forEach(st=>{
+    if(!st.length)return;
+    if(dotTapIndex(guide,dense,st,lim)>=0){keep.push(st);return;}
+    const pts=resampleStroke(st,10);total+=pts.length;
+    const runs=[];let run=null,mine=0;
+    pts.forEach(p=>{const n=nearestOn(dense,p);
+      if(n.d<=lim.near){near++;if(!run){run=[];runs.push(run);}run.push({x:p.x,y:p.y,t:n.t});}
+      else{mine++;run=null;}});
+    if(mine>pts.length*.5){off+=pts.length;return;} /* أغلبها خارج الحرف: تُزال كلها */
+    off+=mine;
+    runs.forEach(r=>{
+      let go=0;
+      for(let k=1;k<r.length;k++){const a=r[k-1].t,b=r[k].t,d=b.s-a.s;if(a.pi===b.pi&&Math.abs(d)<=60)go+=d;}
+      const along=go/Math.max(10,(r.length-1)*10);
+      if(r.length<4)return;
+      if(along>=.3)keep.push(r.map(p=>({x:p.x,y:p.y,inside:true})));
+      else if(along<=-.3)back+=r.length;
+      else off+=r.length;
+    });
+  });
+  const left=traceScore(c,keep,lim);
+  if(left.inkRatio>2||(off>total*.25&&near*10>dense.length*13*2.2))keep.length=0; /* بقايا خربشة لا حرف */
+  return{strokes:keep,offShare:total?off/total:0,backShare:total?back/total:0};
+}
+/* الحكم النهائي: الرسم الصحيح لا تُسقطه شخطة صغيرة ولا محاولة معكوسة صُححت، والخربشة لا تنجح */
+function judgeTrace(c,strokes){
+  const lim=traceLimits(),raw=traceScore(c,strokes,lim),first=traceReport(raw);
+  if(first.kind==="success"||first.kind==="empty")return{rep:first,stats:raw,strokes};
+  const s=sortInk(c,strokes,lim),stats=traceScore(c,s.strokes,lim),rep=traceReport(stats);
+  if(s.offShare>(rep.kind==="success"?.35:.25)||raw.inkRatio>3)return{rep:{kind:"outside"},stats,strokes:s.strokes,removed:true};
+  if(rep.kind==="success")return{rep,stats,strokes:s.strokes};
+  if(s.backShare>.25)return{rep:{kind:"direction"},stats,strokes:s.strokes,removed:true};
+  return{rep:rep.kind==="empty"?{kind:first.kind==="startLow"?"startLow":"more"}:rep,stats,strokes:s.strokes,removed:s.offShare+s.backShare>0};
+}
+function traceScore(c,strokes,lim){
+  lim=lim||traceLimits();
   const guide=GUIDES[c.i],ink=[];
   strokes.forEach(st=>resampleStroke(st,10).forEach(p=>ink.push(p)));
   const stats={points:ink.length,coverage:0,bodyCoverage:0,checkpointCoverage:0,minPathCoverage:0,
     precision:0,farRatio:0,orderScore:0,outsideRatio:0,startLow:false,startDist:999,
     dotsExpected:guide.dots.length,dotsHit:0,missing:[]};
-  if(!ink.length)return stats;
+  if(!ink.length){guide.paths.forEach(p=>stats.missing.push(...resampleStroke(smoothPath(p),30)));return stats;}
   stats.startLow=ink[0].y>430;
   stats.startDist=Math.min(...guide.paths.map(p=>Math.hypot(ink[0].x-p[0][0],ink[0].y-p[0][1])));
   const paths=guide.paths.map(p=>resampleStroke(smoothPath(p),30));
@@ -1769,9 +1868,9 @@ function traceScore(c,strokes){
     for(const t of dense){const d=Math.hypot(p.x-t.x,p.y-t.y);if(d<best){best=d;bt=t;}}
     let bestAny=best;
     for(const d of guide.dots)bestAny=Math.min(bestAny,Math.hypot(p.x-d.x,p.y-d.y));
-    if(bestAny<=62)near++;
-    if(bestAny>108)far++;
-    if(bt&&best<=56){
+    if(bestAny<=lim.near)near++;
+    if(bestAny>lim.far)far++;
+    if(bt&&best<=lim.path){
       for(let k=Math.max(0,bt.ci-1);k<=Math.min(firstHit[bt.pi].length-1,bt.ci+1);k++)
         if(firstHit[bt.pi][k]<0)firstHit[bt.pi][k]=idx;
     }
@@ -1795,13 +1894,11 @@ function traceScore(c,strokes){
   stats.precision=near/ink.length;
   stats.farRatio=far/ink.length;
   stats.outsideRatio=1-stats.precision;
-  const dotStrokes=strokes.map(st=>resampleStroke(st,10)).filter(pts=>{
-    if(!guide.dots.length||!pts.length)return false;
-    let len=0;for(let k=1;k<pts.length;k++)len+=Math.hypot(pts[k].x-pts[k-1].x,pts[k].y-pts[k-1].y);
-    const nearDot=pts.filter(p=>guide.dots.some(d=>Math.hypot(p.x-d.x,p.y-d.y)<=95)).length;
-    return len<=340&&nearDot/pts.length>=0.6;
-  });
-  stats.dotsHit=guide.dots.filter(d=>dotStrokes.some(pts=>pts.some(p=>Math.hypot(p.x-d.x,p.y-d.y)<=52))).length;
+  const body=traceDense(guide),filled=guide.dots.map(()=>false);let bodyInk=0;
+  strokes.forEach(st=>{const i=dotTapIndex(guide,body,st,lim,filled);if(i>=0)filled[i]=true;
+    else if(dotTapIndex(guide,body,st,lim)<0)bodyInk+=(resampleStroke(st,10).length-1)*10;});
+  stats.inkRatio=bodyInk/Math.max(1,body.length*13); /* خربشة كثيفة تغطي الحرف كله، لكن حبرها أضعاف طوله */
+  stats.dotsHit=filled.filter(Boolean).length;
   return stats;
 }
 function traceStats(c){return traceScore(c,trace.strokes);}
@@ -1811,7 +1908,8 @@ function traceReport(stats){
   if(stats.points<8)return{kind:"empty"};
   const cov=stats.checkpointCoverage!=null?stats.checkpointCoverage:stats.coverage;
   const bodyGood=cov>=0.84&&(stats.minPathCoverage==null||stats.minPathCoverage>=0.75);
-  const clean=(stats.precision==null||stats.precision>=0.80)&&(stats.farRatio==null||stats.farRatio<=0.18);
+  const clean=(stats.precision==null||stats.precision>=0.75)&&(stats.farRatio==null||stats.farRatio<=0.18);
+  if(bodyGood&&stats.inkRatio>3)return{kind:"outside"};
   if(bodyGood&&clean&&stats.orderScore!=null&&stats.orderScore<0.55)return{kind:"direction"};
   if(bodyGood&&!clean)return{kind:"outside"};
   if(bodyGood&&clean&&dotsMissing)return{kind:"dots",missing:stats.dotsExpected-stats.dotsHit,bodyDone:true};
@@ -1825,8 +1923,16 @@ function traceReport(stats){
 function checkTrace(){
   if(!trace||trace.done)return;
   stopGuideAnim();trace.animStatic=false;drawGhost();
-  const c=trace.c, stats=traceStats(c), rep=traceReport(stats);
+  const c=trace.c, verdict=judgeTrace(c,trace.strokes), stats=verdict.stats, rep=verdict.rep;
+  if(rep.kind!=="empty")trace.strokes=verdict.strokes;
+  drawGhost();
   const report=trace.report;
+  /* محاولتان لم تكتملا: يعود الدليل المنقّط والحركة ويتسع المسار، بلا لوم */
+  if(rep.kind!=="success"&&rep.kind!=="empty"&&++trace.fails>=2){
+    const mine=trace;mine.assist=true;mine.level=0;
+    play.querySelectorAll(".lvlBtn").forEach((b,k)=>b.classList.toggle("on",k===0));
+    later(()=>{if(trace===mine&&!mine.done&&!mine.drawing&&mine.cv.isConnected&&!mine.anim)startGuideAnim();},2600);
+  }
   trace.missing=stats.missing||[];
   trace.showMissing=rep.kind!=="success"&&rep.kind!=="empty"&&trace.missing.length>0;
   if(trace.showMissing)drawGhost();
@@ -1836,7 +1942,7 @@ function checkTrace(){
     const wasDone=!!lp(c.i).act.trace;
     recordAct(c,"trace");
     const L=lp(c.i);L.traceGood=(L.traceGood||0)+1;
-    if(!wasDone&&L.traceLevel<2)L.traceLevel++; /* تلاشٍ تدريجي لمن أتقن، لا عند إعادة المنجز */
+    if(!wasDone&&!trace.assist&&L.traceLevel<2)L.traceLevel++; /* تلاشٍ تدريجي لمن أتقن، لا عند إعادة المنجز */
     saveProg();
     awardOnce(c,"trace");renderStars();
     let msg=praiseText()+" "+g("رسمتَ","رسمتِ")+" حرف "+c.l+(stats.dotsExpected?(GUIDES[c.i].where==="تحت"?" ونقاطه تحت":" ونقاطه فوق"):"")+"! ✏️⭐";
@@ -2833,7 +2939,7 @@ function showCert(){
     <p class="sub">لعبة كوكو للحروف الهجائية</p>
     <div class="certStars">⭐ ${g("جمعتَ","جمعتِ")} ${totalLetterStars()} من ${LETTERS.length*3} نجمة ⭐</div>
     <p style="font-weight:900;color:#146c94;margin:8px 0 2px">${mastered.length?g("أتقنتَ هذه الحروف:","أتقنتِ هذه الحروف:"):"العب أكثر لتتقن الحروف! 🦜"}</p>
-    <div class="chipRow">${mastered.map(c=>`<span class="chip">${c.l} ${c.em}</span>`).join("")||'<span class="chip review">أ ب ت ث ...</span>'}</div>
+    <div class="chipRow">${mastered.map(c=>`<span class="chip letterChip">${c.l}<span class="chipEm"> ${c.em}</span></span>`).join("")||'<span class="chip review">أ ب ت ث ...</span>'}</div>
     <p style="font-weight:900;color:#146c94;margin:8px 0 2px">شارات المجموعات:</p>
     <div class="chipRow">${GROUPS.map((gr,gi)=>`<span class="chip${groupBadge(gi)?"":" review"}">${gr.em} ${gr.name} ${groupBadge(gi)?"🏅":"☆"}</span>`).join("")}</div>
     <p class="certDate">${today}</p>
@@ -2999,6 +3105,17 @@ function runSelfTest(){
   /* لقطة عمر: خاء علوي فقط وخط برتقالي خارج، الأسفل والنقطة بلا رسم */
   T("trace omar kha screenshot fails",(()=>{const st=[[{x:415,y:264},{x:345,y:260},{x:275,y:235},{x:226,y:232},{x:206,y:258},{x:238,y:300},{x:300,y:310},{x:380,y:300}],[{x:250,y:315},{x:150,y:330},{x:40,y:345},{x:0,y:350}]];
     const sc=traceScore(LETTERS[6],st);return traceReport(sc).kind!=="success"&&sc.dotsHit===0&&sc.checkpointCoverage<0.75;})());
+  /* v21: عيوب المراجعة لا تعود */
+  const judge=(c,st)=>judgeTrace(c,st).rep.kind;
+  const scribbles=[0,1,2,3].map(m=>{const st=[];if(m===3){const r=[];for(let a=0;a<44;a+=.25)r.push({x:300+a*5*Math.cos(a),y:320+a*5*Math.sin(a)});return[r];}for(let y=110;y<=520;y+=42){const r=[];for(let x=90;x<=510;x+=30){const w=(x/30)%2?16:-16;r.push(m===1?{x:y+w,y:x}:m===2?{x:(x+y)/2+w,y:(y-x)/2+300}:{x,y:y+w});}st.push(r);}return st;});
+  T("v21 reversed then correct passes",LETTERS.every(c=>{const g0=guideStrokes(c,0),n=GUIDES[c.i].paths.length;return judge(c,[...g0.slice(0,n).map(s=>s.slice().reverse()),...g0])==="success";}));
+  T("v21 reversed alone still direction and ink removed",LETTERS.every(c=>{const v=judgeTrace(c,guideStrokes(c,0).slice(0,GUIDES[c.i].paths.length).map(s=>s.slice().reverse()));return v.rep.kind==="direction"&&v.strokes.length===0;}));
+  T("v21 small stray does not fail a correct letter",LETTERS.every(c=>judge(c,[[{x:40,y:565},{x:165,y:565}],...guideStrokes(c,0)])==="success"));
+  T("v21 long stray removed, good ink kept",LETTERS.every(c=>{const v=judgeTrace(c,[[{x:30,y:575},{x:575,y:575},{x:575,y:30},{x:30,y:30}],...guideStrokes(c,0)]);return v.rep.kind==="outside"&&judge(c,v.strokes)==="success";}));
+  T("v21 scribble never passes, even after cleaning",LETTERS.every(c=>scribbles.every(st=>{const v=judgeTrace(c,st);return v.rep.kind!=="success"&&judge(c,v.strokes)!=="success";})));
+  T("v21 one tap is one dot",LETTERS.filter(c=>GUIDES[c.i].dots.length>1).every(c=>{const d=GUIDES[c.i].dots,m={x:d.reduce((a,p)=>a+p.x,0)/d.length,y:d.reduce((a,p)=>a+p.y,0)/d.length};
+    return traceScore(c,[...guideStrokes(c,0).slice(0,GUIDES[c.i].paths.length),[m]]).dotsHit===1;}));
+  T("v21 limits follow screen pixels",(()=>{const a=traceLimits(180,false),b=traceLimits(400,false),z=traceLimits(180,true);return a.path*180/600>=21.9&&a.dot*180/600>=23.9&&b.path===56&&z.path>a.path;})());
   T("trace missing checkpoints exposed",(()=>{const sc=traceScore(LETTERS[6],[[{x:415,y:264},{x:300,y:250},{x:206,y:258}]]);
     return sc.missing.length>3&&sc.checkpointCoverage<0.75;})());
   T("koko big and tappable",(()=>{kokoReact("cheer");const el=document.getElementById("kokoMini");const r=el.getBoundingClientRect();
@@ -3130,6 +3247,12 @@ function runSelfTest(){
   checkTrace();
   T("trace ba success records act",!!lp(1).act.trace&&trace.done);
   T("trace level faded after success",lp(1).traceLevel>=1);
+  /* محاولتان ناقصتان تعيدان الدليل، والخربشة لا تُحتفل بها أثناء الرسم */
+  freeMode=true;freeIdx=6;freeStage(6,3);trace.level=2;
+  for(let k=0;k<2;k++){trace.strokes=[[{x:415,y:264},{x:345,y:260},{x:275,y:235}]];checkTrace();}
+  T("v21 two misses bring guide back",trace.assist===true&&trace.level===0&&!trace.done);
+  kokoReact();trace.strokes=scribbles[0];trace.progAt=-1e9;trace.updateProgress();
+  T("v21 scribble gets no live celebration",!document.getElementById("kokoMini").classList.contains("celebrate")&&!document.getElementById("traceProgressLabel").textContent.includes("⭐⭐"));
   /* رسم خاطئ على الشاشة لا يسجل نشاطاً ولا يقول صح */
   freeMode=true;freeIdx=6;freeStage(6,3);
   delete lp(6).act.trace;
