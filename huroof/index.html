@@ -616,6 +616,92 @@
   @media (orientation:landscape) and (max-height:460px){
     .certCard p:not(.certDate){display:none}
   }
+
+  /* ===== v19: كوكو كبير واضح متفاعل، لا صغير في الركن ===== */
+  .topRow{min-height:148px}
+  #kokoMini{position:relative;top:auto;left:auto;right:auto;bottom:auto;inset-inline-start:auto;flex:none;width:140px;height:140px;pointer-events:auto;cursor:pointer;
+    background:radial-gradient(circle at 50% 42%,#ffffff 0 58%,#fff3c4 72%,#ffd166 100%);
+    border:5px solid #ffd166;border-radius:50%;box-shadow:0 8px 20px rgba(184,134,11,.35);
+    display:flex;align-items:center;justify-content:center}
+  #kokoMini svg{width:124px;height:124px;pointer-events:none}
+  #kokoMini:active{transform:scale(.93)}
+  #kokoMini .kokoBadge{position:absolute;inset-inline-end:-8px;top:-6px;background:#fff;border:3px solid #ff6b9d;
+    border-radius:99px;font-size:24px;line-height:1;padding:4px 7px;box-shadow:0 4px 10px rgba(0,0,0,.18);pointer-events:none}
+  #kokoMini.cheer{animation:kokoCheer .6s ease-in-out 4}
+  #kokoMini.think{animation:kokoThink .8s ease-in-out 3}
+  #kokoMini.celebrate{animation:kokoCelebrate .5s ease-in-out 6}
+  #kokoMini.point{animation:kokoPoint .7s ease-in-out 4}
+  @keyframes kokoCheer{50%{transform:translateY(-20px) rotate(-7deg) scale(1.1)}}
+  @keyframes kokoThink{25%{transform:rotate(10deg)}75%{transform:rotate(-6deg) translateY(3px)}}
+  @keyframes kokoCelebrate{25%{transform:translateY(-24px) rotate(-12deg) scale(1.12)}75%{transform:translateY(-6px) rotate(12deg)}}
+  @keyframes kokoPoint{50%{transform:translateX(-12px) rotate(-8deg) scale(1.06)}}
+  .kokoWing{animation:kokoWingIdle 3.4s ease-in-out infinite}
+  @keyframes kokoWingIdle{0%,78%,100%{transform:rotate(0)}86%{transform:rotate(-16deg)}93%{transform:rotate(-4deg)}}
+  .kokoRow .kokoSvg{width:96px;height:96px}
+  @media (orientation:portrait){
+    .topRow{min-height:126px}
+    #kokoMini{width:118px;height:118px;border-width:4px}
+    #kokoMini svg{width:104px;height:104px}
+    #kokoMini .kokoBadge{font-size:20px}
+    .kokoRow .kokoSvg{width:80px;height:80px}
+  }
+  @media (orientation:landscape){
+    .topRow{min-height:104px}
+    #kokoMini{width:96px;height:96px;border-width:4px}
+    #kokoMini svg{width:84px;height:84px}
+  }
+  @media (orientation:landscape) and (max-height:460px){
+    .topRow{min-height:76px}
+    #kokoMini{width:68px;height:68px}
+    #kokoMini svg{width:60px;height:60px}
+    #kokoMini .kokoBadge{font-size:16px;padding:2px 5px}
+  }
+
+  /* ===== v19 لعب بالتعلّم: تقدم مرئي أثناء الرسم ولمسة تنبض ===== */
+  #traceProgress{width:min(92vw,420px);height:26px;background:#fff;border:3px solid #ffd166;border-radius:99px;
+    overflow:hidden;position:relative;flex:none}
+  #traceProgressFill{height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#8ecae6,#2a9d3a,#ffb703);transition:width .35s ease}
+  #traceProgressLabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:900;color:#7b2d8b;line-height:1}
+  .tapSpark{position:fixed;z-index:30;pointer-events:none;font-size:30px;line-height:1;
+    transform:translate(-50%,-50%);animation:tapSpark .75s ease-out forwards}
+  @keyframes tapSpark{0%{opacity:1;transform:translate(-50%,-50%) scale(.6) rotate(-8deg)}
+    100%{opacity:0;transform:translate(-50%,-150%) scale(1.35) rotate(10deg)}}
+  .mapBtn{position:relative}
+  .mapBtn.resumeHere::after{content:"🦜";position:absolute;top:-14px;inset-inline-end:-4px;font-size:26px;
+    filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));animation:kokoBob 1.6s ease-in-out infinite}
+  @media (orientation:landscape) and (max-height:520px){
+    #play.tracePlay #traceProgress{grid-column:2;grid-row:2;align-self:end;width:100%}
+    #play.tracePlay #traceReport{grid-row:2;align-self:start;padding-top:30px}
+  }
+
+  /* v19.1 مراجعة بصرية: إرشاد ظاهر دائماً، تقدم واحد واضح، حرف أكبر */
+  body:has(#play.tracePlay) #progress,body:has(#play.tracePlay) #pathBar{display:none!important}
+  #traceBox{width:min(94vw,50svh,460px)}
+  #traceReport{white-space:normal;overflow-wrap:break-word}
+  @media (orientation:portrait){
+    #traceBox{width:min(94vw,36svh,440px)}
+  }
+  @media (orientation:portrait) and (max-height:720px){
+    h1{display:none}
+    .topRow{min-height:108px}
+    #kokoMini{width:100px;height:100px}
+    #kokoMini svg{width:88px;height:88px}
+    #stars{font-size:18px;min-height:1.15em}
+    #stageLabel{font-size:18px}
+    #prompt{font-size:21px;min-height:0}
+    #traceBox{width:min(94vw,28svh,440px)}
+    #traceReport{font-size:15px}
+    body:has(#play.tracePlay) #stageLabel{display:none}
+    .btn{min-height:58px}
+    .btn .ic{font-size:28px;height:30px}
+  }
+  @media (orientation:landscape) and (max-height:460px){
+    #play.tracePlay .lvlRow{flex-wrap:nowrap}
+    #play.tracePlay .lvlBtn{font-size:13px;padding:3px 9px;white-space:nowrap}
+    #play.tracePlay #traceReport{font-size:13px;line-height:1.35}
+  }
 </style>
 </head>
 <body>
@@ -787,7 +873,7 @@ function later(fn,ms){const p=pageId;return setTimeout(()=>{if(p===pageId)fn();}
 let muted=false;try{muted=localStorage.getItem("kokoMuted")==="1";}catch(e){}
 function renderMute(){try{document.body.classList.toggle("muted",muted);}catch(e){}const b=$("muteBtn");if(!b)return;b.textContent=muted?"🔇 مكتوم":"🔊 الصوت";b.setAttribute("aria-label",muted?"تشغيل الصوت":"كتم الصوت");b.setAttribute("aria-pressed",muted?"true":"false");}
 function setMuted(v){muted=!!v;try{localStorage.setItem("kokoMuted",muted?"1":"0");}catch(e){}if(muted)stopAudio();if(curAudio)try{curAudio.muted=muted;}catch(e){}renderMute();}
-function stopAudio(){playSeqId++;if(curAudio){try{curAudio.pause();curAudio.onended=null;curAudio.onerror=null;}catch(e){}}}
+function stopAudio(){playSeqId++;if(typeof stopKokoVoice==="function")stopKokoVoice();if(curAudio){try{curAudio.pause();curAudio.onended=null;curAudio.onerror=null;}catch(e){}}}
 /* غيّر الرقم هنا وفي وسم audio-core وفي sw.js عند تغيير ملفات الصوت */
 const AUDIO_V="?v=18";
 const audioGroupState={};
@@ -831,9 +917,39 @@ function unlockAudio(){
   }catch(e){}
 }
 document.addEventListener("pointerdown",unlockAudio,{once:true});
-/* صوت كوكو الشخصية مختلف عن صوت التعليمات: +٣ أنصاف نغمة بتسريع بلا حفظ حدة، والتعليمات والحروف والكلمات والأسماء بسرعتها الأصلية */
+/* صوت كوكو الشخصية مختلف النبرة عن صوت التعليمات بمعادل صوت فقط:
+   السرعة والمدة أصليتان تماماً بلا تسريع ولا رفع حدة بالتشغيل، والتعليمات والحروف والكلمات والأسماء كما هي */
 const KOKO_CHAR_KEYS=new Set(["koko","ahlan","next","praise1","praise2","praise3","tryagain","resume","final","badge","drawn"]);
-function clipRate(key){const base=String(key||"").replace(/_f$/,"");return KOKO_CHAR_KEYS.has(base)?Math.pow(2,3/12):1;}
+function isKokoChar(key){return KOKO_CHAR_KEYS.has(String(key||"").replace(/_f$/,""));}
+function clipRate(key){return 1;}
+let kokoCtx=null,kokoSrcNode=null;const kokoBufCache={};
+function stopKokoVoice(){if(kokoSrcNode){try{kokoSrcNode.onended=null;kokoSrcNode.stop();}catch(e){}kokoSrcNode=null;}}
+/* تشغيل مقطع كوكو من ذاكرة الصوت بمعادل نبرة: أخف وأوضح، بنفس المدة حرفياً */
+function playKokoVoice(key,src,fin){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC||!src||src.indexOf("data:")!==0)return false;
+    if(!kokoCtx)kokoCtx=new AC();
+    if(kokoCtx.state==="suspended")kokoCtx.resume();
+    const start=buf=>{
+      stopKokoVoice();
+      const node=kokoCtx.createBufferSource();node.buffer=buf;node.playbackRate.value=1;
+      const low=kokoCtx.createBiquadFilter();low.type="lowshelf";low.frequency.value=300;low.gain.value=-7;
+      const mid=kokoCtx.createBiquadFilter();mid.type="peaking";mid.frequency.value=1400;mid.Q.value=.9;mid.gain.value=5;
+      const high=kokoCtx.createBiquadFilter();high.type="highshelf";high.frequency.value=3800;high.gain.value=4;
+      const comp=kokoCtx.createDynamicsCompressor();
+      const gain=kokoCtx.createGain();gain.gain.value=1.05;
+      node.connect(low);low.connect(mid);mid.connect(high);high.connect(comp);comp.connect(gain);gain.connect(kokoCtx.destination);
+      kokoSrcNode=node;node.onended=()=>{if(kokoSrcNode===node)kokoSrcNode=null;fin();};
+      node.start();
+    };
+    if(kokoBufCache[key]){start(kokoBufCache[key]);return true;}
+    const b64=src.slice(src.indexOf(",")+1),bin=atob(b64),bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    kokoCtx.decodeAudioData(bytes.buffer.slice(0),buf=>{kokoBufCache[key]=buf;start(buf);},()=>fin());
+    return true;
+  }catch(e){return false;}
+}
 function playClip(key,fallbackText,done,seqId,triedLoad){
   const mySeq=seqId===undefined?++playSeqId:seqId;
   const myPage=pageId;
@@ -855,17 +971,18 @@ function playClip(key,fallbackText,done,seqId,triedLoad){
     if(done&&mySeq===playSeqId&&myPage===pageId)done();return;
   }
   try{
-    if(!curAudio)curAudio=new Audio();
-    const a=curAudio;
-    a.pause();a.volume=1;a.muted=muted;a.src=src;a.playbackRate=clipRate(key);try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false;}catch(e){}
     let finished=false,timer=null;
     const fin=()=>{if(finished)return;finished=true;clearTimeout(timer);
       if(done&&mySeq===playSeqId&&myPage===pageId)done();};
+    timer=setTimeout(fin,6000);
+    if(isKokoChar(key)&&playKokoVoice(key,src,fin))return;
+    if(!curAudio)curAudio=new Audio();
+    const a=curAudio;
+    a.pause();a.volume=1;a.muted=muted;a.src=src;a.playbackRate=1;try{a.preservesPitch=true;}catch(e){}
     a.onended=fin;
     a.onerror=()=>fin();
     const p=a.play();
     if(p&&p.catch)p.catch(()=>fin());
-    timer=setTimeout(fin,6000);
   }catch(e){if(done&&mySeq===playSeqId&&myPage===pageId)done();}
 }
 function playSeq(items){
@@ -1263,14 +1380,16 @@ function roundTrace(c){
       lvlBtns.forEach((x,j)=>x.classList.toggle("on",j===k));drawGhost();};
     lvlRow.appendChild(b);return b;
   });
+  const progBar=document.createElement("div");progBar.id="traceProgress";
+  progBar.innerHTML='<div id="traceProgressFill"></div><div id="traceProgressLabel">🦜 ⭐☆☆</div>';
   const box=document.createElement("div");box.id="traceBox";
   const cv=document.createElement("canvas");cv.id="traceCanvas";cv.width=600;cv.height=600;
   cv.setAttribute("aria-label","لوحة رسم حرف "+c.name);
   box.appendChild(cv);
-  play.append(lvlRow,box,report);
+  play.append(lvlRow,box,progBar,report);
   const ctx=cv.getContext("2d");
   stopGuideAnim();
-  trace={c,ctx,cv,drawing:false,strokes:[],cur:null,done:false,level:lvl,report,highlightDots:false,mask:null,anim:null,animStatic:false};
+  trace={c,ctx,cv,drawing:false,strokes:[],cur:null,done:false,level:lvl,report,highlightDots:false,mask:null,anim:null,animStatic:false,showMissing:false,missing:[],progBar,progAt:0,cheered50:false,cheered85:false};
   computeGuideDots(c);
   buildMask(c);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(trace&&trace.c===c&&!trace.done&&cv.isConnected){computeGuideDots(c);buildMask(c);drawGhost();}});
@@ -1283,9 +1402,21 @@ function roundTrace(c){
     const r=cv.getBoundingClientRect();
     return {x:(e.clientX-r.left)*600/r.width,y:(e.clientY-r.top)*600/r.height};
   };
+  const updateProgress=()=>{
+    if(!trace||trace.done)return;
+    const now=performance.now();if(now-trace.progAt<220)return;trace.progAt=now;
+    const cov=traceScore(c,trace.strokes).checkpointCoverage;
+    const fill=progBar.querySelector("#traceProgressFill"),lab=progBar.querySelector("#traceProgressLabel");
+    if(fill)fill.style.width=Math.round(cov*100)+"%";
+    if(lab)lab.textContent="🦜 "+(cov>=0.88?"⭐⭐⭐":cov>=0.55?"⭐⭐☆":cov>=0.25?"⭐☆☆":"☆☆☆");
+    if(cov>=0.5&&!trace.cheered50){trace.cheered50=true;if(typeof kokoReact==="function")kokoReact("cheer");}
+    if(cov>=0.85&&!trace.cheered85){trace.cheered85=true;if(typeof kokoReact==="function")kokoReact("celebrate");}
+  };
+  trace.updateProgress=updateProgress;
   const begin=e=>{
     e.preventDefault();if(trace.done||trace.drawing)return; /* إصبع واحد فقط: نتجاهل راحة اليد */
     trace.pid=e.pointerId;try{cv.setPointerCapture(e.pointerId);}catch(err){}
+    trace.showMissing=false;
     stopGuideAnim();trace.animStatic=false;drawGhost();
     trace.drawing=true;const p=pos(e);p.inside=insideMask(p);
     trace.cur=[p];trace.strokes.push(trace.cur);dot(p);
@@ -1295,9 +1426,9 @@ function roundTrace(c){
     const p=pos(e);p.inside=insideMask(p);
     const prev=trace.cur[trace.cur.length-1];
     if(Math.hypot(p.x-prev.x,p.y-prev.y)<4)return;
-    trace.cur.push(p);line(prev,p);
+    trace.cur.push(p);line(prev,p);updateProgress();
   };
-  const end=e=>{if(e.pointerId!==trace.pid)return;trace.drawing=false;trace.cur=null;};
+  const end=e=>{if(e.pointerId!==trace.pid)return;trace.drawing=false;trace.cur=null;trace.progAt=0;updateProgress();};
   cv.addEventListener("pointerdown",begin);
   cv.addEventListener("pointermove",move);
   cv.addEventListener("pointerup",end);
@@ -1320,7 +1451,7 @@ function roundTrace(c){
   replay.setAttribute("aria-label",g("شاهد حركة كتابة الحرف من جديد","شاهدي حركة كتابة الحرف من جديد"));
   replay.onclick=()=>{if(!trace.done)startGuideAnim();};
   const clear=document.createElement("button");clear.className="btn blue";iconBtn(clear,"🧽",g("امسح","امسحي"));
-  clear.onclick=()=>{if(trace.done)return;trace.strokes=[];trace.highlightDots=false;feedback.textContent="";if(trace.level<2)startGuideAnim();else{stopGuideAnim();trace.animStatic=false;drawGhost();}};
+  clear.onclick=()=>{if(trace.done)return;trace.strokes=[];trace.highlightDots=false;trace.showMissing=false;trace.missing=[];trace.cheered50=false;trace.cheered85=false;trace.progAt=0;updateProgress();feedback.textContent="";if(trace.level<2)startGuideAnim();else{stopGuideAnim();trace.animStatic=false;drawGhost();}};
   const check=document.createElement("button");check.className="btn green pulse";iconBtn(check,"✔️","أنهيت!");
   check.onclick=checkTrace;
   const skip=document.createElement("button");skip.className="btn gray adultSmall";iconBtn(skip,"⏭️",g("تخطَّ","تخطَّي"));
@@ -1544,6 +1675,16 @@ function drawGhost(){
   /* «بلا دليل»: لا أسهم ولا أرقام، إلا عند طلب مشاهدة الحركة أو التنبيه إلى نقاط ناقصة */
   if(trace.level<2||trace.anim||trace.animStatic)drawGuide(ctx,c);
   else if(trace.highlightDots)drawGuide(ctx,c,true);
+  if(trace.showMissing&&trace.missing&&trace.missing.length){
+    ctx.save();
+    trace.missing.forEach(m=>{
+      ctx.beginPath();ctx.arc(m.x,m.y,26,0,7);
+      ctx.fillStyle="rgba(255,183,3,.45)";ctx.fill();
+      ctx.setLineDash([7,6]);ctx.lineWidth=5;ctx.strokeStyle="#f4841f";ctx.stroke();ctx.setLineDash([]);
+      ctx.font="26px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("👇",m.x,m.y-34);
+    });
+    ctx.restore();
+  }
   drawGuideTrail(ctx,c);
   ctx.save();ctx.lineWidth=30;ctx.lineCap="round";ctx.lineJoin="round";
   trace.strokes.forEach(st=>{
@@ -1566,48 +1707,101 @@ function line(a,b){
   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
 }
 function allPoints(){return trace.strokes.flat();}
-function traceStats(c){
-  const pts=allPoints();
-  const stats={points:pts.length,coverage:0,bodyCoverage:0,outsideRatio:0,startLow:false,
-               dotsExpected:GUIDES[c.i].dots.length,dotsHit:0};
-  if(!pts.length)return stats;
-  stats.startLow=pts[0].y>430;
-  stats.outsideRatio=pts.filter(p=>!p.inside).length/pts.length;
-  const S=300;
-  const u=document.createElement("canvas");u.width=u.height=S;
-  const ux=u.getContext("2d");ux.scale(.5,.5);
-  ux.strokeStyle="#000";ux.lineWidth=56*GLYPH_K;ux.lineCap="round";ux.lineJoin="round";
-  trace.strokes.forEach(st=>{
-    if(st.length===1){ux.fillStyle="#000";ux.beginPath();ux.arc(st[0].x,st[0].y,22,0,7);ux.fill();return;}
-    ux.beginPath();st.forEach((p,i)=>i?ux.lineTo(p.x,p.y):ux.moveTo(p.x,p.y));ux.stroke();
-  });
-  const ud=ux.getImageData(0,0,S,S).data, gd=trace.mask.fill;
-  const dotZones=GUIDES[c.i].dots;
-  const inDotZone=(x,y)=>dotZones.some(d=>Math.hypot(x*2-d.x,y*2-d.y)<105*GLYPH_K);
-  let total=0,hit=0,bTotal=0,bHit=0;
-  for(let y=0;y<S;y+=2)for(let x=0;x<S;x+=2){
-    const a=gd[(y*S+x)*4+3];
-    if(a>40){total++;const ink=ud[(y*S+x)*4+3]>40;if(ink)hit++;
-      if(!inDotZone(x,y)){bTotal++;if(ink)bHit++;}}
+/* إعادة أخذ نقاط الحبر على طول الخط: ضغطة سريعة بنقطتين لا تخدع التقييم */
+function resampleStroke(pts,step){
+  if(!pts.length)return[];
+  const out=[{x:pts[0].x,y:pts[0].y}];let acc=0;
+  for(let i=1;i<pts.length;i++){
+    let a=pts[i-1],b=pts[i],d=Math.hypot(b.x-a.x,b.y-a.y);
+    while(acc+d>=step&&d>0){
+      const t=(step-acc)/d;
+      a={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t};
+      out.push({x:a.x,y:a.y});d=Math.hypot(b.x-a.x,b.y-a.y);acc=0;
+    }
+    acc+=d;
   }
-  stats.coverage=total?hit/total:0;
-  stats.bodyCoverage=bTotal?bHit/bTotal:stats.coverage;
-  stats.dotsHit=dotZones.filter(d=>pts.some(p=>Math.hypot(p.x-d.x,p.y-d.y)<98*GLYPH_K)).length;
+  const last=pts[pts.length-1];
+  if(Math.hypot(last.x-out[out.length-1].x,last.y-out[out.length-1].y)>4)out.push({x:last.x,y:last.y});
+  return out;
+}
+/* تقييم الرسم بمسار الحرف نفسه لا بمساحة شكله:
+   نقاط تفتيش على المسار بالترتيب والاتجاه، حبر قريب من المسار، حبر بعيد يُحسب،
+   والنقاط لا تُحسب إلا بضغطة قصيرة منفصلة قربها (مرور خط الجسم قربها لا يكفي).
+   متسامح مع اهتزاز طفل خمس سنوات، وصارم مع الناقص والخربشة والمعكوس. */
+function traceScore(c,strokes){
+  const guide=GUIDES[c.i],ink=[];
+  strokes.forEach(st=>resampleStroke(st,10).forEach(p=>ink.push(p)));
+  const stats={points:ink.length,coverage:0,bodyCoverage:0,checkpointCoverage:0,minPathCoverage:0,
+    precision:0,farRatio:0,orderScore:0,outsideRatio:0,startLow:false,startDist:999,
+    dotsExpected:guide.dots.length,dotsHit:0,missing:[]};
+  if(!ink.length)return stats;
+  stats.startLow=ink[0].y>430;
+  stats.startDist=Math.min(...guide.paths.map(p=>Math.hypot(ink[0].x-p[0][0],ink[0].y-p[0][1])));
+  const paths=guide.paths.map(p=>resampleStroke(smoothPath(p),30));
+  const dense=[];
+  guide.paths.forEach((p,pi)=>resampleStroke(smoothPath(p),13).forEach(q=>{
+    let ci=0,bd=1e9;
+    paths[pi].forEach((cp,k)=>{const d=Math.hypot(q.x-cp.x,q.y-cp.y);if(d<bd){bd=d;ci=k;}});
+    dense.push({x:q.x,y:q.y,pi,ci});
+  }));
+  const firstHit=paths.map(cps=>cps.map(()=>-1));
+  let near=0,far=0;
+  ink.forEach((p,idx)=>{
+    let best=1e9,bt=null;
+    for(const t of dense){const d=Math.hypot(p.x-t.x,p.y-t.y);if(d<best){best=d;bt=t;}}
+    let bestAny=best;
+    for(const d of guide.dots)bestAny=Math.min(bestAny,Math.hypot(p.x-d.x,p.y-d.y));
+    if(bestAny<=62)near++;
+    if(bestAny>108)far++;
+    if(bt&&best<=56){
+      for(let k=Math.max(0,bt.ci-1);k<=Math.min(firstHit[bt.pi].length-1,bt.ci+1);k++)
+        if(firstHit[bt.pi][k]<0)firstHit[bt.pi][k]=idx;
+    }
+  });
+  let hitTotal=0,cpTotal=0,ordOk=0,ordPairs=0;
+  stats.minPathCoverage=1;
+  paths.forEach((cps,pi)=>{
+    const hit=firstHit[pi].filter(v=>v>=0).length;
+    hitTotal+=hit;cpTotal+=cps.length;
+    stats.minPathCoverage=Math.min(stats.minPathCoverage,cps.length?hit/cps.length:1);
+    for(let k=1;k<firstHit[pi].length;k++)
+      if(firstHit[pi][k-1]>=0&&firstHit[pi][k]>=0){
+        ordPairs++;if(firstHit[pi][k]>=firstHit[pi][k-1]-1)ordOk++;
+      }
+  });
+  stats.checkpointCoverage=cpTotal?hitTotal/cpTotal:0;
+  paths.forEach((cps,pi)=>cps.forEach((cp,k)=>{if(firstHit[pi][k]<0)stats.missing.push(cp);}));
+  stats.coverage=stats.checkpointCoverage;
+  stats.bodyCoverage=stats.checkpointCoverage;
+  stats.orderScore=ordPairs?ordOk/ordPairs:0;
+  stats.precision=near/ink.length;
+  stats.farRatio=far/ink.length;
+  stats.outsideRatio=1-stats.precision;
+  const dotStrokes=strokes.map(st=>resampleStroke(st,10)).filter(pts=>{
+    if(!guide.dots.length||!pts.length)return false;
+    let len=0;for(let k=1;k<pts.length;k++)len+=Math.hypot(pts[k].x-pts[k-1].x,pts[k].y-pts[k-1].y);
+    const nearDot=pts.filter(p=>guide.dots.some(d=>Math.hypot(p.x-d.x,p.y-d.y)<=95)).length;
+    return len<=340&&nearDot/pts.length>=0.6;
+  });
+  stats.dotsHit=guide.dots.filter(d=>dotStrokes.some(pts=>pts.some(p=>Math.hypot(p.x-d.x,p.y-d.y)<=52))).length;
   return stats;
 }
-/* تقرير كتابة نقي قابل للاختبار: عتبات متسامحة، تشجيع دائماً، بلا عقاب */
+function traceStats(c){return traceScore(c,trace.strokes);}
+/* تقرير كتابة نقي قابل للاختبار: تشجيع دائماً بلا عقاب، و«صح» للرسم الصحيح فقط */
 function traceReport(stats){
   const dotsMissing=stats.dotsExpected>0&&stats.dotsHit<stats.dotsExpected;
   if(stats.points<8)return{kind:"empty"};
-  if(stats.coverage>=0.40&&stats.outsideRatio>0.45&&!dotsMissing)
-    return{kind:"outside"};
-  if(stats.coverage>=0.40&&!dotsMissing)
-    return{kind:"success",note:stats.startLow?"startLow":(stats.outsideRatio>0.35?"outside":null)};
-  if(dotsMissing&&stats.bodyCoverage>=0.34)
-    return{kind:"dots",missing:stats.dotsExpected,bodyDone:true};
-  if(stats.startLow&&stats.coverage<0.40)return{kind:"startLow"};
-  if(stats.outsideRatio>0.55&&stats.coverage<0.40)return{kind:"outside"};
-  if(stats.bodyCoverage>=0.34)return{kind:"bodyDone"};
+  const cov=stats.checkpointCoverage!=null?stats.checkpointCoverage:stats.coverage;
+  const bodyGood=cov>=0.84&&(stats.minPathCoverage==null||stats.minPathCoverage>=0.75);
+  const clean=(stats.precision==null||stats.precision>=0.80)&&(stats.farRatio==null||stats.farRatio<=0.18);
+  if(bodyGood&&clean&&stats.orderScore!=null&&stats.orderScore<0.55)return{kind:"direction"};
+  if(bodyGood&&!clean)return{kind:"outside"};
+  if(bodyGood&&clean&&dotsMissing)return{kind:"dots",missing:stats.dotsExpected-stats.dotsHit,bodyDone:true};
+  if(bodyGood&&clean)return{kind:"success",note:stats.startLow?"startLow":null};
+  if((stats.precision!=null&&stats.precision<0.62)||(stats.farRatio!=null&&stats.farRatio>0.28))return{kind:"outside"};
+  if(dotsMissing&&cov>=0.72&&clean)return{kind:"dots",missing:stats.dotsExpected-stats.dotsHit,bodyDone:false};
+  if(stats.startLow&&cov<0.5)return{kind:"startLow"};
+  if(cov>=0.6&&clean)return{kind:"bodyDone"};
   return{kind:"more"};
 }
 function checkTrace(){
@@ -1615,15 +1809,19 @@ function checkTrace(){
   stopGuideAnim();trace.animStatic=false;drawGhost();
   const c=trace.c, stats=traceStats(c), rep=traceReport(stats);
   const report=trace.report;
+  trace.missing=stats.missing||[];
+  trace.showMissing=rep.kind!=="success"&&rep.kind!=="empty"&&trace.missing.length>0;
+  if(trace.showMissing)drawGhost();
   if(rep.kind==="success"){
-    trace.done=true;trace.highlightDots=false;drawGhost();
+    if(typeof kokoReact==="function")kokoReact("celebrate");
+    trace.done=true;trace.highlightDots=false;trace.showMissing=false;drawGhost();
     const wasDone=!!lp(c.i).act.trace;
     recordAct(c,"trace");
     const L=lp(c.i);L.traceGood=(L.traceGood||0)+1;
     if(!wasDone&&L.traceLevel<2)L.traceLevel++; /* تلاشٍ تدريجي لمن أتقن، لا عند إعادة المنجز */
     saveProg();
     awardOnce(c,"trace");renderStars();
-    let msg=praiseText()+g(" رسمتَ حرف "," رسمتِ حرف ")+c.l+"! ✏️⭐";
+    let msg=praiseText()+" "+g("رسمتَ","رسمتِ")+" حرف "+c.l+(stats.dotsExpected?(GUIDES[c.i].where==="تحت"?" ونقاطه تحت":" ونقاطه فوق"):"")+"! ✏️⭐";
     if(rep.note==="startLow")msg+=" "+g("المرة القادمة ابدأ من الأعلى عند ١ 🌸","المرة القادمة ابدئي من الأعلى عند ١ 🌸");
     if(rep.note==="outside")msg+=" "+g("ابقَ أقرب من النقط المرة القادمة 🌸","ابقي أقرب من النقط المرة القادمة 🌸");
     feedback.textContent=msg;
@@ -1637,18 +1835,21 @@ function checkTrace(){
     report.textContent="① "+g("ابدأ عند الرقم ١","ابدئي عند الرقم ١");
     playSeq(clipThenName("drawfirst",g("ارسم بإصبعك فوق النقط","ارسمي بإصبعكِ فوق النقط")));
   }else if(rep.kind==="dots"){
+    if(typeof kokoReact==="function")kokoReact("point");
     trace.highlightDots=true;drawGhost();recordErr(c);
     const where=GUIDES[c.i].where;
     const names={1:g("نسيتَ النقطة","نسيتِ النقطة"),2:g("نسيتَ النقطتين","نسيتِ النقطتين"),3:g("نسيتَ النقاط الثلاث","نسيتِ النقاط الثلاث")};
     feedback.textContent="🌸 "+names[rep.missing]+voc()+"! "+g("ضعها","ضعيها")+" "+(where==="داخل"?"داخل قوس الحرف":where+" الحرف")+" عند الدوائر الصفراء 👇";
-    report.textContent="✔ "+g("أكملتَ جسم الحرف","أكملتِ جسم الحرف")+" — بقيت النقاط "+(where==="داخل"?"داخل القوس":where)+" فقط!";
+    report.textContent=(rep.bodyDone?"✔ "+g("أكملتَ جسم الحرف","أكملتِ جسم الحرف")+" — ":"✏️ "+g("أكمل جسم الحرف ثم","أكملي جسم الحرف ثم")+" ")+"بقيت النقاط "+(where==="داخل"?"داخل القوس":where)+"!";
     playSeq(clipThenName("dots"+rep.missing,g("بقيت النقاط، ضعها في مكانها","بقيت النقاط، ضعيها في مكانها")));
-  }else if(rep.kind==="startLow"){
+  }else if(rep.kind==="direction"||rep.kind==="startLow"){
+    if(typeof kokoReact==="function")kokoReact("point");
     recordErr(c);
-    feedback.textContent=g("محاولة جميلة","محاولة جميلة")+voc()+"! 🌸 "+g("ابدأ من الأعلى عند الرقم ١","ابدئي من الأعلى عند الرقم ١");
-    report.textContent="① "+g("بدأتَ من الأسفل — جرّب من الأعلى","بدأتِ من الأسفل — جرّبي من الأعلى");
+    feedback.textContent=g("محاولة جميلة","محاولة جميلة")+voc()+"! 🌸 "+g("ابدأ عند الرقم ١ واتبع السهم","ابدئي عند الرقم ١ واتبعي السهم");
+    report.textContent="① "+g("الاتجاه يحتاج البدء عند ١ مع السهم","الاتجاه يحتاج البدء عند ١ مع السهم");
     playSeq(clipThenName("startbottom",g("ابدأ من الأعلى عند الرقم واحد","ابدئي من الأعلى عند الرقم واحد")));
   }else if(rep.kind==="outside"){
+    if(typeof kokoReact==="function")kokoReact("think");
     recordErr(c);
     feedback.textContent=g("محاولة جميلة","محاولة جميلة")+voc()+"! 🌸 "+g("ابقَ قريباً من نقط الحرف، الخط الأخضر يعني أنك داخل الحرف","ابقي قريبة من نقط الحرف، الخط الأخضر يعني أنكِ داخل الحرف");
     report.textContent="🟢 "+g("اتبع الخط الأخضر فوق الحرف","اتبعي الخط الأخضر فوق الحرف");
@@ -1658,6 +1859,7 @@ function checkTrace(){
     report.textContent="✔ "+g("جسم الحرف جاهز، بقي قليل","جسم الحرف جاهز، بقي قليل");
     playSeq(clipThenName("bodydone",g("أكملت جسم الحرف! أكمل الباقي","أكملتِ جسم الحرف! أكملي الباقي")));
   }else{
+    if(typeof kokoReact==="function")kokoReact("point");
     feedback.textContent=g("محاولة جميلة","محاولة جميلة")+voc()+"! "+g("أكمل الرسم فوق كل النقط","أكملي الرسم فوق كل النقط")+" 🌸";
     report.textContent="✏️ "+g("أكمل فوق كل نقط الحرف","أكملي فوق كل نقط الحرف");
     playSeq(clipThenName("drawmore",g("محاولة جميلة، أكمل الرسم فوق النقط","محاولة جميلة، أكملي الرسم فوق النقط")));
@@ -1810,22 +2012,33 @@ function kokoSVG(size,mood){
   </svg>`;
 }
 let kokoMiniEl=null,kokoTimer=null;
+const KOKO_BADGE={cheer:"⭐",celebrate:"🏆",think:"💪",point:"👇"};
 function kokoReact(mood){
   try{
     if(!kokoMiniEl){
       kokoMiniEl=document.createElement("div");kokoMiniEl.id="kokoMini";
-      kokoMiniEl.setAttribute("aria-hidden","true");
-      $("muteBtn").before(kokoMiniEl); /* بين الزرين حتى لا يغطي زر الصوت */
+      kokoMiniEl.setAttribute("role","button");
+      kokoMiniEl.setAttribute("tabindex","0");
+      kokoMiniEl.setAttribute("aria-label","كوكو الببغاء، اضغط عليه");
+      kokoMiniEl.title="كوكو 🦜";
+      const tap=()=>{
+        kokoReact("cheer");
+        if(typeof interacted!=="undefined")interacted=true;
+        playSeq([["koko","أنا كوكو! هيا نلعب ونتعلم الحروف!"]]);
+      };
+      kokoMiniEl.addEventListener("click",tap);
+      kokoMiniEl.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap();}});
+      $("muteBtn").before(kokoMiniEl); /* كبير بين الزرين، لا يغطي زر الصوت ولا لوحة الرسم */
     }
-    kokoMiniEl.innerHTML=kokoSVG(56,mood);
+    kokoMiniEl.innerHTML=kokoSVG(118,mood)+'<span class="kokoBadge">'+(KOKO_BADGE[mood]||"👆")+"</span>";
     kokoMiniEl.className=mood||"";
     clearTimeout(kokoTimer);
-    kokoTimer=setTimeout(()=>{if(kokoMiniEl){kokoMiniEl.innerHTML=kokoSVG(56);kokoMiniEl.className="";}},3200);
+    kokoTimer=setTimeout(()=>{if(kokoMiniEl){kokoMiniEl.innerHTML=kokoSVG(118)+'<span class="kokoBadge">👆</span>';kokoMiniEl.className="";}},3400);
   }catch(e){}
 }
 function kokoRow(text,size){
   const d=document.createElement("div");d.className="kokoRow";
-  d.innerHTML=kokoSVG(size||64,arguments[2])+`<div class="kokoBubble">${text}</div>`;
+  d.innerHTML=kokoSVG(size||96,arguments[2])+`<div class="kokoBubble">${text}</div>`;
   return d;
 }
 function btn(label,cls,fn,aria){
@@ -2694,7 +2907,7 @@ if(location.protocol.indexOf("http")===0&&"serviceWorker" in navigator){
 }
 /* خطافات اختبار وروابط شاشات مباشرة (#map #hub-1 #shapes-1 #harakat-1 #hunt-1 #match-1 #trace-2 #cert #adult #selftest) */
 const IS_LOCAL=location.protocol==="file:"||["localhost","127.0.0.1","::1"].includes(location.hostname);
-if(IS_LOCAL)window.__koko={traceReport,starsFor,totalLetterStars,masteredLetters,reviewLetters,recordAct,recordErr,shapeForms,LETTERS,SHAPES,HARAKAT_EX,GUIDES,GROUPS,groupUnlocked,groupBadge,badgesEarned,letterUnlocked,micMatch,sanitizeName,voc,praiseText,encourageText,getName:()=>childName,setName:saveName,
+if(IS_LOCAL)window.__koko={traceReport,traceScore,kokoReact,starsFor,totalLetterStars,masteredLetters,reviewLetters,recordAct,recordErr,shapeForms,LETTERS,SHAPES,HARAKAT_EX,GUIDES,GROUPS,groupUnlocked,groupBadge,badgesEarned,letterUnlocked,micMatch,sanitizeName,voc,praiseText,encourageText,getName:()=>childName,setName:saveName,
   clipRate,seqPool,childPool,matchSet,memorySet,activeStages,activityEntryBlocked,getProg:()=>JSON.parse(JSON.stringify(prog)),resetProg:()=>{prog={letters:{}};sessionErr.clear();clearResume();saveProg();}};
 function activityEntryBlocked(c,key,local){
   if(local===undefined)local=IS_LOCAL;
@@ -2740,13 +2953,38 @@ function hashRoute(){
 }
 function runSelfTest(){
   const out=[];const T=(name,cond)=>out.push((cond?"PASS ":"FAIL ")+name);
-  const base={points:60,coverage:.6,bodyCoverage:.6,outsideRatio:.1,startLow:false,dotsExpected:2,dotsHit:2};
+  const base={points:80,coverage:.95,bodyCoverage:.95,checkpointCoverage:.95,minPathCoverage:.9,precision:.95,farRatio:.02,orderScore:.95,outsideRatio:.05,startLow:false,dotsExpected:2,dotsHit:2};
   T("trace success",traceReport(base).kind==="success");
-  T("trace dots missing",traceReport({...base,coverage:.45,dotsHit:0}).kind==="dots");
-  T("trace start bottom",traceReport({...base,coverage:.2,bodyCoverage:.2,startLow:true}).kind==="startLow");
-  T("trace outside",traceReport({...base,coverage:.2,bodyCoverage:.2,outsideRatio:.8}).kind==="outside");
+  T("trace dots missing",traceReport({...base,dotsHit:0}).kind==="dots");
+  T("trace start bottom",traceReport({...base,coverage:.2,checkpointCoverage:.2,minPathCoverage:.2,startLow:true}).kind==="startLow");
+  T("trace outside",traceReport({...base,precision:.3,farRatio:.6}).kind==="outside");
+  T("trace reversed direction",traceReport({...base,orderScore:.15}).kind==="direction");
+  T("trace partial not success",traceReport({...base,checkpointCoverage:.6,minPathCoverage:.6}).kind!=="success");
   T("trace empty",traceReport({...base,points:2}).kind==="empty");
-  T("trace more",traceReport({...base,coverage:.15,bodyCoverage:.15}).kind==="more");
+  T("trace more",traceReport({...base,checkpointCoverage:.3,minPathCoverage:.3}).kind==="more");
+  /* رسم الحروف الـ28: الصحيح والمهتز ينجح، والخاطئ لا يقول صح أبداً */
+  const guideStrokes=(c,noise)=>{
+    let seed=c.i+3;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648-.5;};
+    const st=GUIDES[c.i].paths.map(p=>resampleStroke(smoothPath(p),16).map(q=>({x:q.x+rnd()*2*(noise||0),y:q.y+rnd()*2*(noise||0)})));
+    GUIDES[c.i].dots.forEach(d=>st.push([{x:d.x,y:d.y},{x:d.x+8,y:d.y+4}]));
+    return st;
+  };
+  const verdictOf=(c,st)=>traceReport(traceScore(c,st)).kind;
+  T("trace all 28 correct passes",LETTERS.every(c=>verdictOf(c,guideStrokes(c,0))==="success"));
+  T("trace all 28 wobbly passes",LETTERS.every(c=>verdictOf(c,guideStrokes(c,32))==="success"));
+  T("trace all 28 reversed fails",LETTERS.every(c=>verdictOf(c,guideStrokes(c,0).map(st=>st.slice().reverse()))==="direction"));
+  T("trace all 28 partial fails",LETTERS.every(c=>{const st=guideStrokes(c,0);return verdictOf(c,[st[0].slice(0,Math.max(3,Math.floor(st[0].length*.4)))])!=="success";}));
+  T("trace all 28 scribble fails",LETTERS.every(c=>{const st=[];for(let y=110;y<=500;y+=42){const row=[];for(let x=90;x<=510;x+=30)row.push({x,y:y+((x/30)%2?16:-16)});st.push(row);}return verdictOf(c,st)!=="success";}));
+  T("trace all 28 straight line fails",LETTERS.every(c=>verdictOf(c,[[{x:120,y:300},{x:480,y:300}]])!=="success"&&verdictOf(c,[[{x:300,y:90},{x:300,y:510}]])!=="success"));
+  T("trace all 28 shifted fails",LETTERS.every(c=>verdictOf(c,guideStrokes(c,0).map(st=>st.map(p=>({x:p.x+150,y:p.y}))))!=="success"));
+  T("trace dots need separate tap",LETTERS.filter(c=>GUIDES[c.i].dots.length).every(c=>verdictOf(c,GUIDES[c.i].paths.map(p=>resampleStroke(smoothPath(p),16)))==="dots"));
+  /* لقطة عمر: خاء علوي فقط وخط برتقالي خارج، الأسفل والنقطة بلا رسم */
+  T("trace omar kha screenshot fails",(()=>{const st=[[{x:415,y:264},{x:345,y:260},{x:275,y:235},{x:226,y:232},{x:206,y:258},{x:238,y:300},{x:300,y:310},{x:380,y:300}],[{x:250,y:315},{x:150,y:330},{x:40,y:345},{x:0,y:350}]];
+    const sc=traceScore(LETTERS[6],st);return traceReport(sc).kind!=="success"&&sc.dotsHit===0&&sc.checkpointCoverage<0.75;})());
+  T("trace missing checkpoints exposed",(()=>{const sc=traceScore(LETTERS[6],[[{x:415,y:264},{x:300,y:250},{x:206,y:258}]]);
+    return sc.missing.length>3&&sc.checkpointCoverage<0.75;})());
+  T("koko big and tappable",(()=>{kokoReact("cheer");const el=document.getElementById("kokoMini");const r=el.getBoundingClientRect();
+    return r.width>=64&&el.getAttribute("role")==="button"&&el.classList.contains("cheer")&&!!el.querySelector(".kokoBadge");})());
   T("shapes non-joiner forms",shapeForms(LETTERS[7]).join("|")==="د|ـد|ـد");
   T("shapes joiner forms",shapeForms(LETTERS[1]).join("|")==="بـ|ـبـ|ـب");
   T("letters 28",LETTERS.length===28);
@@ -2845,7 +3083,7 @@ function runSelfTest(){
   T("A3 hash done activity blocked for child",withProg({letters:{}},()=>{lp(1).act.shapes=1;adultReview=false;const blocked=activityEntryBlocked(LETTERS[1],"shapes",false);adultReview=true;const allowed=activityEntryBlocked(LETTERS[1],"shapes",false);adultReview=false;return blocked&&!allowed&&!activityEntryBlocked(LETTERS[1],"shapes",true)&&!activityEntryBlocked(LETTERS[1],"hunt",false);}));
   T("A4 easy map hides order, missing 2 choices",withProg({letters:{},easyMode:true,unlockAll:true},()=>{[0,1,2,3].forEach(i=>lp(i).act.learn=1);showMap();const noOrder=![...controls.querySelectorAll(".btn")].some(b=>b.textContent.includes("رتّب"));roundMissing();return noOrder&&document.querySelectorAll(".choice").length===2;}));
   T("A4 easy stage acts earn stars",withProg({letters:{},easyMode:true},()=>{["learn","listen","feed"].forEach(k=>lp(0).act[k]=1);const two=starsFor(0)===2&&!stageTodo(0,"learn")&&!stageTodo(0,"listen");lp(0).act.color=1;return two&&starsFor(0)===3&&letterDone(LETTERS[0]);}));
-  T("B7 koko voice rate differs",clipRate("koko")>1.18&&clipRate("praise1_f")>1.18&&clipRate("next")>1.18&&clipRate("L1")===1&&clipRate("name0")===1&&clipRate("map")===1);
+  T("B7 koko voice natural speed, timbre only",clipRate("koko")===1&&clipRate("praise1_f")===1&&clipRate("next")===1&&clipRate("L1")===1&&isKokoChar("koko")&&isKokoChar("praise1_f")&&!isKokoChar("L1")&&!isKokoChar("map"));
   T("B1 one pulse on hub/map/final",withProg({letters:{}},()=>{letterHub(1);const a=document.querySelectorAll(".pulse").length;showMap();const b=document.querySelectorAll(".pulse").length;final();const c=document.querySelectorAll(".pulse").length;return a<=1&&b<=1&&c<=1;}));
   T("easy stars relative",(()=>{const keep=JSON.stringify(prog);prog={letters:{},easyMode:true};EASY_ACTS.forEach(k=>recordAct(LETTERS[1],k));const ok=starsFor(1)===3;prog=JSON.parse(keep);saveProg();return ok;})());
   T("act names complete",PATH.every(([k])=>ACT_NAMES[k])&&!!ACT_NAMES.mic&&!!ACT_NAMES.order&&!!ACT_NAMES.missing);
@@ -2864,29 +3102,24 @@ function runSelfTest(){
   T("match pair ok",lb.classList.contains("ok")&&!lp(1).act.match);
   [...document.querySelectorAll(".matchCol")[0].children].filter(x=>!x.disabled).forEach(x=>{x.click();document.querySelectorAll(".matchCol")[1].querySelector('[data-i="'+x.dataset.i+'"]').click();});
   T("match board records only its letter",!!lp(1).act.match);
-  const maskStrokes=includeDots=>{
-    const strokes=[],S=300,fill=trace.mask.fill,dots=GUIDES[trace.c.i].dots;
-    for(let y=8;y<S;y+=7){
-      let run=null;
-      for(let x=8;x<S;x+=7){
-        const on=fill[(y*S+x)*4+3]>40&&
-          (includeDots||!dots.some(d=>Math.hypot(x*2-d.x,y*2-d.y)<95));
-        if(on){if(!run){run=[];strokes.push(run);}run.push({x:x*2,y:y*2,inside:true});}
-        else run=null;
-      }
-    }
-    return strokes.filter(r=>r.length>1);
-  };
   freeMode=true;freeIdx=2;freeStage(2,3);
-  trace.strokes=maskStrokes(false);checkTrace();
-  T("trace ta missing dots feedback",feedback.textContent.includes("النقطتين"));
+  trace.strokes=GUIDES[2].paths.map(p=>resampleStroke(smoothPath(p),16));checkTrace();
+  T("trace ta missing dots feedback",feedback.textContent.includes("النقطتين")&&!trace.done);
   freeMode=true;freeIdx=1;freeStage(1,3);
-  trace.strokes=maskStrokes(true);
+  trace.strokes=guideStrokes(LETTERS[1],0);
   const st=traceStats(LETTERS[1]);
-  T("trace ba stats coverage/dots",st.coverage>=0.4&&st.dotsHit===1);
+  T("trace ba stats coverage/dots",st.checkpointCoverage>=0.84&&st.dotsHit===1);
   checkTrace();
   T("trace ba success records act",!!lp(1).act.trace&&trace.done);
   T("trace level faded after success",lp(1).traceLevel>=1);
+  /* رسم خاطئ على الشاشة لا يسجل نشاطاً ولا يقول صح */
+  freeMode=true;freeIdx=6;freeStage(6,3);
+  delete lp(6).act.trace;
+  trace.strokes=[[{x:415,y:264},{x:345,y:260},{x:275,y:235},{x:226,y:232},{x:206,y:258},{x:238,y:300},{x:300,y:310},{x:380,y:300}],
+                 [{x:250,y:315},{x:150,y:330},{x:40,y:345},{x:0,y:350}]];
+  checkTrace();
+  T("trace kha wrong drawing no award",!trace.done&&!lp(6).act.trace&&!feedback.textContent.includes("رسمت"));
+  T("trace progress bar and missing hint",!!document.getElementById("traceProgress")&&trace.showMissing===true&&trace.missing.length>0);
   const savedName=childName,savedGender=gender;
   saveName("  سارة <b>  ");gender="girl";
   T("name sanitized+saved",childName==="سارة b"&&localStorage.getItem("huroofChildName")==="سارة b");
@@ -2896,7 +3129,7 @@ function runSelfTest(){
   saveName(savedName);gender=savedGender;applyGender();
   T("mic rejects similar letters",!micMatch(["خصان"],LETTERS[5])&&!micMatch(["سمس"],LETTERS[12])&&!micMatch(["سقر"],LETTERS[13])&&!micMatch(["ضبي"],LETTERS[16])&&!micMatch(["غنب"],LETTERS[17])&&!micMatch(["كمر"],LETTERS[20])&&!micMatch(["شمكة"],LETTERS[11]));
   T("mic accepts exact word in sentence",micMatch(["أنا أقول حصان"],LETTERS[5]));
-  T("trace scribble rejected",traceReport({...base,outsideRatio:.8}).kind==="outside");
+  T("trace scribble rejected",traceReport({...base,precision:.2,farRatio:.7}).kind==="outside");
   T("shapes qaf highlight",SHAPES[20].ex[2][1]===4);
   T("harakat ya kasra word",HARAKAT_EX[27][1][1]==="يِنّ");
   const corrupt=sanitizeProg({letters:{"1":{},"2":{act:null},"3":"x"}});
@@ -2909,6 +3142,32 @@ function runSelfTest(){
   const pre=document.createElement("pre");pre.id="selftestOut";pre.style.cssText="white-space:pre-wrap;font-size:15px;text-align:right";
   pre.textContent=out.join("\n");play.appendChild(pre);
 }
+/* إيقاع لعب لطيف: خمول طويل تنبيه بصري واحد، وبعد ٨ دقائق اقتراح استراحة بلا قفل */
+let kokoIdleTimer=null,kokoBreakShown=false;
+function armKokoIdle(){
+  clearTimeout(kokoIdleTimer);
+  kokoIdleTimer=setTimeout(()=>{if(typeof kokoReact==="function")kokoReact("point");},20000);
+}
+document.addEventListener("pointerdown",armKokoIdle,{passive:true});
+armKokoIdle();
+setTimeout(()=>{
+  if(kokoBreakShown)return;kokoBreakShown=true;
+  const d=document.createElement("div");
+  d.textContent="🦜 كوكو تعب قليلاً… استراحة قصيرة ثم نكمل اللعب 🌸";
+  d.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:31;background:#fff;border:4px solid #ffd166;border-radius:99px;padding:8px 20px;font-weight:900;font-size:18px;color:#7b2d8b;box-shadow:0 8px 20px rgba(0,0,0,.18);pointer-events:none;max-width:92vw";
+  document.body.appendChild(d);setTimeout(()=>d.remove(),7000);
+  if(typeof kokoReact==="function")kokoReact("think");
+},8*60*1000);
+/* كل لمسة لعب ترد فوراً: نجمة صغيرة عند الإصبع، بلا حجب وبلا موسيقى */
+document.addEventListener("pointerdown",e=>{
+  try{
+    if(!e.target.closest||!e.target.closest("button,.choice,.mapBtn,.hubBtn,.bubble,.memCard,.matchBtn,.orderBtn,.genderCard,#kokoMini"))return;
+    const sp=document.createElement("span");sp.className="tapSpark";
+    sp.textContent=["✨","⭐","🌸","🎈"][Math.floor(Math.random()*4)];
+    sp.style.left=e.clientX+"px";sp.style.top=e.clientY+"px";
+    document.body.appendChild(sp);setTimeout(()=>sp.remove(),780);
+  }catch(err){}
+},{passive:true});
 /* منع قائمة الضغطة المطولة وسحب الصور/الروابط، عدا حقل الاسم */
 ["contextmenu","dragstart","selectstart"].forEach(ev=>document.addEventListener(ev,e=>{
   if(e.target&&e.target.closest&&e.target.closest("input,textarea"))return;
