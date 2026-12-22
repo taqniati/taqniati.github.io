@@ -634,7 +634,7 @@
   <div id="controls"></div>
 </div>
 
-<script src="audio-core.js?v=17"></script>
+<script src="audio-core.js?v=18"></script>
 <script>
 "use strict";
 const AUDIO=window.KOKO_AUDIO||{};
@@ -789,7 +789,7 @@ function renderMute(){try{document.body.classList.toggle("muted",muted);}catch(e
 function setMuted(v){muted=!!v;try{localStorage.setItem("kokoMuted",muted?"1":"0");}catch(e){}if(muted)stopAudio();if(curAudio)try{curAudio.muted=muted;}catch(e){}renderMute();}
 function stopAudio(){playSeqId++;if(curAudio){try{curAudio.pause();curAudio.onended=null;curAudio.onerror=null;}catch(e){}}}
 /* غيّر الرقم هنا وفي وسم audio-core وفي sw.js عند تغيير ملفات الصوت */
-const AUDIO_V="?v=17";
+const AUDIO_V="?v=18";
 const audioGroupState={};
 function audioGroupForKey(key){
   const mm=String(key).match(/^(?:L|H|S|QP|QL|QD)(\d+)/);
