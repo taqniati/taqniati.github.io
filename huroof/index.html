@@ -702,6 +702,24 @@
     #play.tracePlay .lvlBtn{font-size:13px;padding:3px 9px;white-space:nowrap}
     #play.tracePlay #traceReport{font-size:13px;line-height:1.35}
   }
+
+  /* v20 جولة بصرية ثالثة: إرشاد محجوز دائماً، رأس مضغوط، بلا ازدواج نجوم */
+  .topRow{padding-top:10px}
+  body:has(#play.tracePlay) #stars{display:none}
+  #traceReport{min-height:1.45em;flex:none}
+  #traceBox{width:min(94vw,44svh,460px)}
+  @media (orientation:portrait){
+    body:has(#play.tracePlay) h1,body:has(#play.tracePlay) .sub,body:has(#play.tracePlay) #stageLabel{display:none}
+    #traceBox{width:min(94vw,32svh,440px)}
+  }
+  @media (orientation:portrait) and (max-height:720px){
+    #traceBox{width:min(94vw,27svh,440px)}
+  }
+  @media (orientation:landscape) and (max-height:460px){
+    body:has(#play.tracePlay) #stageLabel{display:none}
+    body:has(#play.tracePlay) #prompt{font-size:19px}
+    .topRow{padding-top:8px}
+  }
 </style>
 </head>
 <body>
