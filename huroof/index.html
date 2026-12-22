@@ -749,6 +749,114 @@
     .chipEm{display:none}.letterChip{min-width:34px}
     .certCard .kokoSvg{display:none}
   }
+
+  /* ===== v23: جوال وآيباد — رأس مضغوط وبطاقات كاملة بلا قص ===== */
+  .wrap{height:100dvh}
+  @media (orientation:portrait){
+    h1{font-size:19px;margin:0}
+    .sub{display:none}
+    .topRow{min-height:70px;padding-top:2px}
+    #kokoMini{width:66px;height:66px;border-width:3px}
+    #kokoMini svg{width:58px;height:58px}
+    #kokoMini .kokoBadge{font-size:15px;padding:2px 5px;border-width:2px}
+    #genderSwitch,#muteBtn{font-size:12px;padding:3px 9px}
+    #stars{min-height:32px;font-size:19px;padding:0 14px}
+    #pathBar{padding:1px 0}
+    #pathBar .step{width:26px;height:26px;font-size:13px;border-width:2px}
+    #progress{height:8px;margin:1px auto 2px}
+    #stageLabel{font-size:16px}
+    #prompt{font-size:20px;min-height:0}
+    #play{gap:6px}
+    .hubHead{gap:8px}
+    .hubLetter{font-size:44px;line-height:1.2}
+    .hubEmoji{font-size:34px}
+    .hubGrid{flex:none;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:82px;gap:7px;width:min(97vw,560px)}
+    .hubBtn{height:auto;min-height:0;padding:4px 2px;overflow:visible}
+    .hubBtn .ic{font-size:34px;line-height:1.15}
+    .hubBtn .lb{font-size:13px;line-height:1.2}
+    .bigCard{padding:6px 10px;width:min(94vw,480px)}
+    .bigLetter{font-size:min(12vh,30vw);line-height:1.2}
+    .bigEmoji{font-size:min(10vh,26vw);line-height:1.1}
+    .bigWord{font-size:min(5vh,11vw)}
+    .choices{gap:8px;flex:none}
+    .choice{padding:6px 2px;min-height:0}
+    .choice .lt{font-size:46px;line-height:1.2}
+    .choice .em{font-size:44px;line-height:1.15}
+    .choice .wd{font-size:16px}
+    #controls{gap:6px}
+    .btn{min-height:56px;min-width:78px;padding:4px 12px}
+    .btn .ic{font-size:28px;height:30px}
+    .btn .lb{font-size:13px}
+    #feedback{font-size:20px}
+    .mapGrid{grid-auto-rows:66px}
+    .shapeCard .form{font-size:min(8vh,17vw)}
+    .harBtn .snd{font-size:min(8vh,17vw)}
+    .memGrid{grid-auto-rows:minmax(84px,1fr)}
+    #traceBox{width:min(92vw,34svh,440px)}
+  }
+  @media (orientation:portrait) and (max-height:720px){
+    h1{display:none}
+    .topRow{min-height:68px}
+    #kokoMini{width:64px;height:64px}
+    #kokoMini svg{width:56px;height:56px}
+    .hubGrid{grid-auto-rows:74px}
+    .hubBtn .ic{font-size:30px}
+    .bigLetter{font-size:min(10vh,28vw)}
+    .bigEmoji{font-size:min(8.5vh,24vw)}
+    .choice .lt{font-size:40px}
+    .choice .em{font-size:38px}
+    .btn{min-height:52px}
+  }
+  /* آيباد عمودي: مساحة أكبر تُستغل بلا تضخيم الرأس */
+  @media (orientation:portrait) and (min-width:700px){
+    .wrap{max-width:760px}
+    h1{font-size:26px}
+    .sub{display:block;font-size:16px}
+    .topRow{min-height:84px}
+    #kokoMini{width:80px;height:80px}
+    #kokoMini svg{width:70px;height:70px}
+    #stars{min-height:40px;font-size:24px}
+    #pathBar .step{width:34px;height:34px;font-size:17px}
+    #stageLabel{font-size:20px}
+    #prompt{font-size:25px}
+    .hubLetter{font-size:58px}
+    .hubEmoji{font-size:44px}
+    .hubGrid{grid-auto-rows:104px;width:min(94vw,680px)}
+    .hubBtn .ic{font-size:44px}
+    .hubBtn .lb{font-size:16px}
+    .bigLetter{font-size:min(14vh,24vw)}
+    .bigEmoji{font-size:min(11vh,20vw)}
+    .choice .lt{font-size:58px}
+    .choice .em{font-size:56px}
+    .btn{min-height:66px;min-width:96px}
+    .btn .ic{font-size:34px;height:36px}
+    .mapGrid{grid-auto-rows:84px;width:min(94vw,680px)}
+  }
+  /* آيباد أفقي 1024x768: رأس مضغوط وبطاقات كاملة */
+  @media (orientation:landscape) and (min-height:461px){
+    .wrap{max-width:min(97vw,980px)}
+    h1{font-size:22px}
+    .sub{display:none}
+    .topRow{min-height:76px;padding-top:2px}
+    #kokoMini{width:72px;height:72px}
+    #kokoMini svg{width:63px;height:63px}
+    #stars{min-height:36px;font-size:21px}
+    #pathBar .step{width:30px;height:30px;font-size:15px}
+    #progress{height:9px}
+    #stageLabel{font-size:18px}
+    #prompt{font-size:22px;min-height:0}
+    .hubGrid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:92px;width:min(94vw,820px);flex:none}
+    .hubBtn{height:auto;overflow:visible}
+    .hubBtn .ic{font-size:40px}
+    .hubBtn .lb{font-size:14px}
+    .bigLetter{font-size:min(15vh,20vw)}
+    .bigEmoji{font-size:min(11vh,16vw)}
+    .choice .lt{font-size:52px}
+    .choice .em{font-size:50px}
+    .btn{min-height:60px}
+    .btn .ic{font-size:30px;height:32px}
+    .mapGrid{grid-auto-rows:72px}
+  }
 </style>
 </head>
 <body>
@@ -921,12 +1029,46 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 
 /* ===== الصوت: مقاطع كوكو المضمّنة فقط، صوت واحد في اللعبة كلها ===== */
 let curAudio=null,playSeqId=0,pageId=0;
+let audioQueue=[],audioBusy=false,audioCur=null,audioWaiters=[],audioPlayOneImpl=null;
 /* مؤقّت مرتبط بالشاشة الحالية: أي تنقّل يزيد pageId فيُلغى المؤقّت ولا يخطف الطفل من شاشته */
 function later(fn,ms){const p=pageId;return setTimeout(()=>{if(p===pageId)fn();},ms);}
 let muted=false;try{muted=localStorage.getItem("kokoMuted")==="1";}catch(e){}
 function renderMute(){try{document.body.classList.toggle("muted",muted);}catch(e){}const b=$("muteBtn");if(!b)return;b.textContent=muted?"🔇 مكتوم":"🔊 الصوت";b.setAttribute("aria-label",muted?"تشغيل الصوت":"كتم الصوت");b.setAttribute("aria-pressed",muted?"true":"false");}
 function setMuted(v){muted=!!v;try{localStorage.setItem("kokoMuted",muted?"1":"0");}catch(e){}if(muted)stopAudio();if(curAudio)try{curAudio.muted=muted;}catch(e){}renderMute();}
-function stopAudio(){playSeqId++;if(typeof stopKokoVoice==="function")stopKokoVoice();if(curAudio){try{curAudio.pause();curAudio.onended=null;curAudio.onerror=null;}catch(e){}}}
+/* طابور صوت واحد يملك المحركين معاً: لا مقطعان في وقت واحد أبداً */
+function stopEngines(){if(typeof stopKokoVoice==="function")stopKokoVoice();if(curAudio){try{curAudio.pause();curAudio.onended=null;curAudio.onerror=null;}catch(e){}}}
+function audioIdle(){return !audioBusy&&!audioQueue.length;}
+function flushAudioWaiters(){if(!audioIdle())return;const w=audioWaiters;audioWaiters=[];w.forEach(x=>{if(x.page===pageId)x.fn();});}
+function cancelAudioQueue(){playSeqId++;audioQueue.length=0;if(audioCur){clearTimeout(audioCur.timer);audioCur.cancelled=true;if(audioCur.stop)try{audioCur.stop();}catch(e){}}audioCur=null;audioBusy=false;stopEngines();}
+function stopAudio(){cancelAudioQueue();flushAudioWaiters();}
+function pumpAudio(){
+  if(audioBusy||!audioQueue.length){flushAudioWaiters();return;}
+  const item=audioQueue.shift(),gen=playSeqId,page=pageId;
+  const tok={key:item.key,timer:null,cancelled:false,stop:null};
+  audioBusy=true;audioCur=tok;
+  Promise.resolve().then(()=>(audioPlayOneImpl||audioPlayOne)(item,tok)).catch(()=>{}).then(()=>{
+    if(audioCur!==tok)return; /* أُلغي/استُبدل: المالك الجديد يقود الطابور */
+    audioCur=null;audioBusy=false;
+    if(!tok.cancelled&&gen===playSeqId&&page===pageId&&item.done)try{item.done();}catch(e){}
+    pumpAudio();
+  });
+}
+function enqueueAudio(items,mode){
+  items=(items||[]).filter(it=>it&&it[0]).map(it=>({key:it[0]==="@name"?nameKey():it[0],text:it[1],done:it[2]}))
+    .filter(it=>it.key);
+  if(!items.length)return;
+  if(mode!=="append")cancelAudioQueue(); /* الجديد يوقف الحالي والمنتظر معاً */
+  audioQueue.push(...items);pumpAudio();
+}
+function queueSeq(items){enqueueAudio(items,"append");} /* مدح/شارة بعد الجاري، لا فوقه */
+function afterAudio(fn,minMs){ /* انتقال بعد انتهاء الصوت، لا بمؤقّت أعمى */
+  const page=pageId,earliest=Date.now()+(minMs||0);
+  const check=()=>{if(page!==pageId)return;const wait=earliest-Date.now();
+    if(wait>0){setTimeout(check,wait);return;}
+    if(audioIdle())fn();else audioWaiters.push({page,fn:check});};
+  check();
+}
+function audioState(){return{busy:audioBusy,cur:audioCur?audioCur.key:null,queue:audioQueue.map(x=>x.key),gen:playSeqId,page:pageId};}
 /* غيّر الرقم هنا وفي وسم audio-core وفي sw.js عند تغيير ملفات الصوت */
 const AUDIO_V="?v=18";
 const audioGroupState={};
@@ -960,13 +1102,9 @@ function preloadAudioGroups(){
   if(window.requestIdleCallback)requestIdleCallback(step,{timeout:4000});else setTimeout(step,1500);
 }
 function unlockAudio(){
-  if(muted)return;
-  try{
-    if(!curAudio)curAudio=new Audio();
-    const a=curAudio;a.volume=0;
-    const p=a.play();if(p&&p.catch)p.catch(()=>{});
-    setTimeout(()=>{if(a.src)return; /* بدأ مقطع حقيقي: لا نوقفه */
-      try{a.pause();a.volume=1;}catch(e){}},60);
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!kokoCtx)kokoCtx=new AC();
+    if(kokoCtx.state==="suspended")kokoCtx.resume();
   }catch(e){}
 }
 document.addEventListener("pointerdown",unlockAudio,{once:true});
@@ -978,80 +1116,77 @@ function clipRate(key){return 1;}
 let kokoCtx=null,kokoSrcNode=null;const kokoBufCache={};
 let kokoVoiceTok=0; /* كل إيقاف يلغي أيضاً مقطعاً ما زال يُفكّ */
 function stopKokoVoice(){kokoVoiceTok++;if(kokoSrcNode){try{kokoSrcNode.onended=null;kokoSrcNode.stop();}catch(e){}kokoSrcNode=null;}}
-/* تشغيل مقطع كوكو من ذاكرة الصوت بمعادل نبرة: أخف وأوضح، بنفس المدة حرفياً */
-function playKokoVoice(key,src,fin){
-  try{
-    const AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC||!src||src.indexOf("data:")!==0)return false;
-    if(!kokoCtx)kokoCtx=new AC();
-    if(kokoCtx.state==="suspended")kokoCtx.resume();
-    stopKokoVoice();const tok=kokoVoiceTok;
-    const start=buf=>{
-      if(tok!==kokoVoiceTok)return; /* أُوقف أثناء الفك: لا يبدأ متأخراً فوق التعليمات */
-      const node=kokoCtx.createBufferSource();node.buffer=buf;node.playbackRate.value=1;
-      const low=kokoCtx.createBiquadFilter();low.type="lowshelf";low.frequency.value=300;low.gain.value=-7;
-      const mid=kokoCtx.createBiquadFilter();mid.type="peaking";mid.frequency.value=1400;mid.Q.value=.9;mid.gain.value=5;
-      const high=kokoCtx.createBiquadFilter();high.type="highshelf";high.frequency.value=3800;high.gain.value=4;
-      const comp=kokoCtx.createDynamicsCompressor();
-      const gain=kokoCtx.createGain();gain.gain.value=1.05;
-      node.connect(low);low.connect(mid);mid.connect(high);high.connect(comp);comp.connect(gain);gain.connect(kokoCtx.destination);
-      kokoSrcNode=node;node.onended=()=>{if(kokoSrcNode===node)kokoSrcNode=null;fin();};
-      node.start();
-    };
-    if(kokoBufCache[key]){start(kokoBufCache[key]);return true;}
-    const b64=src.slice(src.indexOf(",")+1),bin=atob(b64),bytes=new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    kokoCtx.decodeAudioData(bytes.buffer.slice(0),buf=>{kokoBufCache[key]=buf;start(buf);},()=>fin());
-    return true;
-  }catch(e){return false;}
+/* مقطع كوكو بمعادل النبرة؛ يرجع true إن تولّى التشغيل، وfalse للرجوع إلى HTMLAudio */
+function playKokoVoiceAsync(key,src,tok){
+  return new Promise(resolve=>{
+    let settled=false;const fin=v=>{if(settled)return;settled=true;clearTimeout(tok.timer);resolve(v);};
+    (async()=>{
+      try{
+        const AC=window.AudioContext||window.webkitAudioContext;
+        if(!AC||!src||src.indexOf("data:")!==0)return fin(false);
+        if(!kokoCtx)kokoCtx=new AC();
+        if(kokoCtx.state==="suspended")
+          await Promise.race([kokoCtx.resume(),new Promise(r=>setTimeout(r,800))]);
+        if(tok.cancelled)return fin(true);
+        if(kokoCtx.state!=="running")return fin(false); /* لا جدولة في سياق نائم */
+        let buf=kokoBufCache[key];
+        if(!buf){
+          const b64=src.slice(src.indexOf(",")+1),bin=atob(b64),bytes=new Uint8Array(bin.length);
+          for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+          buf=await kokoCtx.decodeAudioData(bytes.buffer.slice(0));
+          kokoBufCache[key]=buf;
+        }
+        if(tok.cancelled)return fin(true); /* أُوقف أثناء الفك: لا يبدأ متأخراً */
+        stopKokoVoice();
+        const node=kokoCtx.createBufferSource();node.buffer=buf;node.playbackRate.value=1;
+        const low=kokoCtx.createBiquadFilter();low.type="lowshelf";low.frequency.value=300;low.gain.value=-7;
+        const mid=kokoCtx.createBiquadFilter();mid.type="peaking";mid.frequency.value=1400;mid.Q.value=.9;mid.gain.value=5;
+        const high=kokoCtx.createBiquadFilter();high.type="highshelf";high.frequency.value=3800;high.gain.value=4;
+        const comp=kokoCtx.createDynamicsCompressor();
+        const gain=kokoCtx.createGain();gain.gain.value=1.05;
+        node.connect(low);low.connect(mid);mid.connect(high);high.connect(comp);comp.connect(gain);gain.connect(kokoCtx.destination);
+        kokoSrcNode=node;
+        tok.stop=()=>{try{node.onended=null;node.stop();}catch(e){}if(kokoSrcNode===node)kokoSrcNode=null;fin(true);};
+        node.onended=()=>{if(kokoSrcNode===node)kokoSrcNode=null;fin(true);};
+        tok.timer=setTimeout(()=>{if(tok.stop)tok.stop();},buf.duration*1000+700);
+        node.start();
+      }catch(e){fin(false);}
+    })();
+  });
 }
-function playClip(key,fallbackText,done,seqId,triedLoad){
-  const mySeq=seqId===undefined?++playSeqId:seqId;
-  const myPage=pageId;
-  if(muted){if(done&&mySeq===playSeqId&&myPage===pageId)done();return;}
-  if(micRec)stopMic(); /* لا تشغيل أثناء الاستماع */
+async function audioPlayOne(item,tok){
+  stopEngines(); /* قبل أي تحميل/فك غير متزامن */
+  if(muted||tok.cancelled)return;
+  if(micRec)stopMic();
+  let key=item.key;
   if(isGirl()&&AUDIO[key+"_f"])key=key+"_f";
-  const src=AUDIO[key];
-  if(!src){
-    /* انتظر ملف الصوت إن كان قيد التحميل فعلاً، لا تتخطَّ المقطع؛ محاولة انتظار واحدة فقط حتى لا ندور */
-    if(!triedLoad&&/^name\d+$/.test(key)){
-      loadAudioNames().then(ok=>{if(mySeq!==playSeqId||myPage!==pageId)return;if(ok)playClip(key,fallbackText,done,mySeq,true);else if(done)done();});
-      return;
-    }
-    const gi=audioGroupForKey(key);
-    if(!triedLoad&&gi!==null){
-      loadAudioGroup(gi).then(ok=>{if(mySeq!==playSeqId||myPage!==pageId)return;if(ok)playClip(key,fallbackText,done,mySeq,true);else if(done)done();});
-      return;
-    }
-    if(done&&mySeq===playSeqId&&myPage===pageId)done();return;
+  let src=AUDIO[key];
+  if(!src){ /* انتظر ملف الصوت مرة واحدة، والطابور محجوز لهذا المقطع أثناء الانتظار */
+    if(/^name\d+$/.test(key))await loadAudioNames();
+    else{const gi=audioGroupForKey(key);if(gi!==null)await loadAudioGroup(gi);}
+    if(tok.cancelled||muted)return;
+    if(isGirl()&&AUDIO[key+"_f"])key=key+"_f";
+    src=AUDIO[key];if(!src)return;
   }
-  try{
-    let finished=false,timer=null;
-    const fin=()=>{if(finished)return;finished=true;clearTimeout(timer);
-      if(done&&mySeq===playSeqId&&myPage===pageId)done();};
-    timer=setTimeout(fin,6000);
-    if(isKokoChar(key)&&playKokoVoice(key,src,fin))return;
+  if(isKokoChar(key)&&await playKokoVoiceAsync(key,src,tok))return;
+  if(tok.cancelled||muted)return;
+  await new Promise(res=>{
     if(!curAudio)curAudio=new Audio();
-    const a=curAudio;
+    const a=curAudio;let done=false;
+    const fin=()=>{if(done)return;done=true;clearTimeout(tok.timer);
+      if(a.onended===fin)a.onended=null;if(a.onerror===fin)a.onerror=null;res();};
+    tok.stop=()=>{try{a.pause();}catch(e){}fin();};
     a.pause();a.volume=1;a.muted=muted;a.src=src;a.playbackRate=1;try{a.preservesPitch=true;}catch(e){}
-    a.onended=fin;
-    a.onerror=()=>fin();
-    const p=a.play();
-    if(p&&p.catch)p.catch(()=>fin());
-  }catch(e){if(done&&mySeq===playSeqId&&myPage===pageId)done();}
+    a.onended=fin;a.onerror=fin;
+    a.onloadedmetadata=()=>{if(!done&&isFinite(a.duration))
+      {clearTimeout(tok.timer);tok.timer=setTimeout(()=>{stopEngines();fin();},a.duration*1000+700);}};
+    tok.timer=setTimeout(()=>{stopEngines();fin();},12000);
+    const p=a.play();if(p&&p.catch)p.catch(()=>fin());
+  });
 }
-function playSeq(items){
-  items=(items||[]).filter(it=>it&&it[0]&&!(it[0]==="@name"&&!nameKey()));
-  if(!items.length)return;
-  const mySeq=++playSeqId;
-  const step=list=>{
-    if(mySeq!==playSeqId||!list.length)return;
-    const [key,text]=list[0];
-    if(key==="@name"){playClip(nameKey(),text,()=>step(list.slice(1)),mySeq);return;}
-    playClip(key,text,()=>step(list.slice(1)),mySeq);
-  };
-  step(items);
-}
+/* واجهة كما هي لكل المواقع الحالية: الجديد يستبدل، والسلسلة متتابعة حتماً */
+function playClip(key,fallbackText,done){enqueueAudio([[key,fallbackText,done]],"replace");}
+function playSeq(items){enqueueAudio(items,"replace");}
 /* نطق الاسم باعتدال: مرة من كل أربع مرات تشجيع/تصحيح، فتكرار الاسم ممل والتنويع أجذب */
 let nameAudioCount=0;
 function nameTtsItem(){
@@ -1336,7 +1471,7 @@ function roundLearn(c){
     locked=true;awardOnce(c,"learn");recordAct(c,"learn");renderStars();
     feedback.textContent=praiseText();celebrate(10);
     playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
-    if(freeMode)later(()=>activityDone(c,"learn",()=>freeStage(c.i,0),true),900);else later(next,2400);
+    if(freeMode)afterAudio(()=>activityDone(c,"learn",()=>freeStage(c.i,0),true),900);else afterAudio(next,2400);
   };
   play.appendChild(card);
   hearBtn("L"+c.i,c.name+"... "+c.word);
@@ -1375,7 +1510,7 @@ function roundChoose(c,pictureMode){
         locked=true;b.classList.add("good");awardOnce(c,pictureMode?"pic":"let");recordAct(c,pictureMode?"pic":"let");renderStars();
         feedback.textContent=praiseText();celebrate(10);
         playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
-        if(freeMode)later(()=>activityDone(c,pictureMode?"pic":"let",()=>freeStage(c.i,pictureMode?1:2),true),900);else later(next,2400);
+        if(freeMode)afterAudio(()=>activityDone(c,pictureMode?"pic":"let",()=>freeStage(c.i,pictureMode?1:2),true),900);else afterAudio(next,2400);
       }else{
         b.classList.add("bad");recordErr(c);feedback.textContent=encourageText();
         playSeq(tryAgainSeq());
@@ -1964,7 +2099,7 @@ function checkTrace(){
       (stats.dotsExpected?" والنقاط في مكانها ✔":"")+" — "+g("أحسنتَ يا بطل!","أحسنتِ يا بطلة!");
     celebrate(16);
     playSeq(praiseSeq([["drawn",g("أحسنتَ! رسمتَ الحرف","أحسنتِ! رسمتِ الحرف")],["L"+c.i,c.name+"... "+c.word]]));
-    if(freeMode)later(()=>activityDone(c,"trace",()=>freeStage(c.i,3)),1200);else later(next,2800);
+    if(freeMode)afterAudio(()=>activityDone(c,"trace",()=>freeStage(c.i,3)),1200);else afterAudio(next,2800);
   }else if(rep.kind==="empty"){
     feedback.textContent=g("ارسم بإصبعك فوق النقط أولاً","ارسمي بإصبعكِ فوق النقط أولاً")+voc()+" ✏️";
     report.textContent="① "+g("ابدأ عند الرقم ١","ابدئي عند الرقم ١");
@@ -2101,7 +2236,7 @@ function checkBadge(){
       prog.groupsAnnounced[gi]=1;saveProg();
       celebrate(26);kokoReact("celebrate");
       feedback.textContent="🔓 "+g("مبروك! فتحتَ ","مبروك! فتحتِ ")+gr.name+" "+gr.em+voc(true)+"!";
-      playSeq([["badge",g("مبروك! فتحت مجموعة جديدة!","مبروك! فتحتِ مجموعة جديدة!")]]);
+      queueSeq([["badge",g("مبروك! فتحت مجموعة جديدة!","مبروك! فتحتِ مجموعة جديدة!")]]);
     }
   });
   badgesEarned().forEach(gi=>{
@@ -2109,7 +2244,7 @@ function checkBadge(){
       prog.badges[gi]=1;saveProg();
       celebrate(30);kokoReact("celebrate");
       feedback.textContent="🏅 "+g("مبروك! حصلتَ على شارة ","مبروك! حصلتِ على شارة ")+GROUPS[gi].name+" "+GROUPS[gi].em+voc(true)+"!";
-      playSeq([["badge",g("مبروك! حصلت على شارة جديدة!","مبروك! حصلتِ على شارة جديدة!")]]);
+      queueSeq([["badge",g("مبروك! حصلت على شارة جديدة!","مبروك! حصلتِ على شارة جديدة!")]]);
     }
   });
 }
@@ -2267,7 +2402,7 @@ function showMap(review){
   if(resume&&letterUnlocked(resume.i)){
     btn(g("▶️ أكمل من هنا","▶️ أكملي من هنا"),"green pulse",()=>{
       playSeq([["resume",g("أكمل من هنا!","أكملي من هنا!")],["@name",childName?"يا "+childName+"!":""]]);
-      later(()=>resume.key?goPathStep(LETTERS[resume.i],resume.key):letterHub(resume.i),700);
+      afterAudio(()=>resume.key?goPathStep(LETTERS[resume.i],resume.key):letterHub(resume.i),700);
     });
   }
   btn(g("▶️ العب المراحل","▶️ العبي المراحل"),resume?"blue":"green pulse",()=>{adultReview=false;startStages();});
@@ -2415,7 +2550,7 @@ function roundShapes(c){curLetterIdx=c.i;renderStars();renderPath(c,"shapes");sa
     awardOnce(c,"shapes");recordAct(c,"shapes");renderStars();celebrate(12);
     feedback.textContent=praiseText();
     playSeq(praiseSeq());
-    later(()=>activityDone(c,"shapes",()=>roundShapes(c)),900);
+    afterAudio(()=>activityDone(c,"shapes",()=>roundShapes(c)),900);
   };
   controls.appendChild(doneShapesBtn);
   hearBtn("shapes",g("شاهد شكل الحرف في الكلمة!","شاهدي شكل الحرف في الكلمة!"),false);
@@ -2479,8 +2614,8 @@ function roundHarakat(c){curLetterIdx=c.i;renderStars();renderPath(c,"harakat");
         if(heard.size===3){
           awardOnce(c,"harakat");recordAct(c,"harakat");renderStars();celebrate(14);
           feedback.textContent=praiseText()+g(" سمعتَ الحركات كلها! ⭐"," سمعتِ الحركات كلها! ⭐");
-          playSeq(praiseSeq());
-          later(()=>activityDone(c,"harakat",()=>roundHarakat(c)),1100);
+          queueSeq(praiseSeq());
+          afterAudio(()=>activityDone(c,"harakat",()=>roundHarakat(c)),1100);
         }
       }
     };
@@ -2522,12 +2657,12 @@ function roundHunt(c){
         b.disabled=true;b.classList.add("popped");b.textContent="⭐";
         found++;counter.textContent="⭐ ".repeat(found)+"○ ".repeat(need-found);
         feedback.textContent=praiseText();
-        playSeq(praiseSeq());
+        if(found<need)playSeq(praiseSeq());
         if(found>=need){
           awardOnce(c,"hunt");recordAct(c,"hunt");renderStars();celebrate(18);
           feedback.textContent=praiseText()+g(" اصطدتَ حرف "," اصطدتِ حرف ")+c.l+"! 🫧⭐";
           playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
-          later(()=>activityDone(c,"hunt",()=>roundHunt(c)),1100);
+          afterAudio(()=>activityDone(c,"hunt",()=>roundHunt(c)),1100);
         }
       }else{
         b.classList.add("bad");recordErr(c);
@@ -2566,7 +2701,7 @@ function roundMatch(c){
       playSeq(praiseSeq([["L"+m.i,m.name+"... "+m.word]]));
       if(done>=set.length){
         awardOnce(c,"match");recordAct(c,"match");renderStars();celebrate(20);
-        later(()=>activityDone(c,"match",()=>roundMatch(c)),1100);
+        afterAudio(()=>activityDone(c,"match",()=>roundMatch(c)),1100);
       }
     }else{
       L.classList.add("bad");P.classList.add("bad");recordErr(LETTERS[+L.dataset.i]);
@@ -2722,11 +2857,11 @@ function activityDone(c,key,restart,withMic){
   btn("🗺️ الخريطة","gray",showMap);
   return nb;
 }
-function gameDone(c,key,restart){
+function gameDone(c,key,restart,append){
   awardOnce(c,key);recordAct(c,key);renderStars();
   feedback.textContent=praiseText();celebrate(18);kokoReact("celebrate");
-  playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
-  if(!freeMode){controls.innerHTML="";later(next,1600);return;} /* مرحلة سهلة: التالي في الرحلة */
+  (append?queueSeq:playSeq)(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
+  if(!freeMode){controls.innerHTML="";afterAudio(next,1600);return;} /* مرحلة سهلة: التالي في الرحلة */
   activityDone(c,key,restart);
 }
 function roundListen(c,stageMode){
@@ -2773,7 +2908,7 @@ function roundMemory(c){
         const [x,y]=open;open=[];
         if(x.card.o.i===y.card.o.i&&x.card.kind!==y.card.kind){
           x.b.classList.add("ok");y.b.classList.add("ok");matched++;
-          if(matched===pairs.length)gameDone(c,"memory",()=>roundMemory(c));
+          if(matched===pairs.length)gameDone(c,"memory",()=>roundMemory(c),true);
           else feedback.textContent=praiseText();
         }else{
           busy=true;recordErr(c);feedback.textContent=encourageText();
@@ -2925,9 +3060,9 @@ function nextStepBtn(c,afterKey){
   const label=nk?"التالي":(nextLetter?"حرف "+nextLetter.l+" ⏭️":"شهادتي 🏆");
   const b=btn("⏭️ "+label,"green pulse",()=>{
     playSeq([["next","التالي!"],["@name",childName?"يا "+childName+"!":""]]);
-    if(nk)later(()=>goPathStep(c,nk),650);
-    else if(nextLetter)adultReview=false,later(()=>goPathStep(nextLetter,nextPathKey(nextLetter)),650);
-    else later(showCert,650);
+    if(nk)afterAudio(()=>goPathStep(c,nk),650);
+    else if(nextLetter)adultReview=false,afterAudio(()=>goPathStep(nextLetter,nextPathKey(nextLetter)),650);
+    else afterAudio(showCert,650);
   });
   return b;
 }
@@ -3087,7 +3222,7 @@ function hashRoute(){
   return true;
 }
 function runSelfTest(){
-  const out=[];const T=(name,cond)=>out.push((cond?"PASS ":"FAIL ")+name);
+  const out=[];const T=(name,cond)=>out.push((cond?"PASS ":"FAIL ")+name);const pending=[];let taChain=Promise.resolve();const TA=(name,fn)=>{taChain=taChain.then(()=>Promise.resolve().then(fn)).then(ok=>T(name,!!ok),()=>T(name,false));pending.push(taChain);};
   const base={points:80,coverage:.95,bodyCoverage:.95,checkpointCoverage:.95,minPathCoverage:.9,precision:.95,farRatio:.02,orderScore:.95,outsideRatio:.05,startLow:false,dotsExpected:2,dotsHit:2};
   T("trace success",traceReport(base).kind==="success");
   T("trace dots missing",traceReport({...base,dotsHit:0}).kind==="dots");
@@ -3292,11 +3427,48 @@ function runSelfTest(){
   T("corrupt save sanitized",!!corrupt.letters[1]&&!!corrupt.letters[2]&&!corrupt.letters[3]);
   prog=sanitizeProg(JSON.parse(saved));saveProg();
   T("audio split core present",!!AUDIO.praise1||!!AUDIO.koko);
+  const audioStub=(order,ms)=>async item=>{order.push(item.key);
+    await new Promise(r=>setTimeout(r,ms));};
+  TA("audio queue praise-name-letter sequential max1",async()=>{
+    stopAudio();const order=[];let active=0,max=0;
+    audioPlayOneImpl=async item=>{active++;max=Math.max(max,active);order.push(item.key);
+      await new Promise(r=>setTimeout(r,15));active--;};
+    playSeq([["praise1",""],["name1",""],["L0",""]]);
+    await new Promise(r=>setTimeout(r,400));audioPlayOneImpl=null;
+    return max===1&&order.join(",")==="praise1,name1,L0"&&audioIdle();});
+  TA("audio replace cancels pending",async()=>{
+    stopAudio();const order=[];audioPlayOneImpl=audioStub(order,30);
+    playSeq([["praise1",""],["name1",""],["L0",""]]);
+    await new Promise(r=>setTimeout(r,10));playClip("koko","");
+    await new Promise(r=>setTimeout(r,100));audioPlayOneImpl=null;
+    return order.join(",")==="praise1,koko"&&audioIdle();});
+  TA("audio append badge after letter",async()=>{
+    stopAudio();const order=[];audioPlayOneImpl=audioStub(order,15);
+    playSeq([["praise1",""],["L0",""]]);queueSeq([["badge",""]]);
+    await new Promise(r=>setTimeout(r,100));audioPlayOneImpl=null;
+    return order.join(",")==="praise1,L0,badge"&&audioIdle();});
+  TA("audio stopAudio cancels current and pending",async()=>{
+    stopAudio();const order=[];audioPlayOneImpl=audioStub(order,30);
+    playSeq([["praise1",""],["L0",""]]);stopAudio();
+    const idleNow=audioIdle()&&audioState().queue.length===0;
+    await new Promise(r=>setTimeout(r,80));audioPlayOneImpl=null;
+    return idleNow&&order.join(",")==="praise1";});
+  TA("audio afterAudio waits drain, page change cancels",async()=>{
+    stopAudio();const order=[];audioPlayOneImpl=audioStub(order,30);
+    let fired=0;playSeq([["praise1",""]]);afterAudio(()=>fired++,0);
+    const early=fired===0;
+    await new Promise(r=>setTimeout(r,80));
+    playSeq([["praise1",""]]);afterAudio(()=>fired+=10,0);
+    pageId++;stopAudio();
+    await new Promise(r=>setTimeout(r,80));audioPlayOneImpl=null;stopAudio();
+    return early&&fired===1;});
+
+  Promise.all(pending).then(()=>{
   const fails=out.filter(x=>x.startsWith("FAIL")).length;
   document.title="SELFTEST "+(fails?"FAIL "+fails:"ALL PASS "+out.length);
   screenHead("🧪 اختبار ذاتي",out.join(" | "));
   const pre=document.createElement("pre");pre.id="selftestOut";pre.style.cssText="white-space:pre-wrap;font-size:15px;text-align:right";
-  pre.textContent=out.join("\n");play.appendChild(pre);
+  pre.textContent=out.join("\n");play.appendChild(pre);});
 }
 /* إيقاع لعب لطيف: خمول طويل تنبيه بصري واحد، وبعد ٨ دقائق اقتراح استراحة بلا قفل */
 let kokoIdleTimer=null,kokoBreakShown=false;
