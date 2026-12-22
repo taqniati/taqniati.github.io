@@ -870,6 +870,18 @@
     .btn .ic{font-size:30px;height:32px}
     .mapGrid{grid-auto-rows:72px}
   }
+  /* v26 سطح مكتب واسع: كوكو كبير كامل غير مقصوص، لا قواعد آيباد مضغوطة */
+  @media (orientation:landscape) and (min-width:1100px){
+    .wrap{max-width:min(97vw,1100px);padding-top:8px}
+    h1{display:block;font-size:28px;margin:0;flex:none}
+    .sub{display:block;font-size:16px;flex:none}
+    .topRow,#stars,#progress,#stageLabel,#prompt{flex:none}
+    .topRow{min-height:122px;padding-top:6px;overflow:visible}
+    #kokoMini{width:112px;height:112px;border-width:5px}
+    #kokoMini svg{width:98px;height:98px}
+    #kokoMini .kokoBadge{font-size:22px;top:0;inset-inline-end:0}
+    #stars{min-height:40px;font-size:24px}
+  }
 </style>
 </head>
 <body>
@@ -953,6 +965,11 @@ let vocCount=0;
 function voc(force){if(!childName)return "";if(force)return " يا "+childName;return (vocCount++%5===0)?" يا "+childName:"";}
 function isGirl(){return gender==="girl";}
 function g(boy,girl){return isGirl()?girl:boy;}
+/* التحية مرة واحدة في الجلسة: تكرارها عند كل دخول مستقبح، وبعدها تعليمة قصيرة */
+let greetedAudio=false,greetedText=false;
+try{greetedAudio=sessionStorage.getItem("kokoGreetedAudio")==="1";greetedText=sessionStorage.getItem("kokoGreetedText")==="1";}catch(e){}
+function markGreeted(kind){if(kind==="audio"){greetedAudio=true;try{sessionStorage.setItem("kokoGreetedAudio","1");}catch(e){}}
+  else{greetedText=true;try{sessionStorage.setItem("kokoGreetedText","1");}catch(e){}}}
 function applyGender(){
   $("sub").textContent=gender?("الحروف الـ28 — "+g("العب وتعلّم","العبي وتعلّمي")+voc(true)+"!"):"الحروف الـ28 — هيا نلعب ونتعلّم!";
   const sw=$("genderSwitch");
@@ -991,8 +1008,10 @@ function chooseGender(){
     try{localStorage.setItem("huroofGender",val);}catch(e){}
     applyGender();
     renderStars();showMap();
-    if(childName)playSeq([["ahlan","أهلاً!"],["@name","يا "+childName+"!"],["koko","أنا كوكو! هيا نلعب ونتعلم الحروف!"]]);
-    else playClip("koko","أنا كوكو! هيا نلعب ونتعلم الحروف!");
+    if(!greetedAudio){markGreeted("audio");
+      if(childName)playSeq([["ahlan","أهلاً!"],["@name","يا "+childName+"!"],["koko","أنا كوكو! هيا نلعب ونتعلم الحروف!"]]);
+      else playClip("koko","أنا كوكو! هيا نلعب ونتعلم الحروف!");}
+    /* بعد التحية الأولى: تعليمة الخريطة القصيرة التي شغّلتها showMap وحدها */
   };
   playBtn.onclick=()=>proceed(picked);
   [["boy","👦","أنا ولد"],["girl","👧","أنا بنت"]].forEach(([val,face,who])=>{
@@ -1001,8 +1020,7 @@ function chooseGender(){
     b.innerHTML=`<span class="face">${face}</span><span class="who">${who}</span>`;
     b.onclick=()=>{picked=val;box.querySelectorAll(".genderCard").forEach(x=>{x.classList.remove("sel");x.setAttribute("aria-pressed","false");});
       b.classList.add("sel");b.setAttribute("aria-pressed","true");
-      status.textContent="✔ "+who+"! والآن اضغط الزر الأخضر ▶️";
-      playClip("koko","أنا كوكو! هيا نلعب ونتعلم الحروف!");};
+      status.textContent="✔ "+who+"! والآن اضغط الزر الأخضر ▶️";}; /* اختيار بصري فقط: التحية مرة واحدة عند اللعب */
     box.appendChild(b);
   });
   const skip=document.createElement("button");skip.className="skipNameBtn";skip.type="button";
@@ -2388,7 +2406,11 @@ function showMap(review){
   screenHead(adultReview?"👨‍👩‍👧 مراجعة الكبير":"🗺️ خريطة الحروف",adultReview?"اختر حرفاً باهتاً لمراجعته، أو اخرج من المراجعة":g("اختر حرفاً وابدأ اللعب","اختري حرفاً وابدئي اللعب")+voc()+" 👇");
   play.classList.add("mapPlay");
   renderStars();mapProgressBar();kokoReact();
-  play.appendChild(kokoRow(adultReview?"👨‍👩‍👧 مراجعة الكبير: الحروف الباهتة فقط":childName?("أهلاً يا "+esc(childName)+"! 🦜 "+g("اختر حرفاً يا بطل!","اختري حرفاً يا بطلة!")):g("أنا كوكو! 🦜 اختر حرفاً يا بطل!","أنا كوكو! 🦜 اختري حرفاً يا بطلة!"),42));
+  const greetBubble=adultReview?"👨‍👩‍👧 مراجعة الكبير: الحروف الباهتة فقط"
+    :(childName&&!greetedText)?("أهلاً يا "+esc(childName)+"! 🦜 "+g("اختر حرفاً يا بطل!","اختري حرفاً يا بطلة!"))
+    :g("اختر حرفاً يا بطل! 👇","اختري حرفاً يا بطلة! 👇");
+  if(childName&&!adultReview)markGreeted("text");
+  play.appendChild(kokoRow(greetBubble,42));
   const grow=document.createElement("div");grow.className="groupRow";
   GROUPS.forEach((gr,gi)=>{
     const chip=document.createElement("span");
@@ -2494,7 +2516,7 @@ function letterHub(i){
   hearBtn("L"+i,c.name+"... "+c.word,false);
   if(lp(i).act.learn)micBtn(c);
   btn("🗺️ الخريطة","gray",showMap);
-  if(interacted&&!adultReview)playSeq([["next","التالي!"],["L"+i,c.name+"... "+c.word]]);
+  if(interacted&&!adultReview)playClip("L"+i,c.name+"... "+c.word); /* تعليمة قصيرة: الحرف وحده، بلا تحية مكررة */
 }
 function freeStage(i,st){
   if(!letterUnlocked(i)&&!IS_LOCAL){showMap();return;}
@@ -3535,6 +3557,9 @@ function runSelfTest(){
     for(let i=0;i<6;i++)playClip("koko","");
     await new Promise(r=>setTimeout(r,300));audioPlayOneImpl=null;audioGapMs=savedGap;
     return max===1&&order.join(",")==="koko"&&audioIdle();});
+  T("greeting once per session flags",(()=>{const a=greetedAudio,t=greetedText;
+    greetedAudio=false;greetedText=false;markGreeted("audio");markGreeted("text");
+    const ok=greetedAudio&&greetedText;greetedAudio=a;greetedText=t;return ok;})());
   TA("audio rapid navigation cancels pending max1",async()=>{
     stopAudio();audioGapMs=20;const order=[];let active=0,max=0;
     audioPlayOneImpl=async(item,tok)=>{active++;max=Math.max(max,active);order.push(item.key);
