@@ -817,17 +817,23 @@ function saveName(v){
 }
 /* أسماء شائعة منطوقة بصوت كوكو الواحد ومضمّنة في اللعبة؛ اسم الطفل المختار يبقى على الجهاز فقط */
 try{localStorage.removeItem("huroofNameAudio");}catch(e){}
-const NAMES=["هيّا", "نورة", "سارة", "مريم", "فاطمة", "عائشة", "خديجة", "ريم", "ليان", "لينا", "جوري", "تالا", "دانة", "رنا", "لمى", "سلمى", "نور", "هدى", "منى", "رغد", "شهد", "وعد", "أمل", "حصة", "الجوهرة", "لطيفة", "موضي", "العنود", "البندري", "مشاعل", "أسماء", "إيمان", "ريماس", "ترف", "غلا", "ديمة", "سيدرا", "لارين", "ميرا", "يارا", "محمد", "أحمد", "عبدالله", "عبدالرحمن", "خالد", "فهد", "سلمان", "سعود", "فيصل", "تركي", "نايف", "بندر", "سلطان", "ماجد", "راكان", "زياد", "عمر", "علي", "حسن", "حسين", "يوسف", "إبراهيم", "سعد", "طلال", "مشاري", "نواف", "بدر", "ريان", "آدم", "يزيد", "تميم", "حمد", "جاسم", "سالم", "راشد", "منصور", "وليد", "طارق", "كريم", "سامي"];
+const NAMES=["هيا", "نورة", "سارة", "مريم", "فاطمة", "عائشة", "خديجة", "ريم", "ليان", "لينا", "جوري", "تالا", "دانة", "رنا", "لمى", "سلمى", "نور", "هدى", "منى", "رغد", "شهد", "وعد", "أمل", "حصة", "الجوهرة", "لطيفة", "موضي", "العنود", "البندري", "مشاعل", "أسماء", "إيمان", "ريماس", "ترف", "غلا", "ديمة", "سيدرا", "لارين", "ميرا", "يارا", "محمد", "أحمد", "عبدالله", "عبدالرحمن", "خالد", "فهد", "سلمان", "سعود", "فيصل", "تركي", "نايف", "بندر", "سلطان", "ماجد", "راكان", "زياد", "عمر", "علي", "حسن", "حسين", "يوسف", "إبراهيم", "سعد", "طلال", "مشاري", "نواف", "بدر", "ريان", "آدم", "يزيد", "تميم", "حمد", "جاسم", "سالم", "راشد", "منصور", "وليد", "طارق", "كريم", "سامي"];
 function normName(v){return (v||"").toString().replace(/[\u064B-\u0652\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s+/g,"").trim();}
 const NAME_KEYS={};
 NAMES.forEach((n,i)=>{NAME_KEYS[normName(n)]="name"+i;const bare=normName(n).replace(/^ال/,"");if(bare&&!NAME_KEYS[bare])NAME_KEYS[bare]="name"+i;});
-function nameKey(v){return NAME_KEYS[normName(v===undefined?childName:v)]||null;}
+/* هَيَا بياء خفيفة مفتوحة، لا هيَّا بالشدة بمعنى تعال: مقطع name0 الحالي يقولها بالشدة،
+   فيُحجب نطق الاسم حتى يُسجَّل «يا هَيَا» بصوت كوكو، ويبقى الاسم مكتوباً صحيحاً */
+const NAME_AUDIO_PENDING=new Set(["هيا"]);
+function nameKey(v){const n=normName(v===undefined?childName:v);if(NAME_AUDIO_PENDING.has(n))return null;return NAME_KEYS[n]||null;}
+if(normName(childName)==="هيا")childName="هيا";
 function esc(t){return (t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function voc(){return childName?" يا "+childName:"";}
+let vocCount=0;
+/* تكرار الاسم ممل: يظهر في النص مرة من كل خمس مخاطبات، وبقوة في اللحظات المهمة فقط */
+function voc(force){if(!childName)return "";if(force)return " يا "+childName;return (vocCount++%5===0)?" يا "+childName:"";}
 function isGirl(){return gender==="girl";}
 function g(boy,girl){return isGirl()?girl:boy;}
 function applyGender(){
-  $("sub").textContent=gender?("الحروف الـ28 — "+g("العب وتعلّم","العبي وتعلّمي")+voc()+"!"):"الحروف الـ28 — هيا نلعب ونتعلّم!";
+  $("sub").textContent=gender?("الحروف الـ28 — "+g("العب وتعلّم","العبي وتعلّمي")+voc(true)+"!"):"الحروف الـ28 — هيا نلعب ونتعلّم!";
   const sw=$("genderSwitch");
   if(gender){sw.style.display="";sw.textContent=g("👦 ","👧 ")+(childName?childName+" — تغيير":g("أنا ولد — تغيير","أنا بنت — تغيير"));sw.setAttribute("aria-label","تغيير الاسم أو ولد/بنت");}
   else sw.style.display="none";
@@ -888,7 +894,7 @@ function chooseGender(){
   input.addEventListener("keydown",e=>{
     if(e.key==="Enter"){e.preventDefault();if(picked)proceed(picked);else{status.textContent="اختر أولاً: أنا ولد أم أنا بنت؟ 👆";const first=box.querySelector(".genderCard");if(first)first.focus();}}
   });
-  const nameStatus=()=>{const v=sanitizeName(input.value);status.textContent=!v?"":nameKey(v)?"🔊 سينطق كوكو الاسم بصوته":"✏️ سيظهر الاسم مكتوباً فقط، لأنه ليس في قائمة أسماء كوكو بعد";};
+  const nameStatus=()=>{const v=sanitizeName(input.value);status.textContent=!v?"":NAME_AUDIO_PENDING.has(normName(v))?"✏️ الاسم مكتوباً الآن، ونطقه الصحيح هَيَا قيد التسجيل بصوت كوكو":nameKey(v)?"🔊 سينطق كوكو الاسم بصوته":"✏️ سيظهر الاسم مكتوباً فقط، لأنه ليس في قائمة أسماء كوكو بعد";};
   input.addEventListener("input",nameStatus);nameStatus();
   wrap.append(box,label,input,dl,note,playBtn,skip,status);
   play.innerHTML="";play.appendChild(wrap);
@@ -1046,11 +1052,11 @@ function playSeq(items){
   };
   step(items);
 }
-/* نطق الاسم بصوت كوكو باعتدال: مرة من كل مرتين تشجيع/تصحيح، والنص يخاطب بالاسم دائماً */
+/* نطق الاسم باعتدال: مرة من كل أربع مرات تشجيع/تصحيح، فتكرار الاسم ممل والتنويع أجذب */
 let nameAudioCount=0;
 function nameTtsItem(){
   if(!childName||!nameKey())return null;
-  return (nameAudioCount++%2===0)?["@name","يا "+childName+"!"]:null;
+  return (nameAudioCount++%4===0)?["@name","يا "+childName+"!"]:null;
 }
 function praiseSeq(extra){
   if(typeof kokoReact==="function")kokoReact("cheer");
@@ -1067,13 +1073,18 @@ function tryAgainSeq(extra){
 function clipThenName(key,text){
   const items=[[key,text]];const n=nameTtsItem();if(n)items.push(n);return items;
 }
-function praiseKey(){return shuffle(["praise1","praise2","praise3"])[0];}
+let lastPraiseKey="";
+function praiseKey(){const pool=["praise1","praise2","praise3"].filter(k=>k!==lastPraiseKey);lastPraiseKey=shuffle(pool)[0];return lastPraiseKey;}
+/* عبارات مدح متنوعة قصيرة لا تشتت؛ الصوت الحالي ثلاث عبارات، والباقي نصاً حتى تُسجَّل بصوت كوكو:
+   بنت: يا شاطرة/يا قمورة/يا ممتازة/يا ذكية — ولد: يا شاطر/يا قمور/يا ممتاز/يا ذكي */
+let lastPraiseText="";
 function praiseText(){
-  const p=shuffle(isGirl()?[["أحسنتِ","🎉"],["رائعة","⭐"],["برافو عليكِ","🌈"],["ممتازة","💖"],["أنتِ بطلة الحروف","🏆"]]:[["أحسنتَ","🎉"],["رائع","⭐"],["برافو عليك","🌈"],["ممتاز","💖"],["أنت بطل الحروف","🏆"]])[0];
+  const pool=isGirl()?[["أحسنتِ","🎉"],["رائعة","⭐"],["برافو عليكِ","🌈"],["يا ممتازة","💖"],["يا شاطرة","🌟"],["يا قمورة","🌙"],["يا ذكية","💡"],["يا بطلة","🏆"]]:[["أحسنتَ","🎉"],["رائع","⭐"],["برافو عليك","🌈"],["يا ممتاز","💖"],["يا شاطر","🌟"],["يا قمور","🌙"],["يا ذكي","💡"],["يا بطل","🏆"]];
+  const p=shuffle(pool.filter(x=>x[0]!==lastPraiseText))[0];lastPraiseText=p[0];
   return p[0]+voc()+"! "+p[1];
 }
 function encourageText(){
-  const p=shuffle(isGirl()?[["حاولي مرة أخرى","💪"],["قريبة! جرّبي غيرها","🌸"],["لا بأس، أنتِ تقدرين","🌟"]]:[["حاول مرة أخرى","💪"],["قريب! جرّب غيرها","🌸"],["لا بأس، أنت تقدر","🌟"]])[0];
+  const p=shuffle(isGirl()?[["حاولي مرة أخرى","💪"],["قريبة! جرّبي غيرها","🌸"],["لا بأس، أنتِ تقدرين","🌟"],["يا شاطرة، قربتِ","🌼"],["محاولة جميلة، كمّلي","🦜"]]:[["حاول مرة أخرى","💪"],["قريب! جرّب غيرها","🌸"],["لا بأس، أنت تقدر","🌟"],["يا شاطر، قربت","🌼"],["محاولة جميلة، كمّل","🦜"]])[0];
   return p[0]+voc()+" "+p[1];
 }
 
@@ -2089,7 +2100,7 @@ function checkBadge(){
     if(gi>0&&groupUnlocked(gi)&&!prog.groupsAnnounced[gi]){
       prog.groupsAnnounced[gi]=1;saveProg();
       celebrate(26);kokoReact("celebrate");
-      feedback.textContent="🔓 "+g("مبروك! فتحتَ ","مبروك! فتحتِ ")+gr.name+" "+gr.em+voc()+"!";
+      feedback.textContent="🔓 "+g("مبروك! فتحتَ ","مبروك! فتحتِ ")+gr.name+" "+gr.em+voc(true)+"!";
       playSeq([["badge",g("مبروك! فتحت مجموعة جديدة!","مبروك! فتحتِ مجموعة جديدة!")]]);
     }
   });
@@ -2097,7 +2108,7 @@ function checkBadge(){
     if(!prog.badges[gi]){
       prog.badges[gi]=1;saveProg();
       celebrate(30);kokoReact("celebrate");
-      feedback.textContent="🏅 "+g("مبروك! حصلتَ على شارة ","مبروك! حصلتِ على شارة ")+GROUPS[gi].name+" "+GROUPS[gi].em+voc()+"!";
+      feedback.textContent="🏅 "+g("مبروك! حصلتَ على شارة ","مبروك! حصلتِ على شارة ")+GROUPS[gi].name+" "+GROUPS[gi].em+voc(true)+"!";
       playSeq([["badge",g("مبروك! حصلت على شارة جديدة!","مبروك! حصلتِ على شارة جديدة!")]]);
     }
   });
@@ -3167,8 +3178,12 @@ function runSelfTest(){
   T("stages complete 28 even skipping trace",(()=>{const ord=LETTERS.map(c=>c.i),done=new Set(),seen=new Set();let st=0,ix=0,guard=0;while(guard++<500){seen.add(ord[ix]);if(STAGES[st].key!=="trace")done.add(ord[ix]+":"+STAGES[st].key);const adv=stageAdvance(st,ix,ord,(li,key)=>done.has(li+":"+key));if(!adv)break;[st,ix]=adv;}return seen.size===28&&guard<500;})());
   letterHub(1);
   T("hub 12 activities",document.querySelectorAll(".hubBtn").length===12);
-  T("names 80 covered",NAMES.length===80&&!!nameKey("هيّا")&&!!nameKey("هيا")&&!!nameKey("عنود")&&!nameKey("اسمغيرموجود"));
+  T("names 80 covered",NAMES.length===80&&nameKey("هيا")===null&&nameKey("هيّا")===null&&!!nameKey("عنود")&&!nameKey("اسمغيرموجود"));
   T("name clips lazy loader",typeof loadAudioNames==="function"&&!!AUDIO.ahlan);
+  T("haya spelling light ya",NAMES[0]==="هيا"&&NAME_AUDIO_PENDING.has("هيا"));
+  T("praise no immediate repeat",(()=>{let prev="";for(let i=0;i<30;i++){const k=praiseKey();if(k===prev)return false;prev=k;}return true;})());
+  T("praise text varied no repeat",(()=>{let prev="";for(let i=0;i<20;i++){const t=praiseText();if(t===prev)return false;prev=t;}return true;})());
+  T("name voc rare",(()=>{const keep=childName;childName="هيا";vocCount=0;let n=0;for(let i=0;i<10;i++)if(voc())n++;const f=voc(true);childName=keep;return n===2&&f===" يا هيا";})());
   T("no recording ui",!document.querySelector(".recBtn"));
   roundListen(LETTERS[1]);
   T("listen 3 choices",document.querySelectorAll(".choice").length===3);
@@ -3264,8 +3279,8 @@ function runSelfTest(){
   const savedName=childName,savedGender=gender;
   saveName("  سارة <b>  ");gender="girl";
   T("name sanitized+saved",childName==="سارة b"&&localStorage.getItem("huroofChildName")==="سارة b");
-  T("praise addresses girl by name",praiseText().includes("يا سارة b"));
-  T("encourage addresses girl by name",encourageText().includes("يا سارة b"));
+  T("praise name rare not every time",(()=>{let n=0;for(let i=0;i<10;i++)if(praiseText().includes("يا سارة b"))n++;return n<=3;})());
+  T("encourage name rare not every time",(()=>{let n=0;for(let i=0;i<10;i++)if(encourageText().includes("يا سارة b"))n++;return n<=3;})());
   saveName("");T("name skip clears storage",childName===""&&!localStorage.getItem("huroofChildName")&&voc()==="");
   saveName(savedName);gender=savedGender;applyGender();
   T("mic rejects similar letters",!micMatch(["خصان"],LETTERS[5])&&!micMatch(["سمس"],LETTERS[12])&&!micMatch(["سقر"],LETTERS[13])&&!micMatch(["ضبي"],LETTERS[16])&&!micMatch(["غنب"],LETTERS[17])&&!micMatch(["كمر"],LETTERS[20])&&!micMatch(["شمكة"],LETTERS[11]));
