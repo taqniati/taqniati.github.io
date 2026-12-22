@@ -1043,13 +1043,17 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 /* ===== الصوت: مقاطع كوكو المضمّنة فقط، صوت واحد في اللعبة كلها ===== */
 let curAudio=null,playSeqId=0,pageId=0;
 let audioQueue=[],audioBusy=false,audioCur=null,audioWaiters=[],audioPlayOneImpl=null;
+let audioGapMs=220; /* فاصل صامت بين كل مقطعين: بلا فاصل تُسمع المتتابعة متداخلة */
+let lastAudioEnqueue={key:"",at:0};
 /* مؤقّت مرتبط بالشاشة الحالية: أي تنقّل يزيد pageId فيُلغى المؤقّت ولا يخطف الطفل من شاشته */
 function later(fn,ms){const p=pageId;return setTimeout(()=>{if(p===pageId)fn();},ms);}
 let muted=false;try{muted=localStorage.getItem("kokoMuted")==="1";}catch(e){}
 function renderMute(){try{document.body.classList.toggle("muted",muted);}catch(e){}const b=$("muteBtn");if(!b)return;b.textContent=muted?"🔇 مكتوم":"🔊 الصوت";b.setAttribute("aria-label",muted?"تشغيل الصوت":"كتم الصوت");b.setAttribute("aria-pressed",muted?"true":"false");}
 function setMuted(v){muted=!!v;try{localStorage.setItem("kokoMuted",muted?"1":"0");}catch(e){}if(muted)stopAudio();if(curAudio)try{curAudio.muted=muted;}catch(e){}renderMute();}
 /* طابور صوت واحد يملك المحركين معاً: لا مقطعان في وقت واحد أبداً */
-function stopEngines(){if(typeof stopKokoVoice==="function")stopKokoVoice();if(curAudio){try{curAudio.pause();curAudio.onended=null;curAudio.onerror=null;}catch(e){}}}
+function stopEngines(){if(typeof stopKokoVoice==="function")stopKokoVoice();
+  if(curAudio){try{curAudio.pause();curAudio.onended=null;curAudio.onerror=null;curAudio.onloadedmetadata=null;
+    curAudio.removeAttribute("src");curAudio.load();}catch(e){}}} /* إسكات فوري كامل: لا بقايا تشغيل من المقطع السابق */
 function audioIdle(){return !audioBusy&&!audioQueue.length;}
 function flushAudioWaiters(){if(!audioIdle())return;const w=audioWaiters;audioWaiters=[];w.forEach(x=>{if(x.page===pageId)x.fn();});}
 function cancelAudioQueue(){playSeqId++;audioQueue.length=0;if(audioCur){clearTimeout(audioCur.timer);audioCur.cancelled=true;if(audioCur.stop)try{audioCur.stop();}catch(e){}}audioCur=null;audioBusy=false;stopEngines();}
@@ -1062,15 +1066,21 @@ function pumpAudio(){
   if(item.start&&page===pageId)try{item.start();}catch(e){}
   Promise.resolve().then(()=>(audioPlayOneImpl||audioPlayOne)(item,tok)).catch(()=>{}).then(()=>{
     if(audioCur!==tok)return; /* أُلغي/استُبدل: المالك الجديد يقود الطابور */
-    audioCur=null;audioBusy=false;
+    audioCur=null;
     if(!tok.cancelled&&gen===playSeqId&&page===pageId&&item.done)try{item.done();}catch(e){}
-    pumpAudio();
+    if(audioQueue.length&&gen===playSeqId){ /* فاصل صامت والطابور محجوز أثناءه */
+      setTimeout(()=>{if(gen!==playSeqId)return;audioBusy=false;pumpAudio();},audioGapMs);
+    }else{audioBusy=false;pumpAudio();}
   });
 }
 function enqueueAudio(items,mode){
   items=(items||[]).filter(it=>it&&it[0]).map(it=>({key:it[0]==="@name"?nameKey():it[0],text:it[1],done:it[2],start:it[3]}))
     .filter(it=>it.key);
   if(!items.length)return;
+  /* لمسات سريعة متكررة على الزر نفسه لا تعيد المقطع فوق نفسه */
+  if(mode!=="append"&&items.length===1&&audioBusy&&lastAudioEnqueue.key===items[0].key
+     &&Date.now()-lastAudioEnqueue.at<450)return;
+  lastAudioEnqueue={key:items[0].key,at:Date.now()};
   if(mode!=="append")cancelAudioQueue(); /* الجديد يوقف الحالي والمنتظر معاً */
   audioQueue.push(...items);pumpAudio();
 }
@@ -1127,13 +1137,16 @@ document.addEventListener("pointerdown",unlockAudio,{once:true});
 const KOKO_CHAR_KEYS=new Set(["koko","ahlan","next","praise1","praise2","praise3","tryagain","resume","final","badge","drawn"]);
 function isKokoChar(key){return KOKO_CHAR_KEYS.has(String(key||"").replace(/_f$/,""));}
 function clipRate(key){return 1;}
-let kokoCtx=null,kokoSrcNode=null;const kokoBufCache={};
+let kokoCtx=null,kokoSrcNode=null,kokoGainNode=null;const kokoBufCache={};
 let kokoVoiceTok=0; /* كل إيقاف يلغي أيضاً مقطعاً ما زال يُفكّ */
-function stopKokoVoice(){kokoVoiceTok++;if(kokoSrcNode){try{kokoSrcNode.onended=null;kokoSrcNode.stop();}catch(e){}kokoSrcNode=null;}}
+function stopKokoVoice(){kokoVoiceTok++;
+  if(kokoSrcNode){try{kokoSrcNode.onended=null;kokoSrcNode.stop();}catch(e){}try{kokoSrcNode.disconnect();}catch(e){}kokoSrcNode=null;}
+  if(kokoGainNode){try{kokoGainNode.disconnect();}catch(e){}kokoGainNode=null;}}
 /* مقطع كوكو بمعادل النبرة؛ يرجع true إن تولّى التشغيل، وfalse للرجوع إلى HTMLAudio */
 function playKokoVoiceAsync(key,src,tok){
   return new Promise(resolve=>{
-    let settled=false;const fin=v=>{if(settled)return;settled=true;clearTimeout(tok.timer);resolve(v);};
+    let settled=false;const gen=kokoVoiceTok;
+    const fin=v=>{if(settled)return;settled=true;clearTimeout(tok.timer);resolve(v);};
     (async()=>{
       try{
         const AC=window.AudioContext||window.webkitAudioContext;
@@ -1141,7 +1154,7 @@ function playKokoVoiceAsync(key,src,tok){
         if(!kokoCtx)kokoCtx=new AC();
         if(kokoCtx.state==="suspended")
           await Promise.race([kokoCtx.resume(),new Promise(r=>setTimeout(r,800))]);
-        if(tok.cancelled)return fin(true);
+        if(tok.cancelled||gen!==kokoVoiceTok)return fin(true);
         if(kokoCtx.state!=="running")return fin(false); /* لا جدولة في سياق نائم */
         let buf=kokoBufCache[key];
         if(!buf){
@@ -1150,8 +1163,8 @@ function playKokoVoiceAsync(key,src,tok){
           buf=await kokoCtx.decodeAudioData(bytes.buffer.slice(0));
           kokoBufCache[key]=buf;
         }
-        if(tok.cancelled)return fin(true); /* أُوقف أثناء الفك: لا يبدأ متأخراً */
-        stopKokoVoice();
+        if(tok.cancelled||gen!==kokoVoiceTok)return fin(true); /* أُوقف أثناء الفك: لا يبدأ متأخراً */
+        if(kokoSrcNode){try{kokoSrcNode.onended=null;kokoSrcNode.stop();kokoSrcNode.disconnect();}catch(e){}kokoSrcNode=null;}
         const node=kokoCtx.createBufferSource();node.buffer=buf;node.playbackRate.value=1;
         const low=kokoCtx.createBiquadFilter();low.type="lowshelf";low.frequency.value=300;low.gain.value=-7;
         const mid=kokoCtx.createBiquadFilter();mid.type="peaking";mid.frequency.value=1400;mid.Q.value=.9;mid.gain.value=5;
@@ -1159,8 +1172,9 @@ function playKokoVoiceAsync(key,src,tok){
         const comp=kokoCtx.createDynamicsCompressor();
         const gain=kokoCtx.createGain();gain.gain.value=1.05;
         node.connect(low);low.connect(mid);mid.connect(high);high.connect(comp);comp.connect(gain);gain.connect(kokoCtx.destination);
-        kokoSrcNode=node;
-        tok.stop=()=>{try{node.onended=null;node.stop();}catch(e){}if(kokoSrcNode===node)kokoSrcNode=null;fin(true);};
+        kokoSrcNode=node;kokoGainNode=gain;
+        tok.stop=()=>{try{node.onended=null;node.stop();node.disconnect();gain.disconnect();}catch(e){}
+          if(kokoSrcNode===node)kokoSrcNode=null;if(kokoGainNode===gain)kokoGainNode=null;fin(true);};
         node.onended=()=>{if(kokoSrcNode===node)kokoSrcNode=null;fin(true);};
         tok.timer=setTimeout(()=>{if(tok.stop)tok.stop();},buf.duration*1000+700);
         node.start();
@@ -1188,13 +1202,13 @@ async function audioPlayOne(item,tok){
     if(!curAudio)curAudio=new Audio();
     const a=curAudio;let done=false;
     const fin=()=>{if(done)return;done=true;clearTimeout(tok.timer);
-      if(a.onended===fin)a.onended=null;if(a.onerror===fin)a.onerror=null;res();};
+      if(a.onended===fin)a.onended=null;if(a.onerror===fin)a.onerror=null;a.onloadedmetadata=null;res();};
     tok.stop=()=>{try{a.pause();}catch(e){}fin();};
     a.pause();a.volume=1;a.muted=muted;a.src=src;a.playbackRate=1;try{a.preservesPitch=true;}catch(e){}
     a.onended=fin;a.onerror=fin;
     a.onloadedmetadata=()=>{if(!done&&isFinite(a.duration))
-      {clearTimeout(tok.timer);tok.timer=setTimeout(()=>{stopEngines();fin();},a.duration*1000+700);}};
-    tok.timer=setTimeout(()=>{stopEngines();fin();},12000);
+      {clearTimeout(tok.timer);tok.timer=setTimeout(()=>{if(tok.stop)tok.stop();},a.duration*1000+700);}};
+    tok.timer=setTimeout(()=>{if(tok.stop)tok.stop();},12000);
     const p=a.play();if(p&&p.catch)p.catch(()=>fin());
   });
 }
@@ -3472,6 +3486,7 @@ function runSelfTest(){
   T("audio split core present",!!AUDIO.praise1||!!AUDIO.koko);
   const audioStub=(order,ms)=>async item=>{order.push(item.key);
     await new Promise(r=>setTimeout(r,ms));};
+  const savedGap=audioGapMs;audioGapMs=20;
   TA("audio queue praise-name-letter sequential max1",async()=>{
     stopAudio();const order=[];let active=0,max=0;
     audioPlayOneImpl=async item=>{active++;max=Math.max(max,active);order.push(item.key);
@@ -3505,6 +3520,30 @@ function runSelfTest(){
     pageId++;stopAudio();
     await new Promise(r=>setTimeout(r,80));audioPlayOneImpl=null;stopAudio();
     return early&&fired===1;});
+  TA("audio gap between clips, max1",async()=>{
+    stopAudio();audioGapMs=120;const stamps=[];let active=0,max=0;
+    audioPlayOneImpl=async item=>{active++;max=Math.max(max,active);stamps.push([item.key,Date.now()]);
+      await new Promise(r=>setTimeout(r,10));active--;};
+    playSeq([["ahlan",""],["koko",""],["next",""],["L0",""]]);
+    await new Promise(r=>setTimeout(r,900));audioPlayOneImpl=null;audioGapMs=savedGap;
+    const gaps=[1,2,3].map(i=>stamps[i][1]-stamps[i-1][1]);
+    return max===1&&stamps.length===4&&gaps.every(x=>x>=110)&&audioIdle();});
+  TA("audio rapid taps same key debounced max1",async()=>{
+    stopAudio();audioGapMs=20;const order=[];let active=0,max=0;
+    audioPlayOneImpl=async item=>{active++;max=Math.max(max,active);order.push(item.key);
+      await new Promise(r=>setTimeout(r,60));active--;};
+    for(let i=0;i<6;i++)playClip("koko","");
+    await new Promise(r=>setTimeout(r,300));audioPlayOneImpl=null;audioGapMs=savedGap;
+    return max===1&&order.join(",")==="koko"&&audioIdle();});
+  TA("audio rapid navigation cancels pending max1",async()=>{
+    stopAudio();audioGapMs=20;const order=[];let active=0,max=0;
+    audioPlayOneImpl=async(item,tok)=>{active++;max=Math.max(max,active);order.push(item.key);
+      await new Promise(r=>{tok.stop=r;setTimeout(r,50);});active--;};
+    playSeq([["ahlan",""],["koko",""]]);
+    await new Promise(r=>setTimeout(r,10));pageId++;stopAudio();playClip("map","");
+    await new Promise(r=>setTimeout(r,10));pageId++;stopAudio();playSeq([["next",""],["L0",""]]);
+    await new Promise(r=>setTimeout(r,500));audioPlayOneImpl=null;audioGapMs=savedGap;
+    return max===1&&order.join(",")==="ahlan,map,next,L0"&&audioIdle();});
 
   Promise.all(pending).then(()=>{
   const fails=out.filter(x=>x.startsWith("FAIL")).length;
