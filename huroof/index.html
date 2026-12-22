@@ -139,12 +139,19 @@
   .hubLetter{font-size:min(13vh,26vw);font-weight:900;line-height:1.15}
   .hubEmoji{font-size:min(10vh,20vw);line-height:1.15}
   .shapeRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(97vw,580px)}
-  .shapeCard{background:#fff;border:4px solid #8ecae6;border-radius:20px;padding:6px 2px;cursor:pointer;font-family:inherit;box-shadow:0 5px 12px rgba(20,108,148,.14);min-width:0}
+  .shapeCard{position:relative;background:linear-gradient(170deg,#fff7e0,#ffe9f3);border:5px solid #ffb703;border-radius:22px;padding:6px 2px;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(184,134,11,.22);min-width:0;opacity:1;filter:none;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .shapeCard:nth-child(2){background:linear-gradient(170deg,#e0f7ff,#e6ffe9);border-color:#2a9d3a}
+  .shapeCard:nth-child(3){background:linear-gradient(170deg,#efe6ff,#ffe9f3);border-color:#7b2d8b}
   .shapeCard .pos{font-size:clamp(14px,2.8vh,19px);font-weight:900;color:#146c94;display:block}
-  .shapeCard .form{font-size:min(10vh,19vw);font-weight:900;line-height:1.3;display:block}
-  .shapeCard .ex{font-size:clamp(19px,4vh,28px);font-weight:900;color:#555;display:block;line-height:1.35}
-  .shapeCard .ex b{color:#e63946;font-size:1.25em}
-  .shapeCard .em{font-size:min(5vh,10vw);display:block;line-height:1.25}
+  .shapeCard .form{font-size:min(10vh,19vw);font-weight:900;line-height:1.3;display:block;text-shadow:0 2px 0 rgba(255,255,255,.9)}
+  .shapeCard .ex{font-size:clamp(19px,4vh,28px);font-weight:900;color:#263238;display:block;line-height:1.35}
+  .shapeCard .ex b{color:#e63946;font-size:1.3em;background:#ffe66d;border-radius:8px;padding:0 1px;box-shadow:0 0 0 2px #ffb703}
+  .shapeCard .em{font-size:min(6.5vh,13vw);display:block;line-height:1.25;filter:saturate(1.35) drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+  .shapeCard .desc{font-size:clamp(12px,2.4vh,16px);font-weight:800;color:#5b21b6;display:block;line-height:1.35;padding:0 2px}
+  .shapeCard .tick{position:absolute;top:4px;inset-inline-start:6px;font-size:20px;display:none}
+  .shapeCard.heardShape{border-color:#2a9d3a;box-shadow:0 6px 16px rgba(42,157,58,.35);opacity:1;filter:none}
+  .shapeCard.heardShape .tick{display:block}
+  .shapeCard.speaking{transform:scale(1.06);border-color:#e63946;box-shadow:0 0 0 5px #ffe66d,0 10px 22px rgba(230,57,70,.35);z-index:2}
   .noteCard{background:#fff8e1;border:3px dashed #ffb703;border-radius:18px;padding:6px 14px;font-size:clamp(15px,3vh,20px);font-weight:800;color:#8a5a00;width:min(96vw,560px);line-height:1.4}
   .harRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(97vw,580px)}
   .harBtn{background:#fff;border:5px solid #ffd166;border-radius:22px;padding:8px 2px;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(184,134,11,.18);transition:transform .15s;min-width:0}
@@ -170,7 +177,7 @@
   .matchBtn .me{font-size:min(7vh,14vw);display:block}
   .matchBtn .mw{font-size:clamp(15px,3vh,21px);color:#555;display:block}
   .matchBtn.sel{border-color:#ffb703;background:#fff8e1;transform:scale(1.05)}
-  .matchBtn.ok{border-color:#2a9d3a;background:#e6ffe9;opacity:.85}
+  .matchBtn.ok{border-color:#2a9d3a;background:#e6ffe9;opacity:1;filter:saturate(1.2)}
   .matchBtn.bad{animation:shake .45s}
   .scrollBox{overflow-y:auto;max-height:100%;width:min(97vw,600px);padding:2px}
   .certCard{background:#fffdf4;border:6px double #ffb703;border-radius:26px;padding:14px 16px;box-shadow:0 10px 26px rgba(184,134,11,.25)}
@@ -231,7 +238,7 @@
   .orderSlot{width:min(17vw,84px);height:min(17vw,84px);background:#fff;border:4px dashed #8ecae6;border-radius:20px;font-family:inherit;font-size:min(10vw,48px);font-weight:900;display:flex;align-items:center;justify-content:center;color:#cbd5e1}
   .orderSlot.filled{border-style:solid;border-color:#2a9d3a;background:#eaffef}
   .orderBtn{width:min(17vw,84px);height:min(17vw,84px);background:#fff;border:5px solid #ffd166;border-radius:20px;font-family:inherit;font-size:min(10vw,48px);font-weight:900;cursor:pointer;box-shadow:0 5px 12px rgba(184,134,11,.2)}
-  .orderBtn.used{opacity:.25;pointer-events:none}
+  .orderBtn.used{opacity:.55;filter:saturate(.6);background:#e6ffe9;border-color:#2a9d3a;pointer-events:none}
   .orderBtn.bad{animation:shake .45s}
   .missWord{font-size:min(13vh,24vw);font-weight:900;color:#146c94;line-height:1.3;letter-spacing:2px}
   .missWord .blank{color:#e63946}
@@ -608,6 +615,8 @@
     .shapeCard .form{font-size:min(8vh,14vw);line-height:1.15}
     .shapeCard .em{font-size:min(4vh,8vw)}
     .shapeCard .ex{font-size:18px}
+    .shapeCard .desc{font-size:11px}
+    .shapeCard .em{font-size:min(9vh,9vw)}
     .harBtn .snd{font-size:min(8vh,14vw)}
     .harBtn .em{font-size:min(4vh,8vw)}
     .harBtn .ex{font-size:18px}
@@ -806,6 +815,10 @@
     .choice .lt{font-size:40px}
     .choice .em{font-size:38px}
     .btn{min-height:52px}
+    .shapeCard .form{font-size:min(7.5vh,16vw)}
+    .shapeCard .em{font-size:min(5vh,11vw)}
+    .shapeCard .desc{font-size:12px}
+    .noteCard{font-size:14px;padding:4px 10px}
   }
   /* آيباد عمودي: مساحة أكبر تُستغل بلا تضخيم الرأس */
   @media (orientation:portrait) and (min-width:700px){
@@ -1046,6 +1059,7 @@ function pumpAudio(){
   const item=audioQueue.shift(),gen=playSeqId,page=pageId;
   const tok={key:item.key,timer:null,cancelled:false,stop:null};
   audioBusy=true;audioCur=tok;
+  if(item.start&&page===pageId)try{item.start();}catch(e){}
   Promise.resolve().then(()=>(audioPlayOneImpl||audioPlayOne)(item,tok)).catch(()=>{}).then(()=>{
     if(audioCur!==tok)return; /* أُلغي/استُبدل: المالك الجديد يقود الطابور */
     audioCur=null;audioBusy=false;
@@ -1054,7 +1068,7 @@ function pumpAudio(){
   });
 }
 function enqueueAudio(items,mode){
-  items=(items||[]).filter(it=>it&&it[0]).map(it=>({key:it[0]==="@name"?nameKey():it[0],text:it[1],done:it[2]}))
+  items=(items||[]).filter(it=>it&&it[0]).map(it=>({key:it[0]==="@name"?nameKey():it[0],text:it[1],done:it[2],start:it[3]}))
     .filter(it=>it.key);
   if(!items.length)return;
   if(mode!=="append")cancelAudioQueue(); /* الجديد يوقف الحالي والمنتظر معاً */
@@ -2476,7 +2490,7 @@ function freeStage(i,st){
 
 /* ===== أشكال الحرف ===== */
 const SHAPES=[
- {join:false,ex:[["أسد",0,"🦁"],["رأس",1,"🙂","H9a"],["نبأ",2,"📰"]]},
+ {join:false,ex:[["أسد",0,"🦁"],["رأس",1,"😊","H9a"],["نبأ",2,"📣"]]},
  {join:true, ex:[["بطة",0,"🦆"],["حبل",1,"🧶"],["كتاب",3,"📖"]]},
  {join:true, ex:[["تفاحة",0,"🍎"],["كتاب",1,"📖"],["بنت",2,"👧"]]},
  {join:true, ex:[["ثعلب",0,"🦊"],["أثاث",1,"🛋️"],["مثلث",3,"🔺"]]},
@@ -2493,15 +2507,15 @@ const SHAPES=[
  {join:true,ex:[["ضفدع",0,"🐸"],["خضار",1,"🥬"],["بيض",2,"🥚"]]},
  {join:true,ex:[["طائرة",0,"✈️"],["بطة",1,"🦆"],["قط",1,"🐱"]]},
  {join:true,ex:[["ظبي",0,"🦌"],["نظارة",1,"👓"],["حظ",1,"🍀"]]},
- {join:true,ex:[["عنب",0,"🍇"],["ساعة",2,"🕐"],["شارع",3,"🛣️"]]},
- {join:true,ex:[["غيمة",0,"☁️"],["صغير",1,"🐣"],["دماغ",3,"🧠"]]},
+ {join:true,ex:[["عنب",0,"🍇"],["ساعة",2,"⏰"],["شارع",3,"🚗"]]},
+ {join:true,ex:[["غيمة",0,"🌦️"],["صغير",1,"🐣"],["دماغ",3,"🧠"]]},
  {join:true,ex:[["فراشة",0,"🦋"],["تفاح",1,"🍎"],["خروف",3,"🐑"]]},
  {join:true,ex:[["قمر",0,"🌕"],["بقرة",1,"🐄"],["صندوق",4,"📦"]]},
  {join:true,ex:[["كلب",0,"🐶"],["سمكة",2,"🐟"],["ديك",2,"🐓"]]},
  {join:true,ex:[["ليمون",0,"🍋"],["قلم",1,"✏️"],["جمل",2,"🐪"]]},
  {join:true,ex:[["موز",0,"🍌"],["قمر",1,"🌕"],["قلم",2,"✏️"]]},
  {join:true,ex:[["نجمة",0,"⭐"],["عنب",1,"🍇"],["ليمون",4,"🍋"]]},
- {join:true,ex:[["هدية",0,"🎁"],["زهرة",1,"🌸"],["وجه",2,"🙂"]]},
+ {join:true,ex:[["هدية",0,"🎁"],["زهرة",1,"🌸"],["وجه",2,"😊"]]},
  {join:false,ex:[["وردة",0,"🌹"],["موز",1,"🍌"],["دلو",2,"🪣"]]},
  {join:true,ex:[["يد",0,"✋"],["بيت",1,"🏠"],["كرسي",3,"🪑"]]}
 ];
@@ -2517,34 +2531,47 @@ function formInWord(word,k){
 }
 function roundShapes(c){curLetterIdx=c.i;renderStars();renderPath(c,"shapes");saveResume(c,"shapes");
   screenHead("ـبـ أشكال حرف "+c.name,g("شاهد شكل الحرف في الكلمة!","شاهدي شكل الحرف في الكلمة!")+voc()+" 👇");
-  play.appendChild(kokoRow(g("شكل الحرف يتغيّر في الكلمة!","شكل الحرف يتغيّر في الكلمة!"),50));
+  const bubble=kokoRow("شكل حرف "+c.name+" يتغيّر في الكلمة! اضغط أي بطاقة لأسمعك وصفها 👇",50);
+  play.appendChild(bubble);
+  const bubbleText=bubble.querySelector(".kokoBubble");
   const row=document.createElement("div");row.className="shapeRow";
-  const posNames=["أول الكلمة","وسط الكلمة","آخر الكلمة"];
-  const heardShapes=new Set();const shapeBtns=[];
+  const posNames=["أول الكلمة","وسط الكلمة","آخر الكلمة"],posShort=["أول","وسط","آخر"];
+  const heardShapes=new Set();const shapeBtns=[];const shapeData=[];
   const doneShapesBtn=document.createElement("button");doneShapesBtn.className="btn gray";
   iconBtn(doneShapesBtn,"✔️",g("فهمت!","فهمتِ!"));
   const markShapeNext=()=>shapeBtns.forEach((x,k)=>x.classList.toggle("nextAct",!heardShapes.has(k)&&k===Math.min(...[0,1,2].filter(j=>!heardShapes.has(j)))));
+  /* وصف كامل قصير: الموضع + اسم الحرف + الكلمة، نصاً وصوتاً بمقطع الموضع والكلمة المسجل */
+  const descOf=k=>{const d=shapeData[k];return posNames[k]+": حرف "+c.name+" «"+c.l+"» في "+posShort[k]+" كلمة "+d.word+" "+d.em;};
+  const showShape=k=>{ /* كوكو يشير والبطاقة تبرز زاهية أثناء الوصف، ولا تبهت بعد سماعها أبداً */
+    shapeBtns.forEach((x,j)=>x.classList.toggle("speaking",j===k));
+    kokoReact("point");
+    bubbleText.textContent=descOf(k);
+    feedback.textContent=descOf(k);
+    heardShapes.add(k);shapeBtns[k].classList.add("heardShape");markShapeNext();
+    if(heardShapes.size===3){doneShapesBtn.className="btn green pulse";
+      feedback.textContent=praiseText()+g(" سمعتَ الأشكال كلها! اضغط فهمت ✔"," سمعتِ الأشكال كلها! اضغطي فهمت ✔");}
+  };
+  const speakShape=k=>playSeq([[shapeData[k].audioKey||("S"+c.i+"_"+k),descOf(k),
+    ()=>shapeBtns[k]&&shapeBtns[k].classList.remove("speaking"),()=>showShape(k)]]);
   const base=shapeForms(c),odd=[];
   SHAPES[c.i].ex.forEach(([word,hi,em,audioKey],k)=>{
     const form=formInWord(word,hi);if(form!==base[k])odd.push([word,form,base[k]]);
-    const b=document.createElement("button");b.className="shapeCard hubBtn";
-    b.setAttribute("aria-label",posNames[k]+": "+word);
-    b.innerHTML=`<span class="pos">${posNames[k]}</span><span class="form" style="color:${c.color}">${form}</span><span class="em">${em}</span><span class="ex">${word.slice(0,hi)}<b>${word[hi]}</b>${word.slice(hi+1)}</span>`;
-    b.onclick=()=>{playClip(audioKey||("S"+c.i+"_"+k),posNames[k]+": "+word);feedback.textContent=posNames[k]+": "+word+" "+em;
-      heardShapes.add(k);b.classList.add("doneAct");markShapeNext();
-      if(heardShapes.size===3){doneShapesBtn.className="btn green pulse";feedback.textContent=praiseText()+g(" سمعتَ الأشكال كلها! اضغط فهمت ✔"," سمعتِ الأشكال كلها! اضغطي فهمت ✔");}};
+    shapeData.push({word,hi,em,audioKey});
+    const b=document.createElement("button");b.className="shapeCard";
+    b.setAttribute("aria-label",posNames[k]+": حرف "+c.name+" في كلمة "+word);
+    b.innerHTML=`<span class="tick">✅</span><span class="pos">${posNames[k]}</span><span class="form" style="color:${c.color}">${form}</span><span class="em">${em}</span><span class="ex">${word.slice(0,hi)}<b>${word[hi]}</b>${word.slice(hi+1)}</span><span class="desc">حرف ${c.name} في ${posShort[k]} ${word}</span>`;
+    b.onclick=()=>speakShape(k);
     shapeBtns.push(b);row.appendChild(b);
   });
   markShapeNext();
   play.appendChild(row);
   const notes=[];
-  if(!SHAPES[c.i].join)notes.push("🤝 «"+c.l+"» لا يمسك يد ما بعده!");
-  else if(odd.length)notes.push("🤝 هنا لا يمسك الحرف يد جاره!");
-  if(notes.length){
-    const note=document.createElement("div");note.className="noteCard";
-    notes.forEach(t=>{const d=document.createElement("div");d.textContent=t;note.appendChild(d);});
-    play.appendChild(note);
-  }
+  if(!SHAPES[c.i].join)notes.push("🤝 حرف «"+c.l+"» لا يمسك يد الحرف الذي بعده، لذلك يبقى شكله وحده في الكلمة!");
+  else notes.push("🤝 حرف «"+c.l+"» يمسك يد جيرانه، لذلك يتغيّر شكله في أول الكلمة ووسطها وآخرها!");
+  if(odd.length)notes.push("👀 انتبه: في «"+odd[0][0]+"» لا يمسك الحرف يد جاره، فشكله هنا «"+odd[0][1]+"»!");
+  const note=document.createElement("div");note.className="noteCard";
+  notes.forEach(t=>{const d=document.createElement("div");d.textContent=t;note.appendChild(d);});
+  play.appendChild(note);
   doneShapesBtn.onclick=()=>{
     if(heardShapes.size<3){feedback.textContent="👂 "+g("اسمع الأشكال الثلاثة أولاً","اسمعي الأشكال الثلاثة أولاً")+voc()+" 👆";return;}
     awardOnce(c,"shapes");recordAct(c,"shapes");renderStars();celebrate(12);
@@ -2553,9 +2580,15 @@ function roundShapes(c){curLetterIdx=c.i;renderStars();renderPath(c,"shapes");sa
     afterAudio(()=>activityDone(c,"shapes",()=>roundShapes(c)),900);
   };
   controls.appendChild(doneShapesBtn);
-  hearBtn("shapes",g("شاهد شكل الحرف في الكلمة!","شاهدي شكل الحرف في الكلمة!"),false);
+  /* جولة كوكو: تعليمة ثم وصف البطاقات الثلاث بالترتيب مع إبراز كل بطاقة أثناء وصفها */
+  const tour=()=>[["shapes",g("شاهد شكل الحرف في الكلمة!","شاهدي شكل الحرف في الكلمة!"),null,
+      ()=>{bubbleText.textContent="شكل حرف "+c.name+" يتغيّر في الكلمة! اسمع وصف كل بطاقة 👇";kokoReact("point");}]]
+    .concat([0,1,2].map(k=>[shapeData[k].audioKey||("S"+c.i+"_"+k),descOf(k),
+      ()=>shapeBtns[k]&&shapeBtns[k].classList.remove("speaking"),()=>showShape(k)]));
+  const hearEl=hearBtn("shapes",g("شاهد شكل الحرف في الكلمة!","شاهدي شكل الحرف في الكلمة!"),false);
+  hearEl.onclick=()=>playSeq(tour());
   btn("↩️ رجوع","gray",()=>letterHub(c.i));
-  if(interacted)playClip("shapes",g("شاهد شكل الحرف في الكلمة!","شاهدي شكل الحرف في الكلمة!"));
+  if(interacted)playSeq(tour());
 }
 
 /* ===== الحركات القصيرة ===== */
@@ -3355,7 +3388,7 @@ function runSelfTest(){
   T("one champion rule for stages end and cert",withProg({letters:{},unlockAll:true},()=>{const same=()=>{final();const x=play.querySelector(".bigWord").textContent.includes("بطل");showCert();return x===!play.textContent.includes("شهادة تقدّم")?(x?"champ":"progress"):"differ";};fill(stageKeys);const a=same();fill(allKeys);return a==="progress"&&same()==="champ";}));
   T("easy stages: learn, listen, feed",withProg({letters:{},easyMode:true},()=>activeStages().map(x=>x.key).join()==="learn,listen,feed"&&stageNeeded(0,"learn")&&!stageNeeded(0,"pic")&&!stageNeeded(0,"trace")));
   T("stages never enter faded letter",withProg({letters:{},easyMode:true},()=>{fill(EASY_ACTS,2);startStages();return order[idx]===2;}));
-  T("shape note short when odd form",LETTERS.every(c=>{roundShapes(c);const note=(play.querySelector(".noteCard")||{}).textContent||"";const odd=SHAPES[c.i].ex.some(([w,pp],k)=>formInWord(w,pp)!==shapeForms(c)[k]);return note.length<=42&&(!odd||note.length>0);}));
+  T("v24 shape note complete all letters",LETTERS.every(c=>{roundShapes(c);const note=(play.querySelector(".noteCard")||{}).textContent||"";return note.includes("يمسك يد")&&note.length>30&&note.length<=170;}));
 
   /* v17 A1: ألعاب جانبية لا تدخل ولا تنطق باهتاً منجزاً للطفل */
   T("A1 seq pool excludes done",withProg({letters:{},unlockAll:true},()=>{fill(allKeys,2);[2,3,4,5].forEach(i=>lp(i).act.learn=1);return seqPool().every(c=>!letterDone(c))&&seqPool().length===4;}));
@@ -3387,6 +3420,16 @@ function runSelfTest(){
   T("match pair ok",lb.classList.contains("ok")&&!lp(1).act.match);
   [...document.querySelectorAll(".matchCol")[0].children].filter(x=>!x.disabled).forEach(x=>{x.click();document.querySelectorAll(".matchCol")[1].querySelector('[data-i="'+x.dataset.i+'"]').click();});
   T("match board records only its letter",!!lp(1).act.match);
+  /* v24 أشكال زاهية: السماع لا يبهت البطاقة، والوصف كامل، والجولة تبرز بالترتيب */
+  roundShapes(LETTERS[0]);
+  const shapeCards=[...document.querySelectorAll(".shapeCard")];
+  T("v24 shapes cards vivid desc",shapeCards.length===3&&shapeCards.every(b=>!b.classList.contains("doneAct")&&b.querySelector(".desc")&&b.querySelector(".ex b")));
+  T("v24 shapes desc complete",shapeCards[0].textContent.includes("حرف ألف في أول أسد")&&shapeCards[1].textContent.includes("حرف ألف في وسط رأس")&&shapeCards[2].textContent.includes("حرف ألف في آخر نبأ"));
+  shapeCards.forEach(b=>b.click());
+  T("v24 shapes heard stays vivid",shapeCards.every(b=>b.classList.contains("heardShape")&&!b.classList.contains("doneAct")));
+  T("v24 shapes joining note complete",document.querySelector(".noteCard").textContent.includes("لا يمسك يد الحرف الذي بعده"));
+  roundShapes(LETTERS[1]);
+  T("v24 shapes joiner note",document.querySelector(".noteCard").textContent.includes("يمسك يد جيرانه"));
   freeMode=true;freeIdx=2;freeStage(2,3);
   trace.strokes=GUIDES[2].paths.map(p=>resampleStroke(smoothPath(p),16));checkTrace();
   T("trace ta missing dots feedback",feedback.textContent.includes("النقطتين")&&!trace.done);
