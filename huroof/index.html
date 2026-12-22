@@ -468,6 +468,154 @@
     #play.tracePlay .lvlRow{grid-column:2;grid-row:1;align-self:end;margin:0;flex-wrap:wrap}
     #play.tracePlay #traceReport{grid-column:2;grid-row:2;align-self:start;margin:0;font-size:14px}
   }
+
+  /* ===== v17: نبض واحد، باهت واضح، أزرار طفل كبيرة وكبير صغير، كوكو حي، أفقي وشهادة ===== */
+  .btn{min-height:72px;min-width:92px}
+  .btn .ic{font-size:clamp(36px,6.4vh,42px)}
+  .btn:active{transform:translateY(4px) scale(.94);box-shadow:0 1px 0 rgba(0,0,0,.25);filter:brightness(1.12)}
+  .hubBtn:active,.choice:active,.mapBtn:active,.shapeCard:active,.harBtn:active,.matchBtn:active,.orderBtn:active,.memCard:active,.genderCard:active{transform:scale(.93);filter:brightness(1.1)}
+  .choice,.matchBtn,.shapeCard,.harBtn{min-height:72px}
+  .hubBtn .ic{font-size:clamp(36px,6vh,44px)}
+  /* نبض واحد فقط في الشاشة: الباقي إبراز ثابت بلا حركة */
+  .hubBtn.nextAct,#pathBar .step.cur,.mapBtn.resumeHere{animation:none}
+  .btn.mic.listening{animation:none;transform:scale(1.05)}
+  /* المنجز الباهت: رمادي كامل وشفافية .45 وعلامة ✔، يختلف عن المقفل 🔒 والزاهي */
+  .mapBtn.done{opacity:.45;filter:grayscale(1);cursor:not-allowed}
+  .hubBtn.doneAct{opacity:.45;filter:grayscale(1)}
+  .mapBtn.locked{opacity:.55;filter:grayscale(.85)}
+  /* أزرار الكبير: أصغر وباهتة في الركن، لا تنافس أزرار الطفل */
+  .btn.adultSmall{min-height:44px;min-width:0;padding:3px 14px;background:#e2e8f0;color:#475569;box-shadow:0 3px 0 #94a3b8;opacity:.9}
+  .btn.adultSmall .ic{font-size:20px}
+  .btn.adultSmall .lb{font-size:13px}
+  #genderSwitch,#muteBtn{opacity:.85;font-size:13px;padding:3px 10px}
+  .skipNameBtn{font-size:14px;padding:4px 16px;opacity:.85;border-color:#cbd5e1;color:#64748b}
+  .lvlBtn{min-height:40px;font-size:14px;padding:3px 12px;opacity:.9}
+  #controls.mapControls .btn{min-height:72px}
+  #controls.mapControls .btn .ic{font-size:36px}
+  #controls.mapControls .btn.adultSmall{min-height:44px;align-self:center}
+  #controls.mapControls .btn.adultSmall .ic{font-size:20px}
+  .btn:disabled{opacity:.45;filter:grayscale(.8);cursor:not-allowed}
+  /* كوكو حي: رمش وقفزة هادئة ورفرفة واتجاه، لا يحجب أبداً */
+  #kokoMini{pointer-events:none;animation:kokoIdle 3.4s ease-in-out infinite}
+  #kokoMini.cheer{animation:kokoCheer .7s ease-in-out 3}
+  #kokoMini.think{animation:kokoThink 1s ease-in-out 2}
+  #kokoMini.celebrate{animation:kokoCelebrate .55s ease-in-out 5}
+  #kokoMini.point{animation:kokoPoint .8s ease-in-out 3}
+  #kokoMini.point svg{transform:scaleX(-1)}
+  @keyframes kokoIdle{0%,72%,100%{transform:translateY(0)}82%{transform:translateY(-5px) rotate(-2deg)}92%{transform:translateY(0) rotate(1deg)}}
+  @keyframes kokoPoint{50%{transform:translateX(-6px) rotate(-5deg)}}
+  .kokoSvg{pointer-events:none}
+  .kokoEye{transform-box:fill-box;transform-origin:center;animation:kokoBlink 4.2s ease-in-out infinite}
+  @keyframes kokoBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+  .kokoWing{transform-box:fill-box;transform-origin:85% 15%}
+  #kokoMini.cheer .kokoWing,#kokoMini.celebrate .kokoWing,#kokoMini.point .kokoWing{animation:kokoFlap .45s ease-in-out infinite alternate}
+  @keyframes kokoFlap{from{transform:rotate(0)}to{transform:rotate(-24deg)}}
+  body.muted #kokoMini,body.muted .kokoSvg,body.muted .kokoEye,body.muted .kokoWing{animation:none!important}
+  /* شهادة تناسب شاشة واحدة */
+  .scrollBox{overflow-y:auto}
+  .certCard{padding:10px 14px}
+  .certCard .kokoSvg{width:min(64px,11vh);height:auto}
+  .certCard h2{font-size:clamp(21px,4.4vh,32px)}
+  .certName{font-size:clamp(26px,5.4vh,40px)}
+  .certStars{font-size:clamp(17px,3.8vh,26px)}
+  .chip{font-size:clamp(15px,3.2vh,22px);padding:1px 10px}
+  .chipRow{margin:3px 0;gap:4px}
+  @media (orientation:landscape){
+    .hubGrid{grid-template-columns:repeat(4,1fr)}
+    .hubBtn .ic{font-size:36px}
+    .hubBtn .lb{font-size:12px}
+    .mapGrid{grid-auto-rows:64px}
+    .btn{min-height:64px}
+    #controls.mapControls .btn{min-height:64px}
+    #controls.mapControls .btn .ic{font-size:32px}
+    .certCard{padding:6px 12px}
+    .certCard .kokoSvg{width:40px}
+    .certCard h2{font-size:20px}
+    .certName{font-size:24px}
+    .certStars{font-size:16px}
+    .certCard p{margin:2px 0!important;font-size:14px}
+    .chip{font-size:14px;padding:0 8px;border-width:2px}
+    #finalEmoji{font-size:min(10vh,18vw)}
+    .bigCard{padding:4px 10px}
+    #play.tracePlay #traceReport{overflow-y:auto;max-height:100%}
+  }
+  @media (orientation:landscape) and (max-height:420px){
+    #stars{min-height:30px;font-size:18px}
+    #prompt{font-size:16px}
+    .btn{min-height:60px;padding:2px 14px}
+    .btn .ic{font-size:30px}
+    #controls.mapControls .btn{min-height:60px}
+    #controls.mapControls .btn .ic{font-size:28px}
+    .hubBtn .ic{font-size:32px}
+  }
+
+  /* v17.1 إصلاح قص من الصور */
+  .btn .ic{line-height:1;height:40px;display:flex;align-items:center}
+  .btn .lb{line-height:1.15}
+  #controls .btn{min-width:78px;padding:4px 10px}
+  #controls.mapControls .btn{height:72px;overflow:hidden}
+  .hubBtn .ic{font-size:34px;line-height:1.1}
+  .hubBtn .lb{font-size:14px;line-height:1.15}
+  #pathBar .step{font-size:15px;line-height:1}
+  #play.mapPlay>:first-child,#play.tracePlay>:first-child{margin-top:0}
+  #play.tracePlay #traceReport{width:auto}
+  .certCard .sub{display:none}
+  .certDate{font-size:13px;color:#666;margin:2px 0 0;font-weight:700}
+  .certCard .kokoSvg{width:46px}
+  .certCard h2{font-size:24px}
+  .certName{font-size:30px}
+  .certStars{font-size:19px}
+  .certCard p{margin:3px 0 1px!important;font-size:15px}
+  .chip{font-size:16px}
+  @media (orientation:landscape){
+    .hubBtn .ic{font-size:30px}
+    .hubBtn .lb{font-size:12px}
+    #controls.mapControls .btn{height:60px}
+    .btn .ic{height:32px}
+    .certCard .kokoSvg{width:32px}
+    .certCard h2{font-size:19px}
+    .certName{font-size:23px}
+    .certStars{font-size:16px}
+    .certCard p{font-size:13px}
+    .chip{font-size:14px}
+    #pathBar .step{width:28px;height:28px;font-size:13px}
+  }
+
+  /* v17.2 شهادة وملصقات خريطة */
+  .btn.adultSmall .ic{height:22px}
+  #controls.mapControls .btn.adultSmall{height:48px}
+  #controls.mapControls .btn .lb{white-space:nowrap;font-size:13px}
+  .certCard .kokoSvg{width:38px}
+  .certCard h2{font-size:22px}
+  .certName{font-size:28px}
+  .certStars{font-size:18px}
+  @media (orientation:landscape){
+    #controls.mapControls .btn{min-width:96px}
+    .certCard{padding:4px 12px}
+    .certCard .kokoSvg{width:24px}
+    .certCard h2{font-size:17px}
+    .certName{font-size:20px;line-height:1.2}
+    .certStars{font-size:14px}
+    .certCard p{font-size:12px;margin:1px 0!important}
+    .chip{font-size:13px;padding:0 7px}
+    .certDate{font-size:11px}
+  }
+
+  /* v17.3 أشكال أفقي وشهادة كاملة */
+  @media (orientation:landscape) and (max-height:460px){
+    .kokoRow{display:none}
+    .shapeCard .pos{font-size:13px}
+    .shapeCard .form{font-size:min(8vh,14vw);line-height:1.15}
+    .shapeCard .em{font-size:min(4vh,8vw)}
+    .shapeCard .ex{font-size:18px}
+    .harBtn .snd{font-size:min(8vh,14vw)}
+    .harBtn .em{font-size:min(4vh,8vw)}
+    .harBtn .ex{font-size:18px}
+  }
+
+  @media (orientation:landscape) and (max-height:460px){
+    .certCard p:not(.certDate){display:none}
+  }
 </style>
 </head>
 <body>
@@ -486,7 +634,7 @@
   <div id="controls"></div>
 </div>
 
-<script src="audio-core.js?v=16"></script>
+<script src="audio-core.js?v=17"></script>
 <script>
 "use strict";
 const AUDIO=window.KOKO_AUDIO||{};
@@ -552,6 +700,7 @@ function applyGender(){
   else sw.style.display="none";
 }
 function chooseGender(){
+  adultReview=false;
   play.classList.remove("mapPlay","tracePlay");
   pageId++;stopAudio();
   stopMic();roundId++;
@@ -617,6 +766,13 @@ const STAGES=[
  {key:"let",  label:"⭐ المرحلة ٣: اختر الحرف"},
  {key:"trace",label:"⭐ المرحلة ٤: ارسم الحرف"}
 ];
+/* الوضع السهل: مراحل من أنشطته ذات النجوم نفسها، فلا مرحلة بلا نجمة ولا نجمة بلا طريق */
+const EASY_STAGES=[
+ {key:"learn",label:"⭐ المرحلة ١: تعرّف على الحرف"},
+ {key:"listen",label:"⭐ المرحلة ٢: اسمع واختر"},
+ {key:"feed",label:"⭐ المرحلة ٣: أطعم كوكو"}
+];
+function activeStages(){return (typeof prog!=="undefined"&&prog.easyMode)?EASY_STAGES:STAGES;}
 let stage=0, idx=0, stars=0, locked=false, order=[], interacted=false, roundId=0, micAwarded=false;
 const $=id=>document.getElementById(id);
 const play=$("play"), feedback=$("feedback"), controls=$("controls");
@@ -629,11 +785,11 @@ let curAudio=null,playSeqId=0,pageId=0;
 /* مؤقّت مرتبط بالشاشة الحالية: أي تنقّل يزيد pageId فيُلغى المؤقّت ولا يخطف الطفل من شاشته */
 function later(fn,ms){const p=pageId;return setTimeout(()=>{if(p===pageId)fn();},ms);}
 let muted=false;try{muted=localStorage.getItem("kokoMuted")==="1";}catch(e){}
-function renderMute(){const b=$("muteBtn");if(!b)return;b.textContent=muted?"🔇 مكتوم":"🔊 الصوت";b.setAttribute("aria-label",muted?"تشغيل الصوت":"كتم الصوت");b.setAttribute("aria-pressed",muted?"true":"false");}
+function renderMute(){try{document.body.classList.toggle("muted",muted);}catch(e){}const b=$("muteBtn");if(!b)return;b.textContent=muted?"🔇 مكتوم":"🔊 الصوت";b.setAttribute("aria-label",muted?"تشغيل الصوت":"كتم الصوت");b.setAttribute("aria-pressed",muted?"true":"false");}
 function setMuted(v){muted=!!v;try{localStorage.setItem("kokoMuted",muted?"1":"0");}catch(e){}if(muted)stopAudio();if(curAudio)try{curAudio.muted=muted;}catch(e){}renderMute();}
 function stopAudio(){playSeqId++;if(curAudio){try{curAudio.pause();curAudio.onended=null;curAudio.onerror=null;}catch(e){}}}
 /* غيّر الرقم هنا وفي وسم audio-core وفي sw.js عند تغيير ملفات الصوت */
-const AUDIO_V="?v=16";
+const AUDIO_V="?v=17";
 const audioGroupState={};
 function audioGroupForKey(key){
   const mm=String(key).match(/^(?:L|H|S|QP|QL|QD)(\d+)/);
@@ -675,6 +831,9 @@ function unlockAudio(){
   }catch(e){}
 }
 document.addEventListener("pointerdown",unlockAudio,{once:true});
+/* صوت كوكو الشخصية مختلف عن صوت التعليمات: +٣ أنصاف نغمة بتسريع بلا حفظ حدة، والتعليمات والحروف والكلمات والأسماء بسرعتها الأصلية */
+const KOKO_CHAR_KEYS=new Set(["koko","ahlan","next","praise1","praise2","praise3","tryagain","resume","final","badge","drawn"]);
+function clipRate(key){const base=String(key||"").replace(/_f$/,"");return KOKO_CHAR_KEYS.has(base)?Math.pow(2,3/12):1;}
 function playClip(key,fallbackText,done,seqId,triedLoad){
   const mySeq=seqId===undefined?++playSeqId:seqId;
   const myPage=pageId;
@@ -698,7 +857,7 @@ function playClip(key,fallbackText,done,seqId,triedLoad){
   try{
     if(!curAudio)curAudio=new Audio();
     const a=curAudio;
-    a.pause();a.volume=1;a.muted=muted;a.src=src;
+    a.pause();a.volume=1;a.muted=muted;a.src=src;a.playbackRate=clipRate(key);try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false;}catch(e){}
     let finished=false,timer=null;
     const fin=()=>{if(finished)return;finished=true;clearTimeout(timer);
       if(done&&mySeq===playSeqId&&myPage===pageId)done();};
@@ -789,7 +948,7 @@ function stopMic(silent){
   if(!silent)micSay("");
 }
 function micUnsupported(){
-  micSay("🎤 للكبير: سماع الطفل يحتاج متصفحاً يدعم التعرف على الكلام (مثل كروم) وإنترنت وإذن ميكروفون. اللعبة تعمل عادياً بدونه.");
+  micSay(""); /* تفاصيل الميكروفون للكبير فقط، لا تظهر للطفل */
   feedback.textContent=g("العب بالضغط والرسم 🌸","العبي بالضغط والرسم 🌸");
 }
 function micAllowed(){try{return localStorage.getItem("kokoMicConsentV2")==="1";}catch(e){return false;}}
@@ -800,7 +959,7 @@ function micConsent(c){
   screenHead("🎤 للكبير: خصوصية الميكروفون","");
   const box=document.createElement("div");box.className="noteCard";
   box.style.textAlign="right";
-  box.innerHTML="🎤 <b>تنبيه للوالد:</b> عند الضغط على الميكروفون يُرسل المتصفح صوت الطفل إلى خدمة التعرف على الكلام التابعة له لمعالجته (مثل جوجل في كروم وأبل في سفاري)، ولا تحفظه اللعبة. يمكن إيقافه لاحقاً من شاشة «للكبير». بقية اللعبة تعمل على الجهاز بلا إرسال. هل توافق على تفعيل الميكروفون؟";
+  box.innerHTML="🎤 <b>تنبيه للوالد:</b> عند الضغط على الميكروفون قد يُرسل المتصفح صوت الطفل، وقد يُعالج لدى مزوّد خدمة التعرف على الكلام التابع للمتصفح (مثل جوجل في كروم وأبل في سفاري)، ولا تحفظه اللعبة ولا تتحكم بمعالجة المزوّد. يمكن إيقافه لاحقاً من شاشة «للكبير». بقية اللعبة تعمل على الجهاز بلا إرسال. هل توافق على تفعيل الميكروفون؟";
   play.appendChild(box);
   btn("✔ أوافق، فعّل الميكروفون","green",()=>{
     setMicAllowed(true);
@@ -902,7 +1061,7 @@ function awardOnce(c,key){
   curLetterIdx=c.i;renderStars();
 }
 function renderProgress(){
-  const total=STAGES.length*Math.max(1,order.length), done=stage*order.length+idx;
+  const total=activeStages().length*Math.max(1,order.length), done=stage*order.length+idx;
   $("bar").style.width=(done/total*100)+"%";
 }
 function celebrate(n){
@@ -930,35 +1089,37 @@ function start(){
 }
 function current(){return LETTERS[order[idx]];}
 /* تقدّم المراحل نقي قابل للاختبار: يتخطى المنجز، وتخطي الرسم لا يوقف الرحلة */
-function stageAdvance(st,ix,ord,isDone){
+function stageAdvance(st,ix,ord,isDone,stages){
+  stages=stages||STAGES;
   do{
     st++;
-    if(st>=STAGES.length){st=0;ix++;}
+    if(st>=stages.length){st=0;ix++;}
     if(ix>=ord.length)return null;
-  }while(isDone(ord[ix],STAGES[st].key));
+  }while(isDone(ord[ix],stages[st].key));
   return [st,ix];
 }
 function next(){
   if(freeMode){locked=false;letterHub(freeIdx);return;}
   /* حرف واحد كاملاً ثم الحرف التالي: تعرّف ← صورة ← حرف ← ارسم، عبر الحروف الـ28 كلها */
-  const adv=stageAdvance(stage,idx,order,(li,key)=>!stageNeeded(li,key));
+  const adv=stageAdvance(stage,idx,order,(li,key)=>!stageNeeded(li,key),activeStages());
   if(!adv)return final();
   [stage,idx]=adv;
   locked=false;renderRound();
 }
 /* الوضع السهل: استماع وضغط بخيارات أقل، بلا رسم. والحرف الباهت لا تدخله المراحل إلا في مراجعة الكبير */
-function stageAllowed(key){return !prog.easyMode||key!=="trace";}
+function stageAllowed(key){return activeStages().some(x=>x.key===key);}
 function stageTodo(i,key){return stageAllowed(key)&&!lp(i).act[key]&&!letterDone(LETTERS[i]);}
 function stageNeeded(i,key){return adultReview?stageAllowed(key):stageTodo(i,key);}
-function stagesLeft(){return LETTERS.filter(c=>STAGES.some(s=>stageTodo(c.i,s.key))).length;}
+function stagesLeft(){return LETTERS.filter(c=>activeStages().some(s=>stageTodo(c.i,s.key))).length;}
 /* معيار واحد للقب البطل في نهاية المراحل وفي الشهادة: ثلاث نجوم لكل حرف */
 function isChampion(){return masteredLetters().length===LETTERS.length;}
 function startStages(){
   freeMode=false;locked=false;order=LETTERS.map(c=>c.i); /* المراحل رحلة الـ28، لا مجموعة الخريطة المفتوحة فقط */
   stage=0;idx=0;
   let found=adultReview;
-  outer:for(let li=0;li<order.length;li++)for(let st=0;st<STAGES.length;st++){
-    if(stageTodo(order[li],STAGES[st].key)){idx=li;stage=st;found=true;break outer;}
+  const stages=activeStages();
+  outer:for(let li=0;li<order.length;li++)for(let st=0;st<stages.length;st++){
+    if(stageTodo(order[li],stages[st].key)){idx=li;stage=st;found=true;break outer;}
   }
   if(!found)return final();
   renderRound();
@@ -968,22 +1129,21 @@ function renderRound(){
   pageId++;stopAudio();stopGuideAnim();
   stopMic();roundId++;micAwarded=false;micBtnEl=null;
   renderProgress();feedback.textContent="";controls.innerHTML="";controls.classList.remove("mapControls");play.innerHTML="";
-  if(stage>=STAGES.length)return final();
-  $("stageLabel").textContent=[
-    g("⭐ المرحلة ١: تعرّف على الحرف","⭐ المرحلة ١: تعرّفي على الحرف"),
-    g("⭐ المرحلة ٢: اختر الصورة","⭐ المرحلة ٢: اختاري الصورة"),
-    g("⭐ المرحلة ٣: اختر الحرف","⭐ المرحلة ٣: اختاري الحرف"),
-    g("⭐ المرحلة ٤: ارسم الحرف","⭐ المرحلة ٤: ارسمي الحرف")][stage];
-  const c=current(), key=STAGES[stage].key;
+  const stages=activeStages();
+  if(stage>=stages.length)return final();
+  const c=current(), key=stages[stage].key;
+  $("stageLabel").textContent=stages[stage].label;
   curLetterIdx=c.i;renderStars();renderPath(c,key);saveResume(c,key);
   if(key==="learn")return roundLearn(c);
   if(key==="pic")return roundChoose(c,true);
   if(key==="let")return roundChoose(c,false);
+  if(key==="listen")return roundListen(c,true);
+  if(key==="feed")return roundFeed(c,true);
   return roundTrace(c);
 }
 function iconBtn(b,icon,label){b.innerHTML='<span class="ic" aria-hidden="true">'+icon+'</span><span class="lb">'+label+'</span>';b.setAttribute("aria-label",label);return b;}
-function hearBtn(key,text){
-  const b=document.createElement("button");b.className="btn blue hear pulse";iconBtn(b,"🔊",g("اسمع","اسمعي"));
+function hearBtn(key,text,pulse){
+  const b=document.createElement("button");b.className="btn blue hear"+(pulse===false?"":" pulse");iconBtn(b,"🔊",g("اسمع","اسمعي"));
   b.onclick=()=>playClip(key,text);controls.appendChild(b);return b;
 }
 function roundLearn(c){
@@ -1006,11 +1166,10 @@ function roundLearn(c){
   if(interacted)playClip("L"+c.i,c.name+"... "+c.word);
 }
 function optionsFor(c){
-  let pool=unlockedLetters().filter(x=>x.i!==c.i);
-  if(pool.length<2)pool=LETTERS.filter(x=>x.i!==c.i);
-  const sim=(SIMILAR[c.i]||[]).map(i=>LETTERS[i]).filter(x=>x&&letterUnlocked(x.i));
+  const pool=childPool(c.i);
+  const sim=(SIMILAR[c.i]||[]).map(i=>LETTERS[i]).filter(x=>x&&pool.includes(x));
   const others=[];
-  const want=prog.easyMode?1:2;
+  const want=Math.min(prog.easyMode?1:2,pool.length);
   if(groupOf(c.i)>=2&&sim.length&&want>1)others.push(shuffle(sim)[0]);
   shuffle(pool).forEach(x=>{if(others.length<want&&!others.includes(x))others.push(x);});
   return shuffle([c,...others.slice(0,want)]);
@@ -1164,11 +1323,11 @@ function roundTrace(c){
   clear.onclick=()=>{if(trace.done)return;trace.strokes=[];trace.highlightDots=false;feedback.textContent="";if(trace.level<2)startGuideAnim();else{stopGuideAnim();trace.animStatic=false;drawGhost();}};
   const check=document.createElement("button");check.className="btn green pulse";iconBtn(check,"✔️","أنهيت!");
   check.onclick=checkTrace;
-  const skip=document.createElement("button");skip.className="btn gray";iconBtn(skip,"⏭️",g("تخطَّ","تخطَّي"));
+  const skip=document.createElement("button");skip.className="btn gray adultSmall";iconBtn(skip,"⏭️",g("تخطَّ","تخطَّي"));
   skip.onclick=()=>{if(!trace.done){stopGuideAnim();trace.done=true;next();}};
   controls.append(check,replay,clear,skip);
   if(freeMode)btn("↩️ رجوع","blue",()=>letterHub(c.i));
-  hearBtn("QD"+c.i,g("ارسم حرف ","ارسمي حرف ")+c.name);
+  hearBtn("QD"+c.i,g("ارسم حرف ","ارسمي حرف ")+c.name,false);
   if(interacted)playClip("QD"+c.i,g("ارسم حرف ","ارسمي حرف ")+c.name);
 }
 function ghostPath(ctx,c){
@@ -1520,15 +1679,17 @@ function final(){
     <div class="finalLetters">${LETTERS.filter(x=>champ||actCount(x.i)>0).map(x=>x.l).join(" ")}</div>
   </div>`;
   feedback.textContent=praiseText();
-  celebrate(champ?40:16);playSeq(!champ?praiseSeq():[["final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف")],["@name",childName?"مبروك يا "+childName+"!":""]]);
-  const again=document.createElement("button");again.className=left?"btn green pulse":"btn gray";iconBtn(again,left?"▶️":"👨‍👩‍👧",left?g("أكمل المراحل","أكملي المراحل"):"إعادة مع الكبير");
-  /* الإعادة تدخل حروفاً باهتة، فهي مراجعة يفتحها الكبير لا الطفل وحده */
-  again.onclick=left?startStages:()=>adultGate(()=>{adultReview=true;startStages();},final);controls.appendChild(again);
+  celebrate(champ?40:16);
+  playSeq(champ?[["final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف")],["@name",childName?"مبروك يا "+childName+"!":""],["badge",g("مبروك! حصلت على شارة جديدة!","مبروك! حصلتِ على شارة جديدة!")]]
+    :praiseSeq(left?[["resume",g("أكمل من هنا!","أكملي من هنا!")]]:[["next","التالي!"]]));
+  const again=document.createElement("button");again.className=left?"btn green pulse":(champ?"btn gray adultSmall":"btn blue");iconBtn(again,left?"▶️":champ?"👨‍👩‍👧":"⭐",left?g("أكمل المراحل","أكملي المراحل"):champ?"إعادة مع الكبير":g("أكمل النجوم","أكملي النجوم"));
+  /* الإعادة تدخل حروفاً باهتة، فهي مراجعة يفتحها الكبير لا الطفل وحده؛ وجمع النجوم من الخريطة للطفل */
+  again.onclick=left?()=>{adultReview=false;startStages();}:champ?()=>adultGate(()=>{adultReview=true;startStages();},final):showMap;controls.appendChild(again);
   const cert=document.createElement("button");cert.className="btn blue";iconBtn(cert,"🏅","شهادتي");
   cert.onclick=showCert;controls.appendChild(cert);
-  const mapB=document.createElement("button");mapB.className=left?"btn blue":"btn green pulse";iconBtn(mapB,"🗺️","الخريطة");
+  const mapB=document.createElement("button");mapB.className=left?"btn blue":champ?"btn green pulse":"btn blue";iconBtn(mapB,"🗺️","الخريطة");
   mapB.onclick=showMap;controls.appendChild(mapB);
-  if(champ)hearBtn("final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف"));
+  if(champ)hearBtn("final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف"),false);
 }
 
 /* ===== لعبة كوكو للحروف الهجائية: تقدم محلي وخريطة وأنشطة ===== */
@@ -1630,8 +1791,8 @@ function kokoSVG(size,mood){
     ? '<path d="M86 30 Q106 34 99 48 Q90 56 83 46Z" fill="#f4841f"/><path d="M84 46 Q96 52 87 62 Q81 58 82 50Z" fill="#e76f51"/>'
     : '<path d="M86 32 Q104 36 98 48 Q90 54 84 46Z" fill="#f4841f"/><path d="M84 46 Q94 50 88 58 Q82 56 82 50Z" fill="#e76f51"/>';
   const wing = (mood==="cheer"||mood==="celebrate")
-    ? '<path d="M42 62 Q14 44 16 24 Q38 34 50 56Z" fill="#1c6e28"/>'
-    : '<path d="M40 58 Q22 78 38 96 Q52 84 52 64Z" fill="#1c6e28"/>';
+    ? '<path class="kokoWing" d="M42 62 Q14 44 16 24 Q38 34 50 56Z" fill="#1c6e28"/>'
+    : '<path class="kokoWing" d="M40 58 Q22 78 38 96 Q52 84 52 64Z" fill="#1c6e28"/>';
   const hat = mood==="celebrate"
     ? '<path d="M50 16 L66 -6 L78 14Z" fill="#ff6b9d"/><circle cx="66" cy="-6" r="5" fill="#ffb703"/>'
     : '<path d="M52 14 Q48 2 38 4 Q48 10 48 18Z" fill="#e63946"/><path d="M62 11 Q62 0 52 0 Q60 7 58 15Z" fill="#ffb703"/>';
@@ -1644,7 +1805,7 @@ function kokoSVG(size,mood){
   <circle cx="64" cy="36" r="26" fill="#3cb54a"/>
   ${hat}
   ${beak}
-  ${eyes}
+  <g class="kokoEye">${eyes}</g>
   <circle cx="52" cy="46" r="6" fill="#ff9fb2" opacity=".8"/>
   </svg>`;
 }
@@ -1687,10 +1848,18 @@ function mapProgressBar(){$("bar").style.width=(totalLetterStars()/(LETTERS.leng
 function scrollMapTo(i){
   const b=document.querySelectorAll(".mapBtn")[i];if(!b)return;
   const reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  setTimeout(()=>{try{b.scrollIntoView({block:"center",behavior:reduced?"auto":"smooth"});}catch(e){b.scrollIntoView();}},60);
+  setTimeout(()=>{try{
+    const pr=play.getBoundingClientRect(),br=b.getBoundingClientRect();
+    if(br.top>=pr.top&&br.bottom<=pr.bottom)return; if(b.offsetTop-play.offsetTop<play.clientHeight*0.9)return; /* ظاهر أو قريب من الأعلى: لا تمرير يقص ما فوقه */
+    b.scrollIntoView({block:"center",behavior:reduced?"auto":"smooth"});
+  }catch(e){b.scrollIntoView();}},60);
 }
 let adultReview=false;
 function letterDone(c){return nextPathKey(c)===null;}
+/* الباهت المنجز لا يدخل لعبة جانبية ولا يُنطق للطفل؛ في مراجعة الكبير فقط يدخل */
+function childPool(excludeI){
+  return unlockedLetters().filter(x=>x.i!==excludeI&&(adultReview||!letterDone(x)));
+}
 function guideToNextLetter(fromI){
   const nxt=LETTERS.filter(x=>letterUnlocked(x.i)&&!letterDone(x))
     .sort((a,b)=>((a.i-fromI+28)%28)-((b.i-fromI+28)%28))[0];
@@ -1698,17 +1867,17 @@ function guideToNextLetter(fromI){
   document.querySelectorAll(".mapBtn").forEach((b,k)=>b.classList.toggle("resumeHere",k===nxt.i));
   scrollMapTo(nxt.i); /* الخريطة تُمرَّر، فلا يبقى الحرف التالي خارج الشاشة */
   feedback.textContent="⭐ "+g("أحسنتَ! هيّا إلى حرف جديد يا بطل!","أحسنتِ! هيّا إلى حرف جديد يا بطلة!")+voc()+" 👇";
-  kokoReact("cheer");
+  kokoReact("point");
   playSeq([["next","التالي!"],["@name",childName?"يا "+childName+"!":""]]);
 }
 /* المراجعة لحرف واحد في كل مرة: تنتهي بالعودة إلى الخريطة، فلا تبقى مفتوحة للطفل */
 function showMap(review){
   adultReview=review===true;
   freeMode=false;curLetterIdx=null;adultUnlocked=false;renderPath(null);renderStars();
-  screenHead("🗺️ خريطة الحروف",g("اختر حرفاً وابدأ اللعب","اختري حرفاً وابدئي اللعب")+voc()+" 👇");
+  screenHead(adultReview?"👨‍👩‍👧 مراجعة الكبير":"🗺️ خريطة الحروف",adultReview?"اختر حرفاً باهتاً لمراجعته، أو اخرج من المراجعة":g("اختر حرفاً وابدأ اللعب","اختري حرفاً وابدئي اللعب")+voc()+" 👇");
   play.classList.add("mapPlay");
   renderStars();mapProgressBar();kokoReact();
-  play.appendChild(kokoRow(childName?("أهلاً يا "+esc(childName)+"! 🦜 "+g("اختر حرفاً يا بطل!","اختري حرفاً يا بطلة!")):g("أنا كوكو! 🦜 اختر حرفاً يا بطل!","أنا كوكو! 🦜 اختري حرفاً يا بطلة!"),42));
+  play.appendChild(kokoRow(adultReview?"👨‍👩‍👧 مراجعة الكبير: الحروف الباهتة فقط":childName?("أهلاً يا "+esc(childName)+"! 🦜 "+g("اختر حرفاً يا بطل!","اختري حرفاً يا بطلة!")):g("أنا كوكو! 🦜 اختر حرفاً يا بطل!","أنا كوكو! 🦜 اختري حرفاً يا بطلة!"),42));
   const grow=document.createElement("div");grow.className="groupRow";
   GROUPS.forEach((gr,gi)=>{
     const chip=document.createElement("span");
@@ -1726,7 +1895,7 @@ function showMap(review){
     const b=document.createElement("button");
     const resume=resumeOnce;
     b.className="mapBtn g"+groupOf(c.i)+(letterDone(c)?" done":"")+(open?"":" locked")+(resume&&resume.i===c.i&&!letterDone(c)?" resumeHere":"");
-    b.setAttribute("aria-label","حرف "+c.name+(open?"، "+starsFor(c.i)+" من ٣ نجوم":"، مقفل، أكمل المجموعة قبله"));
+    b.setAttribute("aria-label","حرف "+c.name+(letterDone(c)?", منجز ✔":open?"، "+starsFor(c.i)+" من ٣ نجوم":"، مقفل، أكمل المجموعة قبله"));
     b.innerHTML=`<span class="ml" style="color:${c.color}">${open?c.l:"🔒"}</span><span class="me">${c.em}</span><span class="ms">${starStr(starsFor(c.i))}${starsFor(c.i)>=3?" ✔":""}</span>`;
     b.onclick=()=>{
       if(!open){
@@ -1740,32 +1909,40 @@ function showMap(review){
     grid.appendChild(b);
   });
   play.appendChild(grid);
+  let resume=null;
+  if(adultReview){
+    /* مراجعة الكبير: شبكة الحروف وزر الخروج فقط، لا أزرار طفل تتسرب معها */
+    btn("↩️ خروج من المراجعة","gray adultSmall",showMap);
+  }else{
   const resumeRaw=loadResume();
-  const resume=(resumeRaw&&!letterDone(LETTERS[resumeRaw.i])&&!(resumeRaw.key&&pathStepDone(LETTERS[resumeRaw.i],resumeRaw.key)))?resumeRaw:null; /* استئناف قديم لا يدخل باهتاً منجزاً */
+  resume=(resumeRaw&&!letterDone(LETTERS[resumeRaw.i])&&!(resumeRaw.key&&pathStepDone(LETTERS[resumeRaw.i],resumeRaw.key)))?resumeRaw:null; /* استئناف قديم لا يدخل باهتاً منجزاً */
   if(resume&&letterUnlocked(resume.i)){
     btn(g("▶️ أكمل من هنا","▶️ أكملي من هنا"),"green pulse",()=>{
       playSeq([["resume",g("أكمل من هنا!","أكملي من هنا!")],["@name",childName?"يا "+childName+"!":""]]);
       later(()=>resume.key?goPathStep(LETTERS[resume.i],resume.key):letterHub(resume.i),700);
     });
   }
-  btn(g("▶️ العب المراحل","▶️ العبي المراحل"),resume?"blue":"green pulse",startStages);
-  const learnedN=LETTERS.filter(c=>lp(c.i).act.learn).length;
-  const seqReady=learnedN>=4;
-  const ordB=btn("🔢 "+g("رتّب الحروف","رتّبي الحروف"),seqReady?"blue":"gray",()=>{
-    if(seqReady)roundOrder();
-    else feedback.textContent="🌸 "+g("تعرّف على ٤ حروف أولاً يا بطل!","تعرّفي على ٤ حروف أولاً يا بطلة!")+voc();
-  });
+  btn(g("▶️ العب المراحل","▶️ العبي المراحل"),resume?"blue":"green pulse",()=>{adultReview=false;startStages();});
+  const seqReady=seqPool().length>=4;
+  if(!prog.easyMode){
+    const ordB=btn("🔢 "+g("رتّب الحروف","رتّبي الحروف"),seqReady?"blue":"gray",()=>{
+      if(seqReady)roundOrder();
+    });
+    ordB.disabled=!seqReady;
+    if(!seqReady)ordB.setAttribute("aria-label",g("رتّب الحروف: تعرّف على ٤ حروف أولاً","رتّبي الحروف: تعرّفي على ٤ حروف أولاً"));
+  }
   const misB=btn("❓ الحرف الناقص",seqReady?"blue":"gray",()=>{
     if(seqReady)roundMissing();
-    else feedback.textContent="🌸 "+g("تعرّف على ٤ حروف أولاً يا بطل!","تعرّفي على ٤ حروف أولاً يا بطلة!")+voc();
   });
-  if(!seqReady){ordB.style.opacity=".55";misB.style.opacity=".55";}
+  misB.disabled=!seqReady;
+  if(!seqReady)misB.setAttribute("aria-label","الحرف الناقص: تعرّف على ٤ حروف أولاً");
   btn("🏅 شهادتي","blue",showCert);
-  btn("👨‍👩‍👧 للكبير","gray",showAdult,"ملخص للكبير وإعادة تصفير التقدم");
+  btn("👨‍👩‍👧 للكبير","gray adultSmall",showAdult,"ملخص للكبير وإعادة تصفير التقدم");
+  }
   controls.classList.add("mapControls");
   const focusI=(resume&&letterUnlocked(resume.i))?resume.i:(LETTERS.find(c=>letterUnlocked(c.i)&&!letterDone(c))||{}).i;
-  if(focusI!==undefined)scrollMapTo(focusI);
-  if(interacted)playClip("map",g("اختر حرفاً من الخريطة!","اختري حرفاً من الخريطة!"));
+  if(focusI!==undefined&&focusI>=8)scrollMapTo(focusI); /* أول صفين ظاهران بلا تمرير يقص ما فوقهما */
+  if(interacted&&!adultReview)playClip("map",g("اختر حرفاً من الخريطة!","اختري حرفاً من الخريطة!"));
 }
 
 function letterHub(i){
@@ -1781,13 +1958,13 @@ function letterHub(i){
   let acts=[
     ["learn","👀",g("تعرّف","تعرّفي"),()=>freeStage(i,0)],
     ["pic","🖼️",g("اختر الصورة","اختاري الصورة"),()=>freeStage(i,1)],
-    ["let","🔤",g("اختر الحرف","اختاري الحرف"),()=>freeStage(i,2)],
+    ["let","أ",g("اختر الحرف","اختاري الحرف"),()=>freeStage(i,2)],
     ["listen","👂",g("اسمع واختر","اسمعي واختاري"),()=>roundListen(c)],
-    ["shapes","🔀","أشكال الحرف",()=>roundShapes(c)],
+    ["shapes","ـبـ","أشكال الحرف",()=>roundShapes(c)],
     ["harakat","🔊","الحركات",()=>roundHarakat(c)],
     ["hunt","🫧",g("صيد الحرف","اصطادي الحرف"),()=>roundHunt(c)],
     ["match","🧩","مطابقة",()=>roundMatch(c)],
-    ["memory","🃏","ذاكرة البطاقات",()=>roundMemory(c)],
+    ["memory","🧠","ذاكرة البطاقات",()=>roundMemory(c)],
     ["feed","🍎",g("أطعم كوكو","أطعمي كوكو"),()=>roundFeed(c)],
     ["color","🎨",g("لوّن الحرف","لوّني الحرف"),()=>roundColor(c)],
     ["trace","✏️",g("ارسم","ارسمي"),()=>freeStage(i,3)]
@@ -1803,9 +1980,10 @@ function letterHub(i){
   });
   play.appendChild(grid);
   nextStepBtn(c,null);
-  hearBtn("L"+i,c.name+"... "+c.word);
+  hearBtn("L"+i,c.name+"... "+c.word,false);
   if(lp(i).act.learn)micBtn(c);
   btn("🗺️ الخريطة","gray",showMap);
+  if(interacted&&!adultReview)playSeq([["next","التالي!"],["L"+i,c.name+"... "+c.word]]);
 }
 function freeStage(i,st){
   if(!letterUnlocked(i)&&!IS_LOCAL){showMap();return;}
@@ -1815,14 +1993,14 @@ function freeStage(i,st){
 
 /* ===== أشكال الحرف ===== */
 const SHAPES=[
- {join:false,ex:[["أسد",0,"🦁"],["سأل",1,"❓"],["نبأ",2,"📰"]]},
+ {join:false,ex:[["أسد",0,"🦁"],["رأس",1,"🙂","H9a"],["نبأ",2,"📰"]]},
  {join:true, ex:[["بطة",0,"🦆"],["حبل",1,"🧶"],["كتاب",3,"📖"]]},
  {join:true, ex:[["تفاحة",0,"🍎"],["كتاب",1,"📖"],["بنت",2,"👧"]]},
  {join:true, ex:[["ثعلب",0,"🦊"],["أثاث",1,"🛋️"],["مثلث",3,"🔺"]]},
  {join:true, ex:[["جمل",0,"🐪"],["شجرة",1,"🌳"],["ثلج",2,"❄️"]]},
  {join:true, ex:[["حصان",0,"🐴"],["بحر",1,"🌊"],["تفاح",3,"🍎"]]},
  {join:true, ex:[["خروف",0,"🐑"],["نخلة",1,"🌴"],["بطيخ",3,"🍉"]]},
- {join:false,ex:[["دجاجة",0,"🐔"],["يدي",1,"✋"],["أسد",2,"🦁"]]},
+ {join:false,ex:[["دجاجة",0,"🐔"],["هدية",1,"🎁","H25a"],["أسد",2,"🦁"]]},
  {join:false,ex:[["ذئب",0,"🐺"],["أذن",1,"👂"],["لذيذ",3,"😋"]]},
  {join:false,ex:[["ريشة",0,"🪶"],["برتقال",1,"🍊"],["جزر",2,"🥕"]]},
  {join:false,ex:[["زرافة",0,"🦒"],["أزرق",1,"🔵"],["موز",2,"🍌"]]},
@@ -1855,7 +2033,7 @@ function formInWord(word,k){
   return (prev?"ـ":"")+word[k]+(nxt?"ـ":"");
 }
 function roundShapes(c){curLetterIdx=c.i;renderStars();renderPath(c,"shapes");saveResume(c,"shapes");
-  screenHead("🔀 أشكال حرف "+c.name,g("اضغط على كل شكل واسمعه","اضغطي على كل شكل واسمعيه")+voc()+" 👇");
+  screenHead("ـبـ أشكال حرف "+c.name,g("شاهد شكل الحرف في الكلمة!","شاهدي شكل الحرف في الكلمة!")+voc()+" 👇");
   play.appendChild(kokoRow(g("شكل الحرف يتغيّر في الكلمة!","شكل الحرف يتغيّر في الكلمة!"),50));
   const row=document.createElement("div");row.className="shapeRow";
   const posNames=["أول الكلمة","وسط الكلمة","آخر الكلمة"];
@@ -1864,12 +2042,12 @@ function roundShapes(c){curLetterIdx=c.i;renderStars();renderPath(c,"shapes");sa
   iconBtn(doneShapesBtn,"✔️",g("فهمت!","فهمتِ!"));
   const markShapeNext=()=>shapeBtns.forEach((x,k)=>x.classList.toggle("nextAct",!heardShapes.has(k)&&k===Math.min(...[0,1,2].filter(j=>!heardShapes.has(j)))));
   const base=shapeForms(c),odd=[];
-  SHAPES[c.i].ex.forEach(([word,hi,em],k)=>{
+  SHAPES[c.i].ex.forEach(([word,hi,em,audioKey],k)=>{
     const form=formInWord(word,hi);if(form!==base[k])odd.push([word,form,base[k]]);
     const b=document.createElement("button");b.className="shapeCard hubBtn";
     b.setAttribute("aria-label",posNames[k]+": "+word);
     b.innerHTML=`<span class="pos">${posNames[k]}</span><span class="form" style="color:${c.color}">${form}</span><span class="em">${em}</span><span class="ex">${word.slice(0,hi)}<b>${word[hi]}</b>${word.slice(hi+1)}</span>`;
-    b.onclick=()=>{playClip("S"+c.i+"_"+k,posNames[k]+": "+word);feedback.textContent=posNames[k]+": "+word+" "+em;
+    b.onclick=()=>{playClip(audioKey||("S"+c.i+"_"+k),posNames[k]+": "+word);feedback.textContent=posNames[k]+": "+word+" "+em;
       heardShapes.add(k);b.classList.add("doneAct");markShapeNext();
       if(heardShapes.size===3){doneShapesBtn.className="btn green pulse";feedback.textContent=praiseText()+g(" سمعتَ الأشكال كلها! اضغط فهمت ✔"," سمعتِ الأشكال كلها! اضغطي فهمت ✔");}};
     shapeBtns.push(b);row.appendChild(b);
@@ -1877,9 +2055,8 @@ function roundShapes(c){curLetterIdx=c.i;renderStars();renderPath(c,"shapes");sa
   markShapeNext();
   play.appendChild(row);
   const notes=[];
-  if(!SHAPES[c.i].join)notes.push("🤝 حرف «"+c.l+"» لا يمسك يد الحرف الذي بعده!");
-  /* كل كلمة خالف فيها الشكل شكل الموضع المعتاد، لا أول كلمة فقط */
-  if(odd.length)notes.push("🤝 الحرف الذي قبل «"+c.l+"» لا يمسك يده في "+odd.map(([w,f,b])=>"«"+w+"»: "+f+" بدل "+b).join("، وفي "));
+  if(!SHAPES[c.i].join)notes.push("🤝 «"+c.l+"» لا يمسك يد ما بعده!");
+  else if(odd.length)notes.push("🤝 هنا لا يمسك الحرف يد جاره!");
   if(notes.length){
     const note=document.createElement("div");note.className="noteCard";
     notes.forEach(t=>{const d=document.createElement("div");d.textContent=t;note.appendChild(d);});
@@ -1893,7 +2070,7 @@ function roundShapes(c){curLetterIdx=c.i;renderStars();renderPath(c,"shapes");sa
     later(()=>activityDone(c,"shapes",()=>roundShapes(c)),900);
   };
   controls.appendChild(doneShapesBtn);
-  hearBtn("shapes",g("شاهد شكل الحرف في الكلمة!","شاهدي شكل الحرف في الكلمة!"));
+  hearBtn("shapes",g("شاهد شكل الحرف في الكلمة!","شاهدي شكل الحرف في الكلمة!"),false);
   btn("↩️ رجوع","gray",()=>letterHub(c.i));
   if(interacted)playClip("shapes",g("شاهد شكل الحرف في الكلمة!","شاهدي شكل الحرف في الكلمة!"));
 }
@@ -1938,7 +2115,7 @@ const HARAKAT_EX=[
 ];
 const HAR_NAMES=["فتحة","كسرة","ضمة"], HAR_KEYS=["a","i","u"];
 function roundHarakat(c){curLetterIdx=c.i;renderStars();renderPath(c,"harakat");saveResume(c,"harakat");
-  screenHead("🔊 حركات حرف "+c.name,g("اضغط واسمع صوت الحرف","اضغطي واسمعي صوت الحرف")+voc()+" 👇");
+  screenHead("🔊 حركات حرف "+c.name,g("اسمع صوت الحرف","اسمعي صوت الحرف")+": "+HARAKAT_EX[c.i].map(x=>x[0]).join(" ")+voc()+" 👇");
   play.appendChild(kokoRow(g("اسمع الحركات الثلاث كلها!","اسمعي الحركات الثلاث كلها!"),50));
   const heard=new Set();
   const row=document.createElement("div");row.className="harRow";
@@ -1981,8 +2158,7 @@ function roundHunt(c){
   play.appendChild(counter);
   const box=document.createElement("div");box.id="bubbleBox";
   box.setAttribute("aria-label","فقاعات الحروف");
-  const huntPool=unlockedLetters().filter(x=>x.i!==c.i);
-  const others=shuffle(huntPool.length>=5?huntPool:LETTERS.filter(x=>x.i!==c.i)).slice(0,groupOf(c.i)>=2?7:5);
+  const others=shuffle(childPool(c.i)).slice(0,groupOf(c.i)>=2?7:5);
   const items=shuffle([c,c,c,...others]);
   const slots=shuffle([[4,6],[28,2],[52,8],[76,3],[10,38],[36,34],[62,40],[82,36],[22,68],[55,70],[80,68],[6,70]]);
   items.forEach((o,k)=>{
@@ -2020,12 +2196,13 @@ function roundHunt(c){
   if(interacted)playSeq([["hunt",g("اصطد الحرف الصحيح!","اصطادي الحرف الصحيح!")],["L"+c.i,c.name]]);
 }
 
+function matchSet(c){return shuffle([c,...shuffle(childPool(c.i)).slice(0,3)]);}
+function memorySet(c){return [c,...shuffle(childPool(c.i)).slice(0,2)];}
 /* ===== مطابقة الحرف بصورته ===== */
 function roundMatch(c){
   freeMode=true;freeIdx=c.i;curLetterIdx=c.i;renderStars();renderPath(c,"match");saveResume(c,"match");
   screenHead("🧩 مطابقة",g("طابق كل حرف مع صورته","طابقي كل حرف مع صورته")+voc()+" 👇");
-  const matchPool=unlockedLetters().filter(x=>x.i!==c.i);
-  const set=shuffle([c,...shuffle(matchPool.length>=3?matchPool:LETTERS.filter(x=>x.i!==c.i)).slice(0,3)]);
+  const set=matchSet(c);
   let selLetter=null,selPic=null,done=0;
   const wrap=document.createElement("div");wrap.className="matchWrap";
   const colL=document.createElement("div");colL.className="matchCol";
@@ -2073,7 +2250,7 @@ function roundMatch(c){
 
 /* ===== ترتيب الحروف والحرف الناقص ===== */
 function seqPool(){
-  return LETTERS.filter(c=>letterUnlocked(c.i)&&lp(c.i).act.learn);
+  return LETTERS.filter(c=>letterUnlocked(c.i)&&lp(c.i).act.learn&&(adultReview||!letterDone(c)));
 }
 function seqGate(){
   renderPath(null);
@@ -2083,6 +2260,7 @@ function seqGate(){
   if(interacted)playClip("map",g("اختر حرفاً من الخريطة!","اختري حرفاً من الخريطة!"));
 }
 function roundOrder(){
+  if(prog.easyMode&&!adultReview){showMap();return;} /* الترتيب لا يناسب الوضع السهل */
   freeMode=false;renderPath(null);
   const pool=seqPool();
   if(pool.length<4)return seqGate();
@@ -2113,8 +2291,8 @@ function roundOrder(){
           flyStar();renderStars();celebrate(22);kokoReact("celebrate");
           feedback.textContent=praiseText()+g(" رتّبتَ الحروف كلها! 🔢⭐"," رتّبتِ الحروف كلها! 🔢⭐");
           controls.innerHTML="";
-          btn(g("🔁 العب مرة أخرى","🔁 العبي مرة أخرى"),"green pulse",roundOrder);
-          btn("🗺️ الخريطة","blue",showMap);
+          if(adultReview)btn(g("🔁 العب مرة أخرى","🔁 العبي مرة أخرى"),"blue",roundOrder);
+          btn("🗺️ الخريطة","green pulse",showMap);
         }
       }else{
         b.classList.add("bad");recordErr(seq[pos]);
@@ -2135,9 +2313,8 @@ function missingOptions(seq,missPos){
   const target=seq[missPos],prev=seq[missPos-1],nextL=seq[missPos+1];
   const want=prog.easyMode?1:2;
   const fits=o=>o.i>prev.i&&o.i<nextL.i&&!seq.some(c=>c.i===o.i);
-  let pool=unlockedLetters().filter(o=>o.i!==target.i&&!fits(o)&&!seq.some(c=>c.i===o.i));
-  if(pool.length<want)pool=LETTERS.filter(o=>o.i!==target.i&&!fits(o)&&!seq.some(c=>c.i===o.i));
-  return shuffle([target,...shuffle(pool).slice(0,want)]);
+  const pool=childPool(target.i).filter(o=>!fits(o)&&!seq.some(c=>c.i===o.i));
+  return shuffle([target,...shuffle(pool).slice(0,Math.min(want,pool.length))]);
 }
 function roundMissing(){
   freeMode=false;renderPath(null);
@@ -2167,8 +2344,8 @@ function roundMissing(){
         feedback.textContent=praiseText()+g(" وجدتَ الحرف الناقص "," وجدتِ الحرف الناقص ")+target.l+"! ❓⭐";
         playSeq(praiseSeq([["L"+target.i,target.name+"... "+target.word]]));
         controls.innerHTML="";
-        btn(g("🔁 العب مرة أخرى","🔁 العبي مرة أخرى"),"green pulse",roundMissing);
-        btn("🗺️ الخريطة","blue",showMap);
+        if(adultReview)btn(g("🔁 العب مرة أخرى","🔁 العبي مرة أخرى"),"blue",roundMissing);
+        btn("🗺️ الخريطة","green pulse",showMap);
       }else{
         b.classList.add("bad");recordErr(target);
         feedback.textContent=encourageText();
@@ -2201,10 +2378,11 @@ function gameDone(c,key,restart){
   awardOnce(c,key);recordAct(c,key);renderStars();
   feedback.textContent=praiseText();celebrate(18);kokoReact("celebrate");
   playSeq(praiseSeq([["L"+c.i,c.name+"... "+c.word]]));
+  if(!freeMode){controls.innerHTML="";later(next,1600);return;} /* مرحلة سهلة: التالي في الرحلة */
   activityDone(c,key,restart);
 }
-function roundListen(c){
-  freeMode=true;freeIdx=c.i;curLetterIdx=c.i;renderStars();renderPath(c,"listen");saveResume(c,"listen");
+function roundListen(c,stageMode){
+  freeMode=!stageMode;freeIdx=c.i;curLetterIdx=c.i;renderStars();renderPath(c,"listen");saveResume(c,"listen");
   screenHead("👂 "+g("اسمع واختر","اسمعي واختاري"),"👂 "+g("اسمع، ثم اضغط الصورة الصحيحة","اسمعي، ثم اضغطي الصورة الصحيحة")+voc());
   const box=document.createElement("div");box.className="choices";
   let locked2=false;
@@ -2221,14 +2399,13 @@ function roundListen(c){
   });
   play.appendChild(box);
   hearBtn("listen",g("اسمع واختر الصورة الصحيحة","اسمعي واختاري الصورة الصحيحة"));
-  btn("↩️ رجوع","gray",()=>letterHub(c.i));
+  if(freeMode)btn("↩️ رجوع","gray",()=>letterHub(c.i));
   if(interacted)playSeq([["listen",g("اسمع واختر الصورة الصحيحة","اسمعي واختاري الصورة الصحيحة")],["L"+c.i,c.name+"... "+c.word]]);
 }
 function roundMemory(c){
   freeMode=true;freeIdx=c.i;curLetterIdx=c.i;renderStars();renderPath(c,"memory");saveResume(c,"memory");
-  screenHead("🃏 ذاكرة البطاقات","🃏 "+g("اقلب بطاقتين وابحث عن المتشابهة","اقلبي بطاقتين وابحثي عن المتشابهة")+voc());
-  const others=shuffle(unlockedLetters().filter(x=>x.i!==c.i)).slice(0,2);
-  const pairs=[c,...others];
+  screenHead("🧠 ذاكرة البطاقات","🧠 "+g("اقلب بطاقتين وابحث عن المتشابهة","اقلبي بطاقتين وابحثي عن المتشابهة")+voc());
+  const pairs=memorySet(c);
   let cards=[];
   pairs.forEach(o=>{cards.push({o,kind:"letter"});cards.push({o,kind:"pic"});});
   cards=shuffle(cards);
@@ -2263,8 +2440,8 @@ function roundMemory(c){
   btn("↩️ رجوع","gray",()=>letterHub(c.i));
   if(interacted)playClip("memory",g("اقلب البطاقات وابحث عن المتشابهة","اقلبي البطاقات وابحثي عن المتشابهة"));
 }
-function roundFeed(c){
-  freeMode=true;freeIdx=c.i;curLetterIdx=c.i;renderStars();renderPath(c,"feed");saveResume(c,"feed");
+function roundFeed(c,stageMode){
+  freeMode=!stageMode;freeIdx=c.i;curLetterIdx=c.i;renderStars();renderPath(c,"feed");saveResume(c,"feed");
   screenHead("🍎 "+g("أطعم كوكو","أطعمي كوكو"),"🍎 "+g("اضغط الحرف الصحيح ليأكله كوكو","اضغطي الحرف الصحيح ليأكله كوكو")+voc());
   const wrap=document.createElement("div");wrap.className="feedKoko";
   wrap.innerHTML=kokoSVG(120)+'<div class="mouth" aria-hidden="true">👄🍎</div>';
@@ -2284,7 +2461,7 @@ function roundFeed(c){
   });
   play.appendChild(box);
   hearBtn("feed",g("أطعم كوكو الحرف الصحيح","أطعمي كوكو الحرف الصحيح"));
-  btn("↩️ رجوع","gray",()=>letterHub(c.i));
+  if(freeMode)btn("↩️ رجوع","gray",()=>letterHub(c.i));
   if(interacted)playSeq([["feed",g("أطعم كوكو الحرف الصحيح","أطعمي كوكو الحرف الصحيح")],["L"+c.i,c.name]]);
 }
 function roundColor(c){
@@ -2346,7 +2523,7 @@ function roundColor(c){
     finished=true;gameDone(c,"color",()=>roundColor(c));
   };
   controls.append(done,clear);
-  hearBtn("color",g("لوّن الحرف بألوانك الجميلة","لوّني الحرف بألوانكِ الجميلة"));
+  hearBtn("color",g("لوّن الحرف بألوانك الجميلة","لوّني الحرف بألوانكِ الجميلة"),false);
   btn("↩️ رجوع","gray",()=>letterHub(c.i));
   if(interacted)playClip("color",g("لوّن الحرف بألوانك الجميلة","لوّني الحرف بألوانكِ الجميلة"));
 }
@@ -2354,7 +2531,7 @@ function roundColor(c){
 
 /* ===== مسار موجّه لكل حرف + استئناف من حيث وصل الطفل ===== */
 const ACT_NAMES={learn:"تعرّف",pic:"صورة",let:"حرف",listen:"اسمع واختر",shapes:"أشكال",harakat:"حركات",hunt:"صيد",match:"مطابقة",memory:"ذاكرة",feed:"أطعم كوكو",color:"تلوين",trace:"رسم",mic:"نطق",order:"ترتيب",missing:"ناقص"};
-const PATH=[["learn","👀"],["pic","🖼️"],["let","🔤"],["listen","👂"],["shapes","🔀"],["harakat","🔊"],["hunt","🫧"],["match","🧩"],["memory","🃏"],["feed","🍎"],["color","🎨"],["trace","✏️"]];
+const PATH=[["learn","👀"],["pic","🖼️"],["let","أ"],["listen","👂"],["shapes","ـبـ"],["harakat","🔊"],["hunt","🫧"],["match","🧩"],["memory","🧠"],["feed","🍎"],["color","🎨"],["trace","✏️"]];
 function activePath(){return prog.easyMode?PATH.filter(([k])=>EASY_ACTS.includes(k)):PATH;}
 function pathStepDone(c,key){try{return !!lp(c.i).act[key];}catch(e){return false;}}
 function nextPathKey(c){const p=activePath().find(([k])=>!pathStepDone(c,k));return p?p[0]:null;}
@@ -2428,15 +2605,16 @@ function showCert(){
     <div class="chipRow">${mastered.map(c=>`<span class="chip">${c.l} ${c.em}</span>`).join("")||'<span class="chip review">أ ب ت ث ...</span>'}</div>
     <p style="font-weight:900;color:#146c94;margin:8px 0 2px">شارات المجموعات:</p>
     <div class="chipRow">${GROUPS.map((gr,gi)=>`<span class="chip${groupBadge(gi)?"":" review"}">${gr.em} ${gr.name} ${groupBadge(gi)?"🏅":"☆"}</span>`).join("")}</div>
-    ${review.length?`<p style="font-weight:900;color:#8a5a00;margin:8px 0 2px">نراجعها مع كوكو:</p><div class="chipRow">${review.map(c=>`<span class="chip review">${c.l} ${c.em}</span>`).join("")}</div>`:""}
-    <p class="sub">${today}</p>
+    <p class="certDate">${today}</p>
   </div>`;
   play.appendChild(box);
   feedback.textContent=praiseText();
   celebrate(24);
-  playSeq(!champ?praiseSeq():[["final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف")],["@name",childName?"مبروك يا "+childName+"!":""]]);
+  playSeq(champ?[["final",g("مبروك! أنت بطل الحروف","مبروك! أنتِ بطلة الحروف")],["@name",childName?"مبروك يا "+childName+"!":""]]
+    :praiseSeq(badgesEarned().length?[["badge",g("مبروك! حصلت على شارة جديدة!","مبروك! حصلتِ على شارة جديدة!")]]:[["next","التالي!"]]));
+  feedback.textContent="";
   btn("🗺️ الخريطة","green pulse",showMap);
-  btn("🖨️ طباعة الشهادة","blue",()=>window.print(),"طباعة أو حفظ الشهادة");
+  btn("🖨️ طباعة الشهادة","blue adultSmall",()=>window.print(),"طباعة أو حفظ الشهادة");
 }
 let adultUnlocked=false;
 function adultGate(onPass,onCancel){
@@ -2459,8 +2637,9 @@ function adultGate(onPass,onCancel){
 }
 function showAdult(){
   if(!adultUnlocked){adultGate();return;}
+  adultReview=false; /* أي تنقّل غير حرف ينهي مراجعة الكبير */
   renderPath(null);
-  screenHead("👨‍👩‍👧 ملخص للكبير",(childName?("تقدم "+childName+" — "):"")+"التقدم والاسم محفوظان على هذا الجهاز فقط ولا يُرسلان لأي خادم. الاستثناء الوحيد: الميكروفون، فالمتصفح يعالج صوت الطفل سحابياً (مثل جوجل في كروم) بعد موافقة الوالد.");
+  screenHead("👨‍👩‍👧 ملخص للكبير",(childName?("تقدم "+childName+" — "):"")+"التقدم والاسم محفوظان على هذا الجهاز فقط ولا يُرسلان لأي خادم. الاستثناء الوحيد: الميكروفون، فقد يُعالج صوت الطفل لدى مزوّد خدمة التعرف التابع للمتصفح (مثل جوجل في كروم) بعد موافقة الوالد.");
   const box=document.createElement("div");box.className="scrollBox";
   let rows=LETTERS.map(c=>{
     const L=lp(c.i);
@@ -2516,7 +2695,13 @@ if(location.protocol.indexOf("http")===0&&"serviceWorker" in navigator){
 /* خطافات اختبار وروابط شاشات مباشرة (#map #hub-1 #shapes-1 #harakat-1 #hunt-1 #match-1 #trace-2 #cert #adult #selftest) */
 const IS_LOCAL=location.protocol==="file:"||["localhost","127.0.0.1","::1"].includes(location.hostname);
 if(IS_LOCAL)window.__koko={traceReport,starsFor,totalLetterStars,masteredLetters,reviewLetters,recordAct,recordErr,shapeForms,LETTERS,SHAPES,HARAKAT_EX,GUIDES,GROUPS,groupUnlocked,groupBadge,badgesEarned,letterUnlocked,micMatch,sanitizeName,voc,praiseText,encourageText,getName:()=>childName,setName:saveName,
-  getProg:()=>JSON.parse(JSON.stringify(prog)),resetProg:()=>{prog={letters:{}};sessionErr.clear();clearResume();saveProg();}};
+  clipRate,seqPool,childPool,matchSet,memorySet,activeStages,activityEntryBlocked,getProg:()=>JSON.parse(JSON.stringify(prog)),resetProg:()=>{prog={letters:{}};sessionErr.clear();clearResume();saveProg();}};
+function activityEntryBlocked(c,key,local){
+  if(local===undefined)local=IS_LOCAL;
+  if(adultReview||local)return false;
+  if(prog.easyMode&&!EASY_ACTS.includes(key))return true;
+  return pathStepDone(c,key);
+}
 function hashRoute(){
   const h=(location.hash||"").slice(1);if(!h)return false;
   if(!gender&&!IS_LOCAL){chooseGender();return true;} /* رابط عميق لا يتجاوز اختيار ولد/بنت والاسم */
@@ -2531,6 +2716,12 @@ function hashRoute(){
   else if(m){const i=+m[2]%LETTERS.length,c=LETTERS[i];
     if(!letterUnlocked(i)&&!IS_LOCAL){showMap();feedback.textContent="🔒 "+g("أكمل حروف المجموعة قبلها أولاً يا بطل!","أكملي حروف المجموعة قبلها أولاً يا بطلة!")+voc();return true;}
     if(letterDone(c)&&!adultReview&&!IS_LOCAL){showMap();guideToNextLetter(i);return true;} /* رابط عميق لا يدخل حرفاً باهتاً منجزاً للطفل */
+    const actKey={shapes:"shapes",harakat:"harakat",hunt:"hunt",match:"match",trace:"trace",learn:"learn",listen:"listen",memory:"memory",feed:"feed",color:"color"}[m[1]];
+    if(actKey&&activityEntryBlocked(c,actKey)){ /* نشاط منجز باهت: إلى الخطوة التالية، لا دخول ولا نطق */
+      const nk=nextPathKey(c);
+      if(nk)goPathStep(c,nk);else{showMap();guideToNextLetter(i);}
+      return true;
+    }
     if(m[1]==="hub")letterHub(i);
     else if(m[1]==="shapes"){freeMode=true;freeIdx=i;roundShapes(c);}
     else if(m[1]==="harakat"){freeMode=true;freeIdx=i;roundHarakat(c);}
@@ -2639,9 +2830,23 @@ function runSelfTest(){
   T("review ends on cert, stages end and next letter",withProg({letters:{},unlockAll:true},()=>{fill(allKeys,3);adultReview=true;showCert();const a=!adultReview;adultReview=true;final();const b=!adultReview;showMap(true);clickMap(1);controls.querySelector(".btn.green.pulse").click();const d=!adultReview;stopAudio();showMap();return a&&b&&d;}));
   T("replay after all stages needs adult",withProg({letters:{},unlockAll:true},()=>{fill(allKeys);startStages();const end=!!$("finalEmoji");ctl("إعادة مع الكبير").click();return end&&!adultReview&&label().includes("للكبير فقط");}));
   T("one champion rule for stages end and cert",withProg({letters:{},unlockAll:true},()=>{const same=()=>{final();const x=play.querySelector(".bigWord").textContent.includes("بطل");showCert();return x===!play.textContent.includes("شهادة تقدّم")?(x?"champ":"progress"):"differ";};fill(stageKeys);const a=same();fill(allKeys);return a==="progress"&&same()==="champ";}));
-  T("easy stages: learn, pic, let",withProg({letters:{},easyMode:true},()=>stageKeys.filter(k=>stageNeeded(0,k)).join()==="learn,pic,let"));
+  T("easy stages: learn, listen, feed",withProg({letters:{},easyMode:true},()=>activeStages().map(x=>x.key).join()==="learn,listen,feed"&&stageNeeded(0,"learn")&&!stageNeeded(0,"pic")&&!stageNeeded(0,"trace")));
   T("stages never enter faded letter",withProg({letters:{},easyMode:true},()=>{fill(EASY_ACTS,2);startStages();return order[idx]===2;}));
-  T("shape note covers every odd word",(()=>LETTERS.every(c=>{roundShapes(c);const note=(play.querySelector(".noteCard")||{}).textContent||"";return SHAPES[c.i].ex.every(([w,p],k)=>formInWord(w,p)===shapeForms(c)[k]||note.includes("«"+w+"»"));}))());
+  T("shape note short when odd form",LETTERS.every(c=>{roundShapes(c);const note=(play.querySelector(".noteCard")||{}).textContent||"";const odd=SHAPES[c.i].ex.some(([w,pp],k)=>formInWord(w,pp)!==shapeForms(c)[k]);return note.length<=42&&(!odd||note.length>0);}));
+
+  /* v17 A1: ألعاب جانبية لا تدخل ولا تنطق باهتاً منجزاً للطفل */
+  T("A1 seq pool excludes done",withProg({letters:{},unlockAll:true},()=>{fill(allKeys,2);[2,3,4,5].forEach(i=>lp(i).act.learn=1);return seqPool().every(c=>!letterDone(c))&&seqPool().length===4;}));
+  T("A1 match/memory pools exclude done",withProg({letters:{},unlockAll:true},()=>{fill(allKeys,3);lp(3).act.learn=1;return matchSet(LETTERS[3]).every(c=>!letterDone(c))&&memorySet(LETTERS[3]).every(c=>!letterDone(c));}));
+  T("A1 order replay adult only",withProg({letters:{},unlockAll:true},()=>{[0,1,2,3].forEach(i=>lp(i).act.learn=1);roundOrder();for(let k=0;k<8;k++)[...document.querySelectorAll(".orderBtn")].forEach(b=>b.click());return !ctl("العب مرة أخرى")&&!!ctl("الخريطة");}));
+  T("A1 missing replay adult only",withProg({letters:{},unlockAll:true},()=>{[0,1,2,3].forEach(i=>lp(i).act.learn=1);roundMissing();[...document.querySelectorAll(".choice")].forEach(b=>b.click());return !ctl("العب مرة أخرى")&&!!ctl("الخريطة");}));
+  T("A1 map games disabled when pool small",withProg({letters:{}},()=>{showMap();const bs=[...controls.querySelectorAll(".btn")];const o=bs.find(b=>b.textContent.includes("رتّب")),m=bs.find(b=>b.textContent.includes("الناقص"));return o&&m&&o.disabled&&m.disabled;}));
+  T("A2 review map only exit control",withProg({letters:{},unlockAll:true},()=>{fill(allKeys,3);showMap(true);const bs=[...controls.querySelectorAll(".btn")];const ok=bs.length===1&&bs[0].textContent.includes("خروج من المراجعة")&&document.querySelectorAll(".mapBtn").length===28;bs[0].click();return ok&&!adultReview;}));
+  T("A2 non-letter navigation ends review",withProg({letters:{},unlockAll:true},()=>{adultReview=true;chooseGender();const a=!adultReview;adultReview=true;adultUnlocked=true;showAdult();return a&&!adultReview;}));
+  T("A3 hash done activity blocked for child",withProg({letters:{}},()=>{lp(1).act.shapes=1;adultReview=false;const blocked=activityEntryBlocked(LETTERS[1],"shapes",false);adultReview=true;const allowed=activityEntryBlocked(LETTERS[1],"shapes",false);adultReview=false;return blocked&&!allowed&&!activityEntryBlocked(LETTERS[1],"shapes",true)&&!activityEntryBlocked(LETTERS[1],"hunt",false);}));
+  T("A4 easy map hides order, missing 2 choices",withProg({letters:{},easyMode:true,unlockAll:true},()=>{[0,1,2,3].forEach(i=>lp(i).act.learn=1);showMap();const noOrder=![...controls.querySelectorAll(".btn")].some(b=>b.textContent.includes("رتّب"));roundMissing();return noOrder&&document.querySelectorAll(".choice").length===2;}));
+  T("A4 easy stage acts earn stars",withProg({letters:{},easyMode:true},()=>{["learn","listen","feed"].forEach(k=>lp(0).act[k]=1);const two=starsFor(0)===2&&!stageTodo(0,"learn")&&!stageTodo(0,"listen");lp(0).act.color=1;return two&&starsFor(0)===3&&letterDone(LETTERS[0]);}));
+  T("B7 koko voice rate differs",clipRate("koko")>1.18&&clipRate("praise1_f")>1.18&&clipRate("next")>1.18&&clipRate("L1")===1&&clipRate("name0")===1&&clipRate("map")===1);
+  T("B1 one pulse on hub/map/final",withProg({letters:{}},()=>{letterHub(1);const a=document.querySelectorAll(".pulse").length;showMap();const b=document.querySelectorAll(".pulse").length;final();const c=document.querySelectorAll(".pulse").length;return a<=1&&b<=1&&c<=1;}));
   T("easy stars relative",(()=>{const keep=JSON.stringify(prog);prog={letters:{},easyMode:true};EASY_ACTS.forEach(k=>recordAct(LETTERS[1],k));const ok=starsFor(1)===3;prog=JSON.parse(keep);saveProg();return ok;})());
   T("act names complete",PATH.every(([k])=>ACT_NAMES[k])&&!!ACT_NAMES.mic&&!!ACT_NAMES.order&&!!ACT_NAMES.missing);
   T("mute button present",!!$("muteBtn")&&typeof setMuted==="function");
