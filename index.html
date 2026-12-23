@@ -268,7 +268,7 @@
       <section id="discover" aria-labelledby="discover-title">
         <div class="section-heading">
           <div><h2 id="discover-title">وش تبي تكتشف؟</h2><p>اختر وجهتك وابدأ التصفح</p></div>
-          <span class="section-count">01 — 01</span>
+          <span class="section-count" data-count-section="discover">01 — 25</span>
         </div>
         <div class="cards cards-main">
           <article class="card card-video">
@@ -407,7 +407,7 @@
           <summary class="skills-summary">
             <span class="icon-box"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41 1.05.77 2.22 0 1.6-.02 2.89-.02 3.28 0 .32.22.7.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></span>
             <span class="skills-summary-text"><h2 id="skills-title">مهارات GitHub</h2><p>مهارات وأدوات نستخدمها ونجمعها هنا بروابطها الرسمية — اضغط للفتح</p></span>
-            <span class="section-count">01 — 30</span>
+            <span class="section-count" data-count-section="skills">01 — 30</span>
             <span class="skills-chevron"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </summary>
           <div class="skills-body">
@@ -547,7 +547,7 @@
           <summary class="skills-summary">
             <span class="icon-box" style="background:#e8f7ef;color:#36a979"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12.5 12.5 20a2.1 2.1 0 0 1-3 0L3 13.5V4h9.5l7.5 7.5a.7.7 0 0 1 0 1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg></span>
             <span class="skills-summary-text"><h2 id="offers-title">العروض المجانية</h2><p>روابط مصنفة لمنشورات العروض والأخبار — اضغط للفتح</p></span>
-            <span class="section-count">01 — 05</span>
+            <span class="section-count" data-count-section="offers">01 — 05</span>
             <span class="skills-chevron"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </summary>
           <div class="skills-body">
@@ -582,7 +582,7 @@
           <summary class="skills-summary">
             <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
             <span class="skills-summary-text"><h2 id="follow-title">تابعنا</h2><p>حساباتنا العامة على المنصات — اضغط للفتح</p></span>
-            <span class="section-count">01 — 06</span>
+            <span class="section-count" data-count-section="follow">01 — 06</span>
             <span class="skills-chevron"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </summary>
           <div class="skills-body">
@@ -694,6 +694,16 @@
       sync();
     })();
   
+    (function () {
+      // Section counters count the actual cards, so they never go stale
+      // when shorts or skills are added.
+      document.querySelectorAll('[data-count-section]').forEach(function (el) {
+        var sec = document.getElementById(el.getAttribute('data-count-section'));
+        if (!sec) return;
+        var n = sec.querySelectorAll('article').length;
+        if (n) el.textContent = '01 — ' + String(n).padStart(2, '0');
+      });
+    })();
       // Quick nav: open the target section (details) then scroll to it.
       function openSection(id) {
         var sec = document.getElementById(id);
