@@ -239,6 +239,13 @@
     .scroll-hint svg + svg { margin-top: -14px; opacity: .45; animation-delay: .18s; }
     @keyframes scroll-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
     @media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } }
+
+    .site-tabs { display: flex; gap: 6px; margin-top: 17px; padding: 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+    .site-tab { flex: 1; padding: 11px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s ease, color .2s ease; }
+    .site-tab:hover { color: var(--purple); }
+    .site-tab[aria-selected="true"] { background: var(--purple); color: #fff; }
+    .site-tab:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+    [data-tab-panel][hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -271,12 +278,17 @@
         <a class="scroll-hint" href="#discover" aria-label="انزل لبقية الصفحة"><span>اكتشف المزيد</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </section>
 
-      <nav class="quick-nav" aria-label="تنقّل سريع في أقسام الموقع">
-        <a href="#discover">أحدث الشورتات</a>
+      <div class="site-tabs" role="tablist" aria-label="تبويبات الموقع">
+        <button class="site-tab" type="button" role="tab" id="tab-main" aria-selected="true" aria-controls="panel-main" data-tab="main">الرئيسية</button>
+        <button class="site-tab" type="button" role="tab" id="tab-shorts" aria-selected="false" aria-controls="panel-shorts" data-tab="shorts" tabindex="-1">الشورتات</button>
+      </div>
+      <nav class="quick-nav" data-tab-panel="main" aria-label="تنقّل سريع في أقسام الموقع">
+        <a href="#shorts">الشورتات</a>
         <a href="#skills">مهارات GitHub</a>
         <a href="#offers">العروض المجانية</a>
         <a href="#follow">تابعنا</a>
       </nav>
+      <div id="panel-main" role="tabpanel" aria-labelledby="tab-main" data-tab-panel="main">
       <section id="discover" aria-labelledby="discover-title">
         <div class="section-heading">
           <div><h2 id="discover-title">وش تبي تكتشف؟</h2><p>اختر وجهتك وابدأ التصفح</p></div>
@@ -294,143 +306,7 @@
             <a class="card-action" href="huroof/"><span>العب الآن</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </article>
         </div>
-        <div class="cards shorts-cards">
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/TOX7XRci1Tw" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/TOX7XRci1Tw/hqdefault.jpg" alt="عشرة آلاف مهارة ذكاء مزيفة تسرق كلمات المرور!" loading="lazy"></a>
-            <h3>عشرة آلاف مهارة ذكاء مزيفة تسرق كلمات المرور!</h3><p>تحذير من مهارات ذكاء اصطناعي مزيفة بأسماء مشهورة تستغل ثقتك لسرقة بياناتك وكلمات مرورك، فتحقق من مصدر أي مهارة وناشرها قبل تثبيتها.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/TOX7XRci1Tw" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/n9Ge-gUkMIM" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/n9Ge-gUkMIM/hqdefault.jpg" alt="تطبيق استثمار مزيف يتحكم بهاتفك كاملاً!" loading="lazy"></a>
-            <h3>تطبيق استثمار مزيف يتحكم بهاتفك كاملاً!</h3><p>تحذير من تطبيق استثمار مزيف يطلب تثبيتاً خارج المتجر وصلاحيات وصول شاملة ليتحكم بهاتفك ويبث شاشتك ويستهدف محافظك، فلا تمنح أي تطبيق استثمار وصولاً شاملاً.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/n9Ge-gUkMIM" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/7Kg5iyD6I2M" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/7Kg5iyD6I2M/hqdefault.jpg" alt="حارس ديب مايند يراقب وكيلك قبل ما ينفذ!" loading="lazy"></a>
-            <h3>حارس ديب مايند يراقب وكيلك قبل ما ينفذ!</h3><p>نموذج مراقبة مستقل من غوغل ديب مايند يراقب خطوات وكيلك الذكي ويرفع راية حمراء قبل تنفيذ أي إجراء.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/7Kg5iyD6I2M" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/euu9KTpPSqs" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/euu9KTpPSqs/hqdefault.jpg" alt="صفحة خبيثة قد تخطف حساباتك دون نقر!" loading="lazy"></a>
-            <h3>صفحة خبيثة قد تخطف حساباتك دون نقر!</h3><p>حملة خبيثة قد تخطف حسابات إنستغرام وتيليجرام من آيفون قديم دون نقر، فحدّث جهازك الآن لتحمي حساباتك.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/euu9KTpPSqs" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/dkAiJ8shYA4" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/dkAiJ8shYA4/hqdefault.jpg" alt="دعوة مناسبة مزيفة تتحكم بجهازك!" loading="lazy"></a>
-            <h3>دعوة مناسبة مزيفة تتحكم بجهازك!</h3><p>احذر دعوات المناسبات المزيفة، فقد تفتح باباً للتحكم بجهازك وسرقة ملفاتك.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/dkAiJ8shYA4" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/bmIwf5rbuZ8" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/bmIwf5rbuZ8/hqdefault.jpg" alt="أكثر من 5000 مهارة ذكاء اصطناعي مزيفة تتصدر القائمة!" loading="lazy"></a>
-            <h3>أكثر من 5000 مهارة ذكاء اصطناعي مزيفة تتصدر القائمة!</h3><p>احذر مهارات الذكاء الاصطناعي المزيفة التي تتصدر القوائم، وتأكد من مصدر أي مهارة قبل تثبيتها.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/bmIwf5rbuZ8" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/nu4AVurqcUg" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/nu4AVurqcUg/hqdefault.jpg" alt="تنقّل بين برامجك بضغطة! Alt+Tab في ويندوز" loading="lazy"></a>
-            <h3>تنقّل بين برامجك بضغطة! Alt+Tab في ويندوز</h3><p>أبقِ Alt مضغوطاً وكرّر Tab للتنقل بين برامجك المفتوحة، ثم اتركه لفتح البرنامج الذي اخترته.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/nu4AVurqcUg" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/TfcC3YcgW9U" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/TfcC3YcgW9U/hqdefault.jpg" alt="جوالك يسكت لحاله عند المسجد — لأندرويد سامسونج" loading="lazy"></a>
-            <h3>جوالك يسكت لحاله عند المسجد — لأندرويد سامسونج</h3><p>خطوات سريعة تخلي جوال سامسونج صامت تلقائياً عند وصولك للمسجد.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/TfcC3YcgW9U" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/DuQirfZQGkg" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/DuQirfZQGkg/hqdefault.jpg" alt="جوالك يسكت لحاله عند المسجد — للآيفون فقط" loading="lazy"></a>
-            <h3>جوالك يسكت لحاله عند المسجد — للآيفون فقط</h3><p>اجعل آيفونك يصمت تلقائياً عند وصولك المسجد حتى لا يزعجك رنينه ولا يزعج المصلين.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/DuQirfZQGkg" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/X_YdX_TChLw" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/X_YdX_TChLw/hqdefault.jpg" alt="لوحة الإيموجي والرموز المخفية | حيلة ويندوز" loading="lazy"></a>
-            <h3>لوحة الإيموجي والرموز المخفية | حيلة ويندوز</h3><p>افتح لوحة الإيموجي والرموز المخفية في ويندوز وأدرجها في أي مكان بضغطة واحدة.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/X_YdX_TChLw" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/wY7lVVEe-Qg" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/wY7lVVEe-Qg/hqdefault.jpg" alt="سطح مكتب ثانٍ بضغطة واحدة | حيلة ويندوز" loading="lazy"></a>
-            <h3>سطح مكتب ثانٍ بضغطة واحدة | حيلة ويندوز</h3><p>أنشئ سطح مكتب افتراضياً ثانياً في ويندوز بضغطة واحدة وافصل شغلك عن بقية نوافذك.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/wY7lVVEe-Qg" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/Eub5h3CCAZo" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/Eub5h3CCAZo/hqdefault.jpg" alt="هزّ النافذة وتختفي البقية | حيلة ويندوز" loading="lazy"></a>
-            <h3>هزّ النافذة وتختفي البقية | حيلة ويندوز</h3><p>هزّ النافذة التي تعمل عليها في ويندوز لتختفي بقية النوافذ وتركز على شغلك، وهزّها مجدداً لترجع كما كانت.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/Eub5h3CCAZo" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/PEKshRqxfuo" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/PEKshRqxfuo/hqdefault.jpg" alt="اقفل جهازك فوراً بمفتاحين! Win+L" loading="lazy"></a>
-            <h3>اقفل جهازك فوراً بمفتاحين! Win+L</h3><p>اقفل جهاز ويندوز فوراً بضغط مفتاحي Win+L معاً كلما تركت مكتبك، حمايةً لخصوصيتك وشغلك.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/PEKshRqxfuo" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/tdIOxVTivz4" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/tdIOxVTivz4/hqdefault.jpg" alt="برنامجين جنب بعض بضغطة! تقسيم الشاشة في ويندوز" loading="lazy"></a>
-            <h3>برنامجين جنب بعض بضغطة! تقسيم الشاشة في ويندوز</h3><p>ضع نافذتين جنباً إلى جنب بضغطة واحدة ورتّب شغلك على الشاشة بسرعة.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/tdIOxVTivz4" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/pYlj8zU8s90" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/pYlj8zU8s90/hqdefault.jpg" alt="صوّر جزءاً من الشاشة بس! لقطة سريعة في ويندوز" loading="lazy"></a>
-            <h3>صوّر جزءاً من الشاشة بس! لقطة سريعة في ويندوز</h3><p>صوّر الجزء الذي تحتاجه فقط من الشاشة في ويندوز بدل الشاشة كاملة، والصق اللقطة مباشرة حيث تريد.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/pYlj8zU8s90" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/8dq5is9ysyA" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/8dq5is9ysyA/hqdefault.jpg" alt="كل ما نسخته محفوظ! سجل الحافظة في ويندوز" loading="lazy"></a>
-            <h3>كل ما نسخته محفوظ! سجل الحافظة في ويندوز</h3><p>اضغط Win+V فيفتح سجل الحافظة بكل ما نسخته؛ ثبّت المهم بالدبوس وامسح الكل عند الانتهاء.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/8dq5is9ysyA" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/urb8e1feV_0" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/urb8e1feV_0/hqdefault.jpg" alt="غيّرنا إعداداً واحداً في الراوتر فارتفعت السرعة من 47 إلى 77 #Shorts" loading="lazy"></a>
-            <h3>غيّرنا إعداداً واحداً في الراوتر فارتفعت السرعة من 47 إلى 77 #Shorts</h3><p>إعداد واحد في الراوتر رفع سرعة الاتصال من 47 إلى 77؛ جرّبه وقِس الفرق عندك.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/urb8e1feV_0" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/FjZDtd8u5Ng" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/FjZDtd8u5Ng/hqdefault.jpg" alt="كبّر أيقونات سطح المكتب بضغطة واحدة!" loading="lazy"></a>
-            <h3>كبّر أيقونات سطح المكتب بضغطة واحدة!</h3><p>حيلة ويندوز سريعة: غيّر حجم أيقونات سطح المكتب باختصارات Ctrl+Shift مع الأرقام من 1 إلى 4.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/FjZDtd8u5Ng" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/RfcUj5uwfJg" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/RfcUj5uwfJg/hqdefault.jpg" alt="وصلتك رسالة رمز تحقق لم تطلبها؟ تجاهلها وخلك آمن" loading="lazy"></a>
-            <h3>وصلتك رسالة رمز تحقق لم تطلبها؟ تجاهلها وخلك آمن</h3><p>تنبيه أمني سريع: تجاهل أي طلب رمز تحقق لم تبدأه أنت ولا تتفاعل معه.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/RfcUj5uwfJg" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/de-EKwws41w" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/de-EKwws41w/hqdefault.jpg" alt="Muse وصل رسمياً إلى ويندوز… ويكمل شغله وأنت مقفل الجهاز!" loading="lazy"></a>
-            <h3>Muse وصل رسمياً إلى ويندوز… ويكمل شغله وأنت مقفل الجهاز!</h3><p>تطبيق Muse الرسمي لويندوز من متجر مايكروسوفت، ومهامه تستمر في السحابة حتى بعد إغلاق الجهاز.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/de-EKwws41w" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/OLjKEblQMk4" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/OLjKEblQMk4/hqdefault.jpg" alt="حوّل مادتك إلى لعبة فيديو 🎮 Game-Anything" loading="lazy"></a>
-            <h3>حوّل مادتك إلى لعبة فيديو 🎮 Game-Anything</h3><p>مهارة Game-Anything المفتوحة المصدر تحوّل مادتك الدراسية إلى لعبة تعليمية تفاعلية.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/OLjKEblQMk4" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/-GT3oEscA2o" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/-GT3oEscA2o/hqdefault.jpg" alt="فعّل هذا الخيار حتى ما يتوقف حسابك في واتساب" loading="lazy"></a>
-            <h3>فعّل هذا الخيار حتى ما يتوقف حسابك في واتساب</h3><p>خيار مهم في واتساب يحمي حسابك من التوقف — فعّله الآن بخطوات سريعة.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/-GT3oEscA2o" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/ogDm8Rgx8_o" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/ogDm8Rgx8_o/hqdefault.jpg" alt="وكيل Gemini الجديد يسبقك بخطوات… لكنه في بداية المشوار!" loading="lazy"></a>
-            <h3>وكيل Gemini الجديد يسبقك بخطوات… لكنه في بداية المشوار!</h3><p>وكيل Gemini الجديد ينفّذ مهام متعددة الخطوات عنك، لكنه ما زال في بداية المشوار ولم يصل السعودية بعد.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/ogDm8Rgx8_o" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/P4T0eBlthh8" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/P4T0eBlthh8/hqdefault.jpg" alt="Muse میں 3 ارب ٹوکن کیسے حاصل کریں؟ مکمل رہنمائی #Shorts" loading="lazy"></a>
-            <h3>Muse میں 3 ارب ٹوکن کیسے حاصل کریں؟ مکمل رہنمائی #Shorts</h3><p>شرح بالأوردية لطريقة الحصول على 3 مليارات توكن في Muse، خطوة بخطوة من البداية للنهاية.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/P4T0eBlthh8" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/F6AqzoDR4AU" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/F6AqzoDR4AU/hqdefault.jpg" alt="How to Get 3 Billion Tokens in Muse? Full Guide #Shorts" loading="lazy"></a>
-            <h3>How to Get 3 Billion Tokens in Muse? Full Guide #Shorts</h3><p>شرح بالإنجليزية لطريقة الحصول على 3 مليارات توكن في Muse، دليل كامل خطوة بخطوة.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/F6AqzoDR4AU" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/VZhg9xn43Go" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/VZhg9xn43Go/hqdefault.jpg" alt="طريقة الحصول على 3 مليارات توكن في Muse؟ شرح مفصل #Shorts" loading="lazy"></a>
-            <h3>طريقة الحصول على 3 مليارات توكن في Muse؟ شرح مفصل #Shorts</h3><p>شرح بالعربية لطريقة الحصول على 3 مليارات توكن في Muse، خطوة بخطوة بالتفصيل.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/VZhg9xn43Go" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-          <article class="card card-video">
-            <a href="https://www.youtube.com/shorts/I7vn_xHVkVE" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/I7vn_xHVkVE/hqdefault.jpg" alt="جميع الطلاب: Google AI Plus مجاناً لمدة عام كامل!" loading="lazy"></a>
-            <h3>جميع الطلاب: Google AI Plus مجاناً لمدة عام كامل!</h3><p>عرض من Google للطلاب للحصول على Google AI Plus مجاناً لمدة عام كامل والاستفادة من مزايا الذكاء الاصطناعي المتقدمة.</p>
-            <a class="card-action" href="https://www.youtube.com/shorts/I7vn_xHVkVE" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          </article>
-        </div>
+
       </section>
 
       <section id="skills" aria-labelledby="skills-title">
@@ -647,6 +523,150 @@
           </div>
         </details>
       </section>
+      </div>
+      <section id="shorts" aria-labelledby="shorts-title" data-tab-panel="shorts" hidden>
+        <div class="section-heading">
+          <div><h2 id="shorts-title">الشورتات</h2><p>مقاطع سريعة ومباشرة، دقيقة من وقتك</p></div>
+          <span class="section-count" data-count-section="shorts">01 — 29</span>
+        </div>
+        <div class="cards shorts-cards">
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/TOX7XRci1Tw" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/TOX7XRci1Tw/hqdefault.jpg" alt="عشرة آلاف مهارة ذكاء مزيفة تسرق كلمات المرور!" loading="lazy"></a>
+            <h3>عشرة آلاف مهارة ذكاء مزيفة تسرق كلمات المرور!</h3><p>تحذير من مهارات ذكاء اصطناعي مزيفة بأسماء مشهورة تستغل ثقتك لسرقة بياناتك وكلمات مرورك، فتحقق من مصدر أي مهارة وناشرها قبل تثبيتها.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/TOX7XRci1Tw" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/n9Ge-gUkMIM" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/n9Ge-gUkMIM/hqdefault.jpg" alt="تطبيق استثمار مزيف يتحكم بهاتفك كاملاً!" loading="lazy"></a>
+            <h3>تطبيق استثمار مزيف يتحكم بهاتفك كاملاً!</h3><p>تحذير من تطبيق استثمار مزيف يطلب تثبيتاً خارج المتجر وصلاحيات وصول شاملة ليتحكم بهاتفك ويبث شاشتك ويستهدف محافظك، فلا تمنح أي تطبيق استثمار وصولاً شاملاً.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/n9Ge-gUkMIM" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/7Kg5iyD6I2M" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/7Kg5iyD6I2M/hqdefault.jpg" alt="حارس ديب مايند يراقب وكيلك قبل ما ينفذ!" loading="lazy"></a>
+            <h3>حارس ديب مايند يراقب وكيلك قبل ما ينفذ!</h3><p>نموذج مراقبة مستقل من غوغل ديب مايند يراقب خطوات وكيلك الذكي ويرفع راية حمراء قبل تنفيذ أي إجراء.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/7Kg5iyD6I2M" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/euu9KTpPSqs" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/euu9KTpPSqs/hqdefault.jpg" alt="صفحة خبيثة قد تخطف حساباتك دون نقر!" loading="lazy"></a>
+            <h3>صفحة خبيثة قد تخطف حساباتك دون نقر!</h3><p>حملة خبيثة قد تخطف حسابات إنستغرام وتيليجرام من آيفون قديم دون نقر، فحدّث جهازك الآن لتحمي حساباتك.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/euu9KTpPSqs" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/dkAiJ8shYA4" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/dkAiJ8shYA4/hqdefault.jpg" alt="دعوة مناسبة مزيفة تتحكم بجهازك!" loading="lazy"></a>
+            <h3>دعوة مناسبة مزيفة تتحكم بجهازك!</h3><p>احذر دعوات المناسبات المزيفة، فقد تفتح باباً للتحكم بجهازك وسرقة ملفاتك.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/dkAiJ8shYA4" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/bmIwf5rbuZ8" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/bmIwf5rbuZ8/hqdefault.jpg" alt="أكثر من 5000 مهارة ذكاء اصطناعي مزيفة تتصدر القائمة!" loading="lazy"></a>
+            <h3>أكثر من 5000 مهارة ذكاء اصطناعي مزيفة تتصدر القائمة!</h3><p>احذر مهارات الذكاء الاصطناعي المزيفة التي تتصدر القوائم، وتأكد من مصدر أي مهارة قبل تثبيتها.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/bmIwf5rbuZ8" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/nu4AVurqcUg" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/nu4AVurqcUg/hqdefault.jpg" alt="تنقّل بين برامجك بضغطة! Alt+Tab في ويندوز" loading="lazy"></a>
+            <h3>تنقّل بين برامجك بضغطة! Alt+Tab في ويندوز</h3><p>أبقِ Alt مضغوطاً وكرّر Tab للتنقل بين برامجك المفتوحة، ثم اتركه لفتح البرنامج الذي اخترته.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/nu4AVurqcUg" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/TfcC3YcgW9U" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/TfcC3YcgW9U/hqdefault.jpg" alt="جوالك يسكت لحاله عند المسجد — لأندرويد سامسونج" loading="lazy"></a>
+            <h3>جوالك يسكت لحاله عند المسجد — لأندرويد سامسونج</h3><p>خطوات سريعة تخلي جوال سامسونج صامت تلقائياً عند وصولك للمسجد.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/TfcC3YcgW9U" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/DuQirfZQGkg" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/DuQirfZQGkg/hqdefault.jpg" alt="جوالك يسكت لحاله عند المسجد — للآيفون فقط" loading="lazy"></a>
+            <h3>جوالك يسكت لحاله عند المسجد — للآيفون فقط</h3><p>اجعل آيفونك يصمت تلقائياً عند وصولك المسجد حتى لا يزعجك رنينه ولا يزعج المصلين.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/DuQirfZQGkg" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/X_YdX_TChLw" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/X_YdX_TChLw/hqdefault.jpg" alt="لوحة الإيموجي والرموز المخفية | حيلة ويندوز" loading="lazy"></a>
+            <h3>لوحة الإيموجي والرموز المخفية | حيلة ويندوز</h3><p>افتح لوحة الإيموجي والرموز المخفية في ويندوز وأدرجها في أي مكان بضغطة واحدة.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/X_YdX_TChLw" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/wY7lVVEe-Qg" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/wY7lVVEe-Qg/hqdefault.jpg" alt="سطح مكتب ثانٍ بضغطة واحدة | حيلة ويندوز" loading="lazy"></a>
+            <h3>سطح مكتب ثانٍ بضغطة واحدة | حيلة ويندوز</h3><p>أنشئ سطح مكتب افتراضياً ثانياً في ويندوز بضغطة واحدة وافصل شغلك عن بقية نوافذك.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/wY7lVVEe-Qg" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/Eub5h3CCAZo" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/Eub5h3CCAZo/hqdefault.jpg" alt="هزّ النافذة وتختفي البقية | حيلة ويندوز" loading="lazy"></a>
+            <h3>هزّ النافذة وتختفي البقية | حيلة ويندوز</h3><p>هزّ النافذة التي تعمل عليها في ويندوز لتختفي بقية النوافذ وتركز على شغلك، وهزّها مجدداً لترجع كما كانت.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/Eub5h3CCAZo" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/PEKshRqxfuo" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/PEKshRqxfuo/hqdefault.jpg" alt="اقفل جهازك فوراً بمفتاحين! Win+L" loading="lazy"></a>
+            <h3>اقفل جهازك فوراً بمفتاحين! Win+L</h3><p>اقفل جهاز ويندوز فوراً بضغط مفتاحي Win+L معاً كلما تركت مكتبك، حمايةً لخصوصيتك وشغلك.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/PEKshRqxfuo" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/tdIOxVTivz4" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/tdIOxVTivz4/hqdefault.jpg" alt="برنامجين جنب بعض بضغطة! تقسيم الشاشة في ويندوز" loading="lazy"></a>
+            <h3>برنامجين جنب بعض بضغطة! تقسيم الشاشة في ويندوز</h3><p>ضع نافذتين جنباً إلى جنب بضغطة واحدة ورتّب شغلك على الشاشة بسرعة.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/tdIOxVTivz4" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/pYlj8zU8s90" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/pYlj8zU8s90/hqdefault.jpg" alt="صوّر جزءاً من الشاشة بس! لقطة سريعة في ويندوز" loading="lazy"></a>
+            <h3>صوّر جزءاً من الشاشة بس! لقطة سريعة في ويندوز</h3><p>صوّر الجزء الذي تحتاجه فقط من الشاشة في ويندوز بدل الشاشة كاملة، والصق اللقطة مباشرة حيث تريد.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/pYlj8zU8s90" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/8dq5is9ysyA" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/8dq5is9ysyA/hqdefault.jpg" alt="كل ما نسخته محفوظ! سجل الحافظة في ويندوز" loading="lazy"></a>
+            <h3>كل ما نسخته محفوظ! سجل الحافظة في ويندوز</h3><p>اضغط Win+V فيفتح سجل الحافظة بكل ما نسخته؛ ثبّت المهم بالدبوس وامسح الكل عند الانتهاء.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/8dq5is9ysyA" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/urb8e1feV_0" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/urb8e1feV_0/hqdefault.jpg" alt="غيّرنا إعداداً واحداً في الراوتر فارتفعت السرعة من 47 إلى 77 #Shorts" loading="lazy"></a>
+            <h3>غيّرنا إعداداً واحداً في الراوتر فارتفعت السرعة من 47 إلى 77 #Shorts</h3><p>إعداد واحد في الراوتر رفع سرعة الاتصال من 47 إلى 77؛ جرّبه وقِس الفرق عندك.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/urb8e1feV_0" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/FjZDtd8u5Ng" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/FjZDtd8u5Ng/hqdefault.jpg" alt="كبّر أيقونات سطح المكتب بضغطة واحدة!" loading="lazy"></a>
+            <h3>كبّر أيقونات سطح المكتب بضغطة واحدة!</h3><p>حيلة ويندوز سريعة: غيّر حجم أيقونات سطح المكتب باختصارات Ctrl+Shift مع الأرقام من 1 إلى 4.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/FjZDtd8u5Ng" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/RfcUj5uwfJg" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/RfcUj5uwfJg/hqdefault.jpg" alt="وصلتك رسالة رمز تحقق لم تطلبها؟ تجاهلها وخلك آمن" loading="lazy"></a>
+            <h3>وصلتك رسالة رمز تحقق لم تطلبها؟ تجاهلها وخلك آمن</h3><p>تنبيه أمني سريع: تجاهل أي طلب رمز تحقق لم تبدأه أنت ولا تتفاعل معه.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/RfcUj5uwfJg" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/de-EKwws41w" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/de-EKwws41w/hqdefault.jpg" alt="Muse وصل رسمياً إلى ويندوز… ويكمل شغله وأنت مقفل الجهاز!" loading="lazy"></a>
+            <h3>Muse وصل رسمياً إلى ويندوز… ويكمل شغله وأنت مقفل الجهاز!</h3><p>تطبيق Muse الرسمي لويندوز من متجر مايكروسوفت، ومهامه تستمر في السحابة حتى بعد إغلاق الجهاز.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/de-EKwws41w" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/OLjKEblQMk4" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/OLjKEblQMk4/hqdefault.jpg" alt="حوّل مادتك إلى لعبة فيديو 🎮 Game-Anything" loading="lazy"></a>
+            <h3>حوّل مادتك إلى لعبة فيديو 🎮 Game-Anything</h3><p>مهارة Game-Anything المفتوحة المصدر تحوّل مادتك الدراسية إلى لعبة تعليمية تفاعلية.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/OLjKEblQMk4" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/-GT3oEscA2o" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/-GT3oEscA2o/hqdefault.jpg" alt="فعّل هذا الخيار حتى ما يتوقف حسابك في واتساب" loading="lazy"></a>
+            <h3>فعّل هذا الخيار حتى ما يتوقف حسابك في واتساب</h3><p>خيار مهم في واتساب يحمي حسابك من التوقف — فعّله الآن بخطوات سريعة.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/-GT3oEscA2o" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/ogDm8Rgx8_o" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/ogDm8Rgx8_o/hqdefault.jpg" alt="وكيل Gemini الجديد يسبقك بخطوات… لكنه في بداية المشوار!" loading="lazy"></a>
+            <h3>وكيل Gemini الجديد يسبقك بخطوات… لكنه في بداية المشوار!</h3><p>وكيل Gemini الجديد ينفّذ مهام متعددة الخطوات عنك، لكنه ما زال في بداية المشوار ولم يصل السعودية بعد.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/ogDm8Rgx8_o" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/P4T0eBlthh8" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/P4T0eBlthh8/hqdefault.jpg" alt="Muse میں 3 ارب ٹوکن کیسے حاصل کریں؟ مکمل رہنمائی #Shorts" loading="lazy"></a>
+            <h3>Muse میں 3 ارب ٹوکن کیسے حاصل کریں؟ مکمل رہنمائی #Shorts</h3><p>شرح بالأوردية لطريقة الحصول على 3 مليارات توكن في Muse، خطوة بخطوة من البداية للنهاية.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/P4T0eBlthh8" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/F6AqzoDR4AU" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/F6AqzoDR4AU/hqdefault.jpg" alt="How to Get 3 Billion Tokens in Muse? Full Guide #Shorts" loading="lazy"></a>
+            <h3>How to Get 3 Billion Tokens in Muse? Full Guide #Shorts</h3><p>شرح بالإنجليزية لطريقة الحصول على 3 مليارات توكن في Muse، دليل كامل خطوة بخطوة.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/F6AqzoDR4AU" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/VZhg9xn43Go" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/VZhg9xn43Go/hqdefault.jpg" alt="طريقة الحصول على 3 مليارات توكن في Muse؟ شرح مفصل #Shorts" loading="lazy"></a>
+            <h3>طريقة الحصول على 3 مليارات توكن في Muse؟ شرح مفصل #Shorts</h3><p>شرح بالعربية لطريقة الحصول على 3 مليارات توكن في Muse، خطوة بخطوة بالتفصيل.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/VZhg9xn43Go" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/I7vn_xHVkVE" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/I7vn_xHVkVE/hqdefault.jpg" alt="جميع الطلاب: Google AI Plus مجاناً لمدة عام كامل!" loading="lazy"></a>
+            <h3>جميع الطلاب: Google AI Plus مجاناً لمدة عام كامل!</h3><p>عرض من Google للطلاب للحصول على Google AI Plus مجاناً لمدة عام كامل والاستفادة من مزايا الذكاء الاصطناعي المتقدمة.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/I7vn_xHVkVE" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+        </div>
+      </section>
     </main>
 
     <footer><span class="footer-brand">تقنيتي ✳</span><span>محتوى تقني بسيط، وفايدته كبيرة.</span></footer>
@@ -755,6 +775,43 @@
         });
       });
       if (location.hash.length > 1) openSection(location.hash.slice(1));
+
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.site-tab'));
+      if (!tabs.length) return;
+      function activate(name, scroll) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-tab') === name;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+        });
+        document.querySelectorAll('[data-tab-panel]').forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-tab-panel') !== name;
+        });
+        if (scroll) {
+          var bar = document.querySelector('.site-tabs');
+          if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      tabs.forEach(function (t, idx) {
+        t.addEventListener('click', function () {
+          activate(t.getAttribute('data-tab'), false);
+          history.replaceState(null, '', t.getAttribute('data-tab') === 'shorts' ? '#shorts' : '#');
+        });
+        t.addEventListener('keydown', function (ev) {
+          if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+          var next = tabs[(idx + (ev.key === 'ArrowLeft' ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus(); next.click();
+        });
+      });
+      document.querySelectorAll('a[href="#shorts"]').forEach(function (a) {
+        a.addEventListener('click', function (ev) { ev.preventDefault(); activate('shorts', true); history.replaceState(null, '', '#shorts'); });
+      });
+      document.querySelectorAll('.quick-nav a[href="#skills"], .quick-nav a[href="#offers"], .quick-nav a[href="#follow"]').forEach(function (a) {
+        a.addEventListener('click', function () { activate('main', false); });
+      });
+      if (location.hash === '#shorts') activate('shorts', false);
+    })();
 </script>
 </body>
 </html>
