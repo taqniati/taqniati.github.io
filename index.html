@@ -176,9 +176,8 @@
     .skills-search { width: 100%; margin: 6px 0 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; }
     .skills-search::placeholder { color: var(--muted); }
     .skills-search:focus { outline: 2px solid var(--purple); outline-offset: 2px; }
-    #shorts-search { background: var(--surface); }
     .skills-empty { margin: 4px 0 8px; color: var(--muted); font-size: 13px; }
-    .skills-cards .card[hidden], .skills-cards > h3[hidden], .shorts-cards .card[hidden] { display: none; }
+    .skills-cards .card[hidden], .skills-cards > h3[hidden] { display: none; }
     .quick-nav { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
     .quick-nav a { padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; transition: transform .2s ease, border-color .2s ease, color .2s ease; }
     .quick-nav a:hover { transform: translateY(-1px); border-color: var(--purple); color: var(--purple); }
@@ -537,9 +536,7 @@
           <div><h2 id="shorts-title">الشورتات</h2><p>مقاطع سريعة ومباشرة، دقيقة من وقتك</p></div>
           <span class="section-count" data-count-section="shorts">01 — 30</span>
         </div>
-        <input class="skills-search" id="shorts-search" type="search" placeholder="ابحث في الشورتات… مثال: ويندوز أو آيفون" aria-label="ابحث في الشورتات">
-        <p class="skills-empty" id="shorts-empty" role="status" aria-live="polite" hidden>لا شورت يطابق بحثك — جرّب كلمة أخرى.</p>
-        <div class="cards shorts-cards" id="shorts-cards">
+        <div class="cards shorts-cards">
           <article class="card card-video">
             <a href="https://www.youtube.com/shorts/TOX7XRci1Tw" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/TOX7XRci1Tw/hqdefault.jpg" alt="عشرة آلاف مهارة ذكاء مزيفة تسرق كلمات المرور!" loading="lazy"></a>
             <h3>عشرة آلاف مهارة ذكاء مزيفة تسرق كلمات المرور!</h3><p>تحذير من مهارات ذكاء اصطناعي مزيفة بأسماء مشهورة تستغل ثقتك لسرقة بياناتك وكلمات مرورك، فتحقق من مصدر أي مهارة وناشرها قبل تثبيتها.</p>
@@ -690,6 +687,11 @@
             <h3>حمّل أي برنامج من GitHub بدون ما تضيع</h3><p>شرح اختيار ملف التحميل الصحيح من قسم Releases في GitHub، والفرق بين الكود المصدري وملفات الإصدار الجاهزة لنظامك، بمثال عملي ببرنامج LocalSend.</p>
             <a class="card-action" href="https://www.youtube.com/shorts/yE20ZrIRFBs" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </article>
+          <article class="card card-video">
+            <a href="https://www.youtube.com/shorts/CY6ZVmVW6OI" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/CY6ZVmVW6OI/hqdefault.jpg" alt="Muse وصل الخليج… و11 شريكاً محلياً ينجزون مهامك!" loading="lazy"></a>
+            <h3>Muse وصل الخليج… و11 شريكاً محلياً ينجزون مهامك!</h3><p>وصول Muse رسمياً إلى دول الخليج الست مع 11 شريكاً محلياً في التسوق والسفر والخدمات، وأسئلة مفتوحة حول حماية البيانات والمساءلة.</p>
+            <a class="card-action" href="https://www.youtube.com/shorts/CY6ZVmVW6OI" target="_blank" rel="noopener"><span>شاهد الشورت</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
         </div>
       </section>
     </main>
@@ -740,10 +742,10 @@
       });
       sync();
     })();
-    [['skills-search', 'skills-cards', 'skills-empty'], ['shorts-search', 'shorts-cards', 'shorts-empty']].forEach(function (ids) {
-      var input = document.getElementById(ids[0]);
-      var grid = document.getElementById(ids[1]);
-      var empty = document.getElementById(ids[2]);
+    (function () {
+      var input = document.getElementById('skills-search');
+      var grid = document.getElementById('skills-cards');
+      var empty = document.getElementById('skills-empty');
       if (!input || !grid) return;
       var cards = grid.querySelectorAll('article');
       var headings = grid.querySelectorAll(':scope > h3');
@@ -758,7 +760,7 @@
         headings.forEach(function (h) { h.hidden = !!q; });
         if (empty) empty.hidden = visible !== 0;
       });
-    });
+    })();
     (function () {
       var btn = document.getElementById('to-top');
       if (!btn) return;
