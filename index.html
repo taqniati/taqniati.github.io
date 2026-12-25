@@ -176,8 +176,9 @@
     .skills-search { width: 100%; margin: 6px 0 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; }
     .skills-search::placeholder { color: var(--muted); }
     .skills-search:focus { outline: 2px solid var(--purple); outline-offset: 2px; }
+    #shorts-search { background: var(--surface); }
     .skills-empty { margin: 4px 0 8px; color: var(--muted); font-size: 13px; }
-    .skills-cards .card[hidden], .skills-cards > h3[hidden] { display: none; }
+    .skills-cards .card[hidden], .skills-cards > h3[hidden], .shorts-cards .card[hidden] { display: none; }
     .quick-nav { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
     .quick-nav a { padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; transition: transform .2s ease, border-color .2s ease, color .2s ease; }
     .quick-nav a:hover { transform: translateY(-1px); border-color: var(--purple); color: var(--purple); }
@@ -536,7 +537,9 @@
           <div><h2 id="shorts-title">الشورتات</h2><p>مقاطع سريعة ومباشرة، دقيقة من وقتك</p></div>
           <span class="section-count" data-count-section="shorts">01 — 30</span>
         </div>
-        <div class="cards shorts-cards">
+        <input class="skills-search" id="shorts-search" type="search" placeholder="ابحث في الشورتات… مثال: ويندوز أو آيفون" aria-label="ابحث في الشورتات">
+        <p class="skills-empty" id="shorts-empty" role="status" aria-live="polite" hidden>لا شورت يطابق بحثك — جرّب كلمة أخرى.</p>
+        <div class="cards shorts-cards" id="shorts-cards">
           <article class="card card-video">
             <a href="https://www.youtube.com/shorts/TOX7XRci1Tw" target="_blank" rel="noopener"><img class="short-thumb" src="https://i.ytimg.com/vi/TOX7XRci1Tw/hqdefault.jpg" alt="عشرة آلاف مهارة ذكاء مزيفة تسرق كلمات المرور!" loading="lazy"></a>
             <h3>عشرة آلاف مهارة ذكاء مزيفة تسرق كلمات المرور!</h3><p>تحذير من مهارات ذكاء اصطناعي مزيفة بأسماء مشهورة تستغل ثقتك لسرقة بياناتك وكلمات مرورك، فتحقق من مصدر أي مهارة وناشرها قبل تثبيتها.</p>
@@ -737,10 +740,10 @@
       });
       sync();
     })();
-    (function () {
-      var input = document.getElementById('skills-search');
-      var grid = document.getElementById('skills-cards');
-      var empty = document.getElementById('skills-empty');
+    [['skills-search', 'skills-cards', 'skills-empty'], ['shorts-search', 'shorts-cards', 'shorts-empty']].forEach(function (ids) {
+      var input = document.getElementById(ids[0]);
+      var grid = document.getElementById(ids[1]);
+      var empty = document.getElementById(ids[2]);
       if (!input || !grid) return;
       var cards = grid.querySelectorAll('article');
       var headings = grid.querySelectorAll(':scope > h3');
@@ -755,7 +758,7 @@
         headings.forEach(function (h) { h.hidden = !!q; });
         if (empty) empty.hidden = visible !== 0;
       });
-    })();
+    });
     (function () {
       var btn = document.getElementById('to-top');
       if (!btn) return;
