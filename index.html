@@ -178,6 +178,7 @@
     .skills-search:focus { outline: 2px solid var(--purple); outline-offset: 2px; }
     #shorts-search { background: var(--surface); }
     .skills-empty { margin: 4px 0 8px; color: var(--muted); font-size: 13px; }
+    .search-count { margin: -6px 2px 14px; color: var(--muted); font-size: 12px; font-weight: 600; }
     .skills-cards .card[hidden], .skills-cards > h3[hidden], .shorts-cards .card[hidden] { display: none; }
     .quick-nav { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
     .quick-nav a { padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; transition: transform .2s ease, border-color .2s ease, color .2s ease; }
@@ -324,7 +325,8 @@
           </summary>
           <div class="skills-body">
         <input class="skills-search" id="skills-search" type="search" placeholder="ابحث في المهارات… مثال: فيديو أو playwright" aria-label="ابحث في مهارات GitHub">
-        <p class="skills-empty" id="skills-empty" hidden>لا مهارة تطابق بحثك — جرّب كلمة أخرى.</p>
+        <p class="search-count" id="skills-count" role="status" aria-live="polite" hidden></p>
+        <p class="skills-empty" id="skills-empty" role="status" aria-live="polite" hidden>لا مهارة تطابق بحثك — جرّب كلمة أخرى.</p>
         <div class="cards skills-cards" id="skills-cards">
           <article class="card card-video">
             <h3 class="skill-name">كيف تضيف مهارة؟ ابدأ من هنا</h3><p><strong>دليل سريع قبل اختيار أي مهارة.</strong> افتح مستودع المهارة من بطاقتها، وانسخ رابطه، ثم الصقه لوكيلك وقل له: «ثبّت هذه المهارة واختبرها».<br>راجع ترخيصها وخطوات تثبيتها في README، ولا تمنحها بيانات اعتمادك قبل فهم ما تفعله.</p>
@@ -538,6 +540,7 @@
           <span class="section-count" data-count-section="shorts">01 — 30</span>
         </div>
         <input class="skills-search" id="shorts-search" type="search" placeholder="ابحث في الشورتات… مثال: ويندوز أو آيفون" aria-label="ابحث في الشورتات">
+        <p class="search-count" id="shorts-count" role="status" aria-live="polite" hidden></p>
         <p class="skills-empty" id="shorts-empty" role="status" aria-live="polite" hidden>لا شورت يطابق بحثك — جرّب كلمة أخرى.</p>
         <div class="cards shorts-cards" id="shorts-cards">
           <article class="card card-video">
@@ -760,10 +763,11 @@
       });
       sync();
     })();
-    [['skills-search', 'skills-cards', 'skills-empty'], ['shorts-search', 'shorts-cards', 'shorts-empty']].forEach(function (ids) {
+    [['skills-search', 'skills-cards', 'skills-empty', 'skills-count'], ['shorts-search', 'shorts-cards', 'shorts-empty', 'shorts-count']].forEach(function (ids) {
       var input = document.getElementById(ids[0]);
       var grid = document.getElementById(ids[1]);
       var empty = document.getElementById(ids[2]);
+      var count = document.getElementById(ids[3]);
       if (!input || !grid) return;
       var cards = grid.querySelectorAll('article');
       var headings = grid.querySelectorAll(':scope > h3');
@@ -777,6 +781,10 @@
         });
         headings.forEach(function (h) { h.hidden = !!q; });
         if (empty) empty.hidden = visible !== 0;
+        if (count) {
+          count.hidden = !q || visible === 0;
+          if (q) count.textContent = 'عرض ' + visible + ' من ' + cards.length;
+        }
       });
     });
     (function () {
