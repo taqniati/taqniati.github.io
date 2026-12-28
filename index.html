@@ -835,10 +835,17 @@
           if (q) count.textContent = 'عرض ' + visible + ' من ' + cards.length;
         }
       });
-      if (clear) clear.addEventListener('click', function () {
+      function clearSearch() {
         input.value = '';
         input.dispatchEvent(new Event('input'));
         input.focus();
+      }
+      if (clear) clear.addEventListener('click', clearSearch);
+      input.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && input.value) {
+          ev.preventDefault();
+          clearSearch();
+        }
       });
     });
     (function () {
